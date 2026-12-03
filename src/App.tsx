@@ -193,13 +193,19 @@ export const App: React.FC = () => {
     setActiveTab('catalogue');
   }, []);
 
-  // Automatically scroll to the jumped-to item in Catalogue grid/list
+  // Automatically scroll to the jumped-to item in Catalogue grid/list and pulse highlight
   useEffect(() => {
     if (activeTab !== 'catalogue' || !scrollToItemId) return;
     const targetId = scrollToItemId;
     const timer = window.setTimeout(() => {
-      const el = document.querySelector(`[data-item-id="${CSS.escape(targetId)}"]`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const el = document.querySelector(`[data-item-id="${CSS.escape(targetId)}"]`) as HTMLElement | null;
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('jump-highlight');
+        void el.offsetWidth;
+        el.classList.add('jump-highlight');
+        window.setTimeout(() => el.classList.remove('jump-highlight'), 1300);
+      }
       setScrollToItemId(null);
     }, 60);
     return () => window.clearTimeout(timer);
