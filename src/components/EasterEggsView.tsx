@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { EasterEggItem, MapData, UserEntry } from '../types';
+import type { EasterEggItem, MapData, SortMode, UserEntry } from '../types';
 import { renderWithMonoCodes } from '../utils/formatText';
 import { CheckIcon, CloseIcon, EyeIcon, ImageIcon, NoteIcon, TrashIcon } from './Icons';
 import { MiniMapPreview } from './MiniMapPreview';
@@ -38,6 +38,10 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
   onRemovePicture
 }) => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
+  const [sortMode, setSortMode] = useState<SortMode>('order');
+  const [missableOnly, setMissableOnly] = useState(false);
+  const [plOnly, setPlOnly] = useState(false);
+  const [hasNoteOnly, setHasNoteOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(
     initialSelectedId || items[0]?.id || null
   );
@@ -54,12 +58,15 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return items.filter((egg) => {
+    const list = items.filter((egg) => {
       const entry = entries[egg.id];
       const done = Boolean(entry?.collected);
       const note = entry?.note || '';
       if (statusFilter === 'done' && !done) return false;
       if (statusFilter === 'left' && done) return false;
+      if (missableOnly && !egg.missable) return false;
+      if (plOnly && !egg.phantomLiberty) return false;
+      if (hasNoteOnly && note.trim().length === 0) return false;
       if (q) {
         const hit =
           egg.name.toLowerCase().includes(q) ||
@@ -72,7 +79,10 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
       }
       return true;
     });
-  }, [entries, items, searchQuery, statusFilter]);
+    if (sortMode === 'az') return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortMode === 'za') return [...list].sort((a, b) => b.name.localeCompare(a.name));
+    return list;
+  }, [entries, hasNoteOnly, items, missableOnly, plOnly, searchQuery, sortMode, statusFilter]);
 
   const selectedEgg = useMemo(
     () => (selectedId ? items.find((i) => i.id === selectedId) || null : null),
@@ -128,7 +138,7 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
         </div>
 
         <div>
-          <div className="sidebar-section-label">Status</div>
+          <div className="sidebar-section-label">Filters</div>
           <div className="filter-group">
             <div className="status-pills" role="group">
               {(
@@ -148,6 +158,30 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
                 </button>
               ))}
             </div>
+            <label className="check-filter">
+              <input
+                type="checkbox"
+                checked={missableOnly}
+                onChange={(e) => setMissableOnly(e.target.checked)}
+              />
+              <span>Missable only</span>
+            </label>
+            <label className="check-filter">
+              <input
+                type="checkbox"
+                checked={plOnly}
+                onChange={(e) => setPlOnly(e.target.checked)}
+              />
+              <span>Phantom Liberty</span>
+            </label>
+            <label className="check-filter">
+              <input
+                type="checkbox"
+                checked={hasNoteOnly}
+                onChange={(e) => setHasNoteOnly(e.target.checked)}
+              />
+              <span>Has a side note</span>
+            </label>
           </div>
         </div>
 
@@ -162,7 +196,27 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
           <div className="main-title">
             <span>Easter Eggs &amp; Secret Quests</span>
           </div>
-          <div className="main-meta">{filtered.length} shown</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="segmented" role="group" aria-label="Sort easter eggs">
+              {(
+                [
+                  ['order', 'In Order'],
+                  ['az', 'A–Z'],
+                  ['za', 'Z–A']
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`seg-btn${sortMode === mode ? ' active' : ''}`}
+                  onClick={() => setSortMode(mode)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="main-meta">{filtered.length} shown</div>
+          </div>
         </div>
 
         <div className="main-scroll">

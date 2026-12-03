@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { CyberwareItem, CyberwareSlot, CyberwareTier, Rarity, UserEntry } from '../types';
+import type { CyberwareItem, CyberwareSlot, CyberwareTier, Rarity, SortMode, UserEntry } from '../types';
 import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
 
 interface CyberwareViewProps {
@@ -125,7 +125,8 @@ export const CyberwareView: React.FC<CyberwareViewProps> = ({
   onSaveNote
 }) => {
   const [slotFilter, setSlotFilter] = useState<CyberwareSlot | 'All'>('All');
-  const [equippedOnly, setEquippedOnly] = useState(false);
+  const [sortMode, setSortMode] = useState<SortMode>('order');
+  const [equipStatus, setEquipStatus] = useState<'all' | 'equipped' | 'unequipped'>('all');
   const [iconicOnly, setIconicOnly] = useState(false);
   const [plOnly, setPlOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id || null);
@@ -174,11 +175,12 @@ export const CyberwareView: React.FC<CyberwareViewProps> = ({
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return items.filter((it) => {
+    const list = items.filter((it) => {
       if (slotFilter !== 'All' && it.slot !== slotFilter) return false;
       const eq = Boolean(entries[it.id]?.collected);
       const note = entries[it.id]?.note || '';
-      if (equippedOnly && !eq) return false;
+      if (equipStatus === 'equipped' && !eq) return false;
+      if (equipStatus === 'unequipped' && eq) return false;
       if (iconicOnly && !it.iconic) return false;
       if (plOnly && !it.phantomLiberty) return false;
       if (q) {
@@ -192,7 +194,10 @@ export const CyberwareView: React.FC<CyberwareViewProps> = ({
       }
       return true;
     });
-  }, [entries, equippedOnly, iconicOnly, items, plOnly, searchQuery, slotFilter]);
+    if (sortMode === 'az') return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortMode === 'za') return [...list].sort((a, b) => b.name.localeCompare(a.name));
+    return list;
+  }, [entries, equipStatus, iconicOnly, items, plOnly, searchQuery, slotFilter, sortMode]);
 
   const selectedItem = useMemo(
     () => (selectedId ? items.find((i) => i.id === selectedId) || null : null),
@@ -383,14 +388,24 @@ export const CyberwareView: React.FC<CyberwareViewProps> = ({
         <div>
           <div className="sidebar-section-label">Filters</div>
           <div className="filter-group">
-            <label className="check-filter">
-              <input
-                type="checkbox"
-                checked={equippedOnly}
-                onChange={(e) => setEquippedOnly(e.target.checked)}
-              />
-              <span>Equipped in build</span>
-            </label>
+            <div className="status-pills" role="group" aria-label="Equip filter">
+              {(
+                [
+                  ['all', 'All'],
+                  ['unequipped', 'Un eq.'],
+                  ['equipped', 'Equip']
+                ] as const
+              ).map(([val, label]) => (
+                <button
+                  key={val}
+                  type="button"
+                  className={`status-pill${equipStatus === val ? ' active' : ''}`}
+                  onClick={() => setEquipStatus(val)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <label className="check-filter">
               <input
                 type="checkbox"
@@ -433,8 +448,28 @@ export const CyberwareView: React.FC<CyberwareViewProps> = ({
             <span>Ripperdoc Loadout Schematic</span>
             {slotFilter !== 'All' && <span className="main-subtitle">/ {slotFilter}</span>}
           </div>
-          <div className="main-meta">
-            {filtered.length} shown · {equippedItems.length} equipped
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="segmented" role="group" aria-label="Sort cyberware">
+              {(
+                [
+                  ['order', 'In Order'],
+                  ['az', 'A–Z'],
+                  ['za', 'Z–A']
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`seg-btn${sortMode === mode ? ' active' : ''}`}
+                  onClick={() => setSortMode(mode)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="main-meta">
+              {filtered.length} shown · {equippedItems.length} equipped
+            </div>
           </div>
         </div>
 

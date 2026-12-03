@@ -7,6 +7,7 @@ export interface FilterState {
   subType: string;
   collectedStatus: 'all' | 'collected' | 'uncollected';
   missableOnly: boolean;
+  choiceLockedOnly: boolean;
   phantomLibertyOnly: boolean;
   stashWallOnly: boolean;
   dogtownVendorOnly: boolean;
@@ -62,6 +63,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     filters.subType !== '' ||
     filters.collectedStatus !== 'all' ||
     filters.missableOnly ||
+    filters.choiceLockedOnly ||
     filters.phantomLibertyOnly ||
     filters.stashWallOnly ||
     filters.dogtownVendorOnly ||
@@ -198,6 +200,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onChange={(e) => onChangeFilters({ missableOnly: e.target.checked })}
             />
             <span>Missable only</span>
+          </label>
+
+          <label className="check-filter" title="Items that depend on a specific quest choice or route">
+            <input
+              type="checkbox"
+              checked={filters.choiceLockedOnly}
+              onChange={(e) => onChangeFilters({ choiceLockedOnly: e.target.checked })}
+            />
+            <span>Choice-locked</span>
           </label>
 
           <label className="check-filter">

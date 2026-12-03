@@ -10,7 +10,9 @@
       "location": "Arasaka Tower, Lizzie's Bar",
       "phantomLiberty": false,
       "order": 1,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "Lifepath-locked: Corpo lifepath prologue only."
     },
     {
       "id": "main-job-the-nomad",
@@ -20,7 +22,9 @@
       "location": "Yucca, Dry Creek, Border Crossing",
       "phantomLiberty": false,
       "order": 2,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "Lifepath-locked: Nomad lifepath prologue only."
     },
     {
       "id": "main-job-the-streetkid",
@@ -30,7 +34,9 @@
       "location": "El Coyote Cojo, Embers",
       "phantomLiberty": false,
       "order": 3,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "Lifepath-locked: Streetkid lifepath prologue only."
     },
     {
       "id": "main-job-practice-makes-perfect-optional",
@@ -40,7 +46,9 @@
       "location": "Virtual Reality",
       "phantomLiberty": false,
       "order": 4,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-rescue",
@@ -50,7 +58,9 @@
       "location": "Scavenger Den, Megabuilding H10, V's Apartment",
       "phantomLiberty": false,
       "order": 5,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-ripperdoc",
@@ -60,7 +70,9 @@
       "location": "Urmland Street, Misty's Esoterica, Viktor's Clinic",
       "phantomLiberty": false,
       "order": 6,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-ride",
@@ -70,7 +82,9 @@
       "location": "Urmland Street, Kabuki Roundabout",
       "phantomLiberty": false,
       "order": 7,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-pickup",
@@ -80,7 +94,9 @@
       "location": "All Foods Factory",
       "phantomLiberty": false,
       "order": 8,
-      "choiceWarning": "CHOICE-LOCKED LOOT: Kill Royce to loot Chaos (locks out Doom Doom). Keep Dum Dum alive & side with Maelstrom to loot Doom Doom later in Second Conflict (locks out Chaos). Side with Meredith Stout / use her credchip to unlock Venus in Furs (Sir John Phallustiff)."
+      "choiceWarning": "CHOICE-LOCKED LOOT: Kill Royce to loot Chaos (locks out Doom Doom). Keep Dum Dum alive & side with Maelstrom to loot Doom Doom later in Second Conflict (locks out Chaos). Side with Meredith Stout / use her credchip to unlock Venus in Furs (Sir John Phallustiff).",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-information",
@@ -90,7 +106,9 @@
       "location": "Lizzie's Bar",
       "phantomLiberty": false,
       "order": 9,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-heist",
@@ -100,7 +118,9 @@
       "location": "Afterlife, Konpeki Plaza",
       "phantomLiberty": false,
       "order": 10,
-      "choiceWarning": "MISSABLE LOOT: Grab Kongou (nightstand), Nehan (Saburo's body), Satori (rooftop AV), and the Iguana Egg (terrarium) BEFORE jumping down to the ledge. Konpeki Plaza locks permanently afterward."
+      "choiceWarning": "MISSABLE LOOT: Grab Kongou (nightstand), Nehan (Saburo's body), Satori (rooftop AV), and the Iguana Egg (terrarium) BEFORE jumping down to the ledge. Konpeki Plaza locks permanently afterward.",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-love-like-fire",
@@ -110,7 +130,9 @@
       "location": "The Hammer, Arasaka Towers",
       "phantomLiberty": false,
       "order": 11,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-playing-for-time",
@@ -120,7 +142,9 @@
       "location": "Municipal Landfill, Viktor's Clinic, V's Apartment",
       "phantomLiberty": false,
       "order": 12,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-tapeworm",
@@ -130,7 +154,9 @@
       "location": "Hotel Pistis Sophia, Megabuilding H8, Pacifica Serenity Bible Church",
       "phantomLiberty": false,
       "order": 13,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-anders-hellman",
@@ -140,7 +166,9 @@
       "location": "",
       "phantomLiberty": false,
       "order": 14,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-ghost-town",
@@ -150,7 +178,9 @@
       "location": "Afterlife, Mobile Camp, Rocky Ridge",
       "phantomLiberty": false,
       "order": 15,
-      "choiceWarning": "CLARIFICATION: Caliburn \"Murkmobile\" is NOT missable here — it unlocks AFTER completing Ghost Town once you reach Street Cred 40. Choice: Help Panam kill Nash to loot Widow Maker; refusing to help Panam gives Quartz \"Bandit\" free from Dakota instead (still buyable later)."
+      "choiceWarning": "CLARIFICATION: Caliburn \"Murkmobile\" is NOT missable here — it unlocks AFTER completing Ghost Town once you reach Street Cred 40. Choice: Help Panam kill Nash to loot Widow Maker; refusing to help Panam gives Quartz \"Bandit\" free from Dakota instead (still buyable later).",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-lightning-breaks",
@@ -160,7 +190,9 @@
       "location": "Sunset Motel, Satwave Power Plant",
       "phantomLiberty": false,
       "order": 16,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-life-during-wartime",
@@ -170,7 +202,9 @@
       "location": "Jackson Plains Regional Airport, Fuel Station, Sunset Motel",
       "phantomLiberty": false,
       "order": 17,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-evelyn-parker",
@@ -180,7 +214,9 @@
       "location": "",
       "phantomLiberty": false,
       "order": 18,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-automatic-love",
@@ -190,7 +226,9 @@
       "location": "Kabuki, Lizzie's Bar, Japantown",
       "phantomLiberty": false,
       "order": 19,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-space-in-between",
@@ -200,7 +238,9 @@
       "location": "Japantown, Jig-Jig Street, Fingers' Clinic",
       "phantomLiberty": false,
       "order": 20,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-disasterpiece",
@@ -210,7 +250,9 @@
       "location": "Japantown, Jig-Jig Street, Rancho Coronado",
       "phantomLiberty": false,
       "order": 21,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-double-life",
@@ -220,7 +262,9 @@
       "location": "Kabuki, Judy's Apartment",
       "phantomLiberty": false,
       "order": 22,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-alt-cunningham",
@@ -230,7 +274,9 @@
       "location": "",
       "phantomLiberty": false,
       "order": 23,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-map-tann-p-len",
@@ -240,7 +286,9 @@
       "location": "Coastview, Pacifica Serenity Bible Church, Rolland's Butcher Shop",
       "phantomLiberty": false,
       "order": 24,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-i-walk-the-line",
@@ -250,7 +298,9 @@
       "location": "Coastview, Batty's Hotel, Grand Imperial Mall",
       "phantomLiberty": false,
       "order": 25,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-transmission",
@@ -260,7 +310,9 @@
       "location": "Coastview, Pacifica Serenity Bible Church, Maglev Tunnel",
       "phantomLiberty": false,
       "order": 26,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-never-fade-away",
@@ -270,7 +322,9 @@
       "location": "The Hammer, Atlantis, Arasaka Towers",
       "phantomLiberty": false,
       "order": 27,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-goro-takemura",
@@ -280,7 +334,9 @@
       "location": "",
       "phantomLiberty": false,
       "order": 28,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-down-on-the-street",
@@ -290,7 +346,9 @@
       "location": "Japantown, Jig-Jig Street",
       "phantomLiberty": false,
       "order": 29,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-gimme-danger",
@@ -300,7 +358,9 @@
       "location": "Arroyo, Arasaka Industrial Park",
       "phantomLiberty": false,
       "order": 30,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-play-it-safe",
@@ -310,7 +370,9 @@
       "location": "Japantown, Redwood Market",
       "phantomLiberty": false,
       "order": 31,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-search-and-destroy",
@@ -320,7 +382,9 @@
       "location": "Heywood, Abandoned Apartment Building, Rocky Ridge",
       "phantomLiberty": false,
       "order": 32,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-phantom-liberty",
@@ -330,7 +394,9 @@
       "location": "Night City",
       "phantomLiberty": true,
       "order": 33,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-dog-eat-dog",
@@ -340,7 +406,9 @@
       "location": "Northern Dogtown Gate, EBM Petrochem Stadium",
       "phantomLiberty": true,
       "order": 34,
-      "choiceWarning": "MISSABLE SHARD: Grab the Cyberware Capacity Shard (+3/+4) from the EBM Petrochem Stadium Parking Garage cache before leaving (reach Level 25+ first for Tier 4)."
+      "choiceWarning": "MISSABLE SHARD: Grab the Cyberware Capacity Shard (+3/+4) from the EBM Petrochem Stadium Parking Garage cache before leaving (reach Level 25+ first for Tier 4).",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-hole-in-the-sky",
@@ -350,7 +418,9 @@
       "location": "EBM Petrochem Stadium, Golden Pacific",
       "phantomLiberty": true,
       "order": 35,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-spider-and-the-fly",
@@ -360,7 +430,9 @@
       "location": "EBM Petrochem Stadium, Founding Our Future Expo",
       "phantomLiberty": true,
       "order": 36,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-lucretia-my-reflection",
@@ -370,7 +442,9 @@
       "location": "Founding Our Future Expo, Kress Street Hideout, Capitán Caliente",
       "phantomLiberty": true,
       "order": 37,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-damned",
@@ -380,7 +454,9 @@
       "location": "The Moth, Eventide Resort & Spa",
       "phantomLiberty": true,
       "order": 38,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-get-it-together",
@@ -390,7 +466,9 @@
       "location": "The Moth, Heavy Hearts",
       "phantomLiberty": true,
       "order": 39,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-you-know-my-name",
@@ -400,7 +478,9 @@
       "location": "Black Sapphire",
       "phantomLiberty": true,
       "order": 40,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-birds-with-broken-wings",
@@ -410,7 +490,9 @@
       "location": "The Moth, Tranquil Terrace, Farida's Clinic",
       "phantomLiberty": true,
       "order": 41,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-ive-seen-that-face-before",
@@ -420,7 +502,9 @@
       "location": "Eden Plaza, Golden Pacific",
       "phantomLiberty": true,
       "order": 42,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-firestarter",
@@ -430,7 +514,9 @@
       "location": "EBM Petrochem Stadium",
       "phantomLiberty": true,
       "order": 43,
-      "choiceWarning": "MAJOR ROUTE SPLIT (PHANTOM LIBERTY): Make a manual save before choosing! Side with Reed -> unlocks Bald Eagle, Fang, Wild Dog, Crowbar (Body 20), and Erebus OR Militech Canto Mk.6 (mutually exclusive craft). Side with Songbird -> unlocks Murphy's Law, Pariah (kill Reed), and Quantum Tuner."
+      "choiceWarning": "MAJOR ROUTE SPLIT (PHANTOM LIBERTY): Make a manual save before choosing! Side with Reed -> unlocks Bald Eagle, Fang, Wild Dog, Crowbar (Body 20), and Erebus OR Militech Canto Mk.6 (mutually exclusive craft). Side with Songbird -> unlocks Murphy's Law, Pariah (kill Reed), and Quantum Tuner.",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-black-steel-in-the-hour-of-chaos",
@@ -440,7 +526,9 @@
       "location": "Dogtown, West Wind Estate",
       "phantomLiberty": true,
       "order": 44,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Reed route, PL): Requires siding with Solomon Reed in Firestarter (locks out Songbird route missions/loot)."
     },
     {
       "id": "main-job-somewhat-damaged",
@@ -450,7 +538,9 @@
       "location": "West Wind Estate, Cynosure Facility",
       "phantomLiberty": true,
       "order": 45,
-      "choiceWarning": "MUTUALLY EXCLUSIVE CRAFT (REED ROUTE): You only get ONE Behavioral Imprint component — choose between crafting Erebus (SMG) OR Militech Canto Mk.6 (Cyberdeck). Also grab Crowbar behind the Body 20 door."
+      "choiceWarning": "MUTUALLY EXCLUSIVE CRAFT (REED ROUTE): You only get ONE Behavioral Imprint component — choose between crafting Erebus (SMG) OR Militech Canto Mk.6 (Cyberdeck). Also grab Crowbar behind the Body 20 door.",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Reed route, PL): Continuation of Black Steel in the Hour of Chaos (Crowbar + Erebus OR Militech Canto Mk.6)."
     },
     {
       "id": "main-job-leave-in-silence",
@@ -460,7 +550,9 @@
       "location": "Southern Badlands, Border Crossing",
       "phantomLiberty": true,
       "order": 46,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Reed route, PL): Epilogue to Somewhat Damaged."
     },
     {
       "id": "main-job-four-score-and-seven",
@@ -470,7 +562,9 @@
       "location": "Dogtown, Tranquil Terrace",
       "phantomLiberty": true,
       "order": 47,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-this-corrosion",
@@ -480,7 +574,9 @@
       "location": "Kabuki, EdgeNET",
       "phantomLiberty": true,
       "order": 48,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-the-killing-moon",
@@ -490,7 +586,9 @@
       "location": "City Center, Downtown, Morro Rock",
       "phantomLiberty": true,
       "order": 49,
-      "choiceWarning": "CHOICE-LOCKED LOOT (SONGBIRD ROUTE): Refuse to hand Songbird to Reed and defeat Reed at the launchpad to loot Pariah. Sending Songbird to the moon unlocks Quantum Tuner afterward."
+      "choiceWarning": "CHOICE-LOCKED LOOT (SONGBIRD ROUTE): Refuse to hand Songbird to Reed and defeat Reed at the launchpad to loot Pariah. Sending Songbird to the moon unlocks Quantum Tuner afterward.",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Songbird route, PL): Requires siding with Songbird in Firestarter (locks out Reed route missions/loot)."
     },
     {
       "id": "main-job-colspan-4-if-v-surrenders-songbird-to-reed",
@@ -500,7 +598,9 @@
       "location": "",
       "phantomLiberty": true,
       "order": 50,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-through-pain-to-heaven",
@@ -510,7 +610,9 @@
       "location": "Rancho Coronado",
       "phantomLiberty": true,
       "order": 51,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-colspan-4-if-v-helps-songbird-to-escape",
@@ -520,7 +622,9 @@
       "location": "",
       "phantomLiberty": true,
       "order": 52,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-unfinished-sympathy",
@@ -530,7 +634,9 @@
       "location": "Dogtown, The Moth",
       "phantomLiberty": true,
       "order": 53,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-from-her-to-eternity",
@@ -540,7 +646,9 @@
       "location": "Dogtown, Tranquil Terrace",
       "phantomLiberty": true,
       "order": 54,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Songbird route, PL): Unlocks after sending Songbird to the moon in The Killing Moon (rewards Quantum Tuner)."
     },
     {
       "id": "main-job-nocturne-op55n1",
@@ -550,7 +658,9 @@
       "location": "Heywood, Embers, Watson",
       "phantomLiberty": false,
       "order": 55,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-last-caress",
@@ -560,7 +670,9 @@
       "location": "North Oak, Arasaka Estate",
       "phantomLiberty": false,
       "order": 56,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Arasaka / Devil ending): Choose to trust Hanako Arasaka on Misty's rooftop."
     },
     {
       "id": "main-job-totalimmortal",
@@ -570,7 +682,9 @@
       "location": "Corpo Plaza, Arasaka Tower",
       "phantomLiberty": false,
       "order": 57,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Arasaka / Devil ending): Continuation of Last Caress."
     },
     {
       "id": "main-job-we-gotta-live-together",
@@ -580,7 +694,9 @@
       "location": "Rocky Ridge, Nomad Camp",
       "phantomLiberty": false,
       "order": 58,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Aldecaldos ending): Requires completing Panam's questline (do NOT betray her to Saul) and calling Panam on Misty's rooftop (rewards Amnesty)."
     },
     {
       "id": "main-job-forward-to-death",
@@ -590,7 +706,9 @@
       "location": "Rocky Ridge, Nomad Camp, Maglev Tunnel Construction Site",
       "phantomLiberty": false,
       "order": 59,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Aldecaldos ending): Continuation of We Gotta Live Together."
     },
     {
       "id": "main-job-belly-of-the-beast",
@@ -600,7 +718,9 @@
       "location": "Corpo Plaza, Arasaka Tower",
       "phantomLiberty": false,
       "order": 60,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Aldecaldos ending): Continuation of Forward to Death."
     },
     {
       "id": "main-job-changes",
@@ -610,7 +730,9 @@
       "location": "Cyberspace",
       "phantomLiberty": false,
       "order": 61,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-for-whom-the-bell-tolls",
@@ -620,7 +742,9 @@
       "location": "Little China, Afterlife",
       "phantomLiberty": false,
       "order": 62,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Rogue ending): Requires completing Blistering Love and choosing Rogue on Misty's rooftop."
     },
     {
       "id": "main-job-knockin-on-heavens-door",
@@ -630,7 +754,9 @@
       "location": "Little China, Afterlife, Corpo Plaza",
       "phantomLiberty": false,
       "order": 63,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-changes-64",
@@ -640,7 +766,9 @@
       "location": "Cyberspace",
       "phantomLiberty": false,
       "order": 64,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-dont-fear-the-reaper",
@@ -650,7 +778,9 @@
       "location": "Corpo Plaza, Arasaka Tower",
       "phantomLiberty": false,
       "order": 65,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-changes-66",
@@ -660,7 +790,9 @@
       "location": "Cyberspace",
       "phantomLiberty": false,
       "order": 66,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-where-is-my-mind",
@@ -670,7 +802,9 @@
       "location": "Arasaka Orbital Station",
       "phantomLiberty": false,
       "order": 67,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Arasaka / Devil ending): Epilogue of Totalimmortal."
     },
     {
       "id": "main-job-all-along-the-watchtower",
@@ -680,7 +814,9 @@
       "location": "Rancho Coronado, Dam Viewpoint, Jackson Plains",
       "phantomLiberty": false,
       "order": 68,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-path-of-glory",
@@ -690,7 +826,9 @@
       "location": "Little China, V's Penthouse, Afterlife",
       "phantomLiberty": false,
       "order": 69,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-new-dawn-fades",
@@ -700,7 +838,9 @@
       "location": "West Wind Estate, West Wind Apartments, City Center",
       "phantomLiberty": false,
       "order": 70,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "main-job-who-wants-to-live-forever",
@@ -710,7 +850,9 @@
       "location": "Little China, Misty's Esoterica",
       "phantomLiberty": false,
       "order": 71,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Tower ending, PL): Requires handing Songbird over alive to Reed/Myers."
     },
     {
       "id": "main-job-things-done-changed",
@@ -720,7 +862,33 @@
       "location": "Edward Kernaghan Military Medical Center, Little China, Misty's Esoterica",
       "phantomLiberty": false,
       "order": 72,
-      "choiceWarning": ""
+      "choiceWarning": "",
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (Tower ending, PL): Final epilogue of Who Wants to Live Forever."
+    },
+    {
+      "id": "main-job-never-fade-away-quest",
+      "name": "Never Fade Away (quest)",
+      "type": "Main Job",
+      "group": "Night City — Main Jobs",
+      "location": "The HammerAtlantisArasaka Tower",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 73,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "main-job-practice-makes-perfect",
+      "name": "Practice Makes Perfect",
+      "type": "Main Job",
+      "group": "Night City — Main Jobs",
+      "location": "Japantown, Westbrook",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 74,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-both-sides-now",
@@ -730,7 +898,9 @@
       "location": "Northside, Judy's Apartment",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 73
+      "order": 75,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-ex-factor",
@@ -740,7 +910,9 @@
       "location": "Japantown, Megabuilding H8, Clouds",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 74
+      "order": 76,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-talkin-bout-a-revolution",
@@ -750,7 +922,9 @@
       "location": "Northside, Judy's Apartment",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 75
+      "order": 77,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-pisces",
@@ -760,7 +934,9 @@
       "location": "Japantown, Megabuilding H8, Hiromi's Apartment",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 76
+      "order": 78,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-pyramid-song",
@@ -770,7 +946,9 @@
       "location": "Laguna Bend Reservoir, Abandoned Lake Dwelling",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 77
+      "order": 79,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (choice-locked): Requires completing Pisces WITHOUT accepting Maiko's payment."
     },
     {
       "id": "side-job-riders-on-the-storm",
@@ -780,7 +958,9 @@
       "location": "Rocky Ridge, Mobile Camp, Ingalls Farm",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 78
+      "order": 80,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-with-a-little-help-from-my-friends",
@@ -790,7 +970,9 @@
       "location": "Rocky Ridge, Mobile Camp, Corp-Bud Railroad Station",
       "phantomLiberty": false,
       "choiceWarning": "WARNING — PERMANENT LOCKOUT: Do NOT tell Saul about Panam's Basilisk plan unless you specifically want the free red Shion \"Coyote\". Betraying Panam permanently locks out Queen of the Highway, I'll Fly Away (Stinger), and the Aldecaldos ending.",
-      "order": 79
+      "order": 81,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-queen-of-the-highway",
@@ -800,7 +982,9 @@
       "location": "Rocky Ridge, Mobile Camp/Nomad Camp",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 80
+      "order": 82,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-rebel-rebel",
@@ -810,7 +994,9 @@
       "location": "Rancho Coronado, Foodscape, Capitán Caliente",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 81
+      "order": 83,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after A Like Supreme."
     },
     {
       "id": "side-job-i-dont-wanna-hear-it",
@@ -820,7 +1006,9 @@
       "location": "Little China, Riot",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 82
+      "order": 84,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-off-the-leash",
@@ -830,7 +1018,9 @@
       "location": "Charter Hill, Dark Matter",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 83
+      "order": 85,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after I Don't Wanna Hear It."
     },
     {
       "id": "side-job-boat-drinks",
@@ -840,7 +1030,9 @@
       "location": "Wellsprings, Gold Beach Marina, Northern Oil Fields",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 84
+      "order": 86,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Final Kerry Eurodyne job after Off the Leash."
     },
     {
       "id": "side-job-the-hunt",
@@ -850,7 +1042,9 @@
       "location": "The Glen, NCPD Lab, Red Peaks",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 85
+      "order": 87,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-following-the-river",
@@ -860,7 +1054,9 @@
       "location": "Red Peaks, Kutcher's Home",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 86
+      "order": 88,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after completing River Ward's The Hunt (rewards Crash)."
     },
     {
       "id": "side-job-chippin-in",
@@ -870,7 +1066,9 @@
       "location": "Little China, Afterlife, Northside",
       "phantomLiberty": false,
       "choiceWarning": "CHOICE-LOCKED LOOT: Spare Jeremiah Grayson (or loot the access card from his body) to lower the shipping container and claim Johnny's Porsche 911. Always pick up Malorian Arms 3516 when Grayson drops it.",
-      "order": 87
+      "order": 89,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-a-cool-metal-fire",
@@ -880,7 +1078,9 @@
       "location": "Northside, Ryder's Clinic, Downtown",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 88
+      "order": 90,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-blistering-love",
@@ -890,7 +1090,9 @@
       "location": "Little China, Afterlife, North Oak",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 89
+      "order": 91,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after completing Chippin' In and agreeing to take Rogue on a date."
     },
     {
       "id": "side-job-holdin-on",
@@ -900,7 +1102,9 @@
       "location": "North Oak, North Oak Sign, Villa Eurodyne",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 90
+      "order": 92,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after completing Blistering Love (starts Kerry Eurodyne's questline)."
     },
     {
       "id": "side-job-second-conflict",
@@ -910,7 +1114,9 @@
       "location": "North Oak, Villa Eurodyne, Denny's Mansion",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 91
+      "order": 93,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after Holdin' On (Doom Doom available here ONLY if Dum Dum survived The Pickup)."
     },
     {
       "id": "side-job-a-like-supreme",
@@ -920,7 +1126,9 @@
       "location": "Arroyo, Red Dirt",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 92
+      "order": 94,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after Second Conflict (rewards Archangel)."
     },
     {
       "id": "side-job-heroes",
@@ -930,7 +1138,9 @@
       "location": "Megabuilding H10, V's Apartment, Heywood",
       "phantomLiberty": false,
       "choiceWarning": "CHOICE-LOCKED LOOT: Send Jackie's body to his family (NOT Viktor) during The Heist so Heroes unlocks properly. Wait 24h after the funeral and return to the altar at El Coyote Cojo for La Chingona Dorada.",
-      "order": 93
+      "order": 95,
+      "choiceLocked": true,
+      "unlockCondition": "Choice-affected: Send Jackie's body to his family (NOT Viktor) in The Heist for the full funeral and La Chingona Dorada."
     },
     {
       "id": "side-job-i-fought-the-law",
@@ -940,7 +1150,9 @@
       "location": "Wellsprings, Wellsprings Water Treatment Facility, The Glen",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 94
+      "order": 96,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-dream-on",
@@ -950,7 +1162,9 @@
       "location": "Charter Hill, Peralezes' Apartment, Northside",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 95
+      "order": 97,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-sinnerman",
@@ -960,7 +1174,9 @@
       "location": "Arroyo",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 96
+      "order": 98,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-there-is-a-light-that-never-goes-out",
@@ -970,7 +1186,9 @@
       "location": "Rancho Coronado, El-Ahmar House, PieZ",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 97
+      "order": 99,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (choice-locked): Requires agreeing to go with Joshua Stephenson in Sinnerman instead of killing him."
     },
     {
       "id": "side-job-they-wont-go-when-i-go",
@@ -980,7 +1198,9 @@
       "location": "Japantown, Fourth Wall Studios",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 98
+      "order": 100,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-the-beast-in-me",
@@ -990,7 +1210,9 @@
       "location": "Arroyo, Claire's Garage, Arasaka Waterfront (dependent)",
       "phantomLiberty": false,
       "choiceWarning": "CHOICE-LOCKED LOOT: Convince Claire in the previous dialogue and at the crash site to SPARE Sampson. Keeping Sampson alive gives you Type-66 \"Cthulhu\" for free a few days later AND you still get Mackinaw \"Beast\".",
-      "order": 99
+      "order": 101,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-the-beast-in-me-city-center",
@@ -1000,7 +1222,9 @@
       "location": "Corporate Plaza, Vista del Rey, Wellsprings",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 100
+      "order": 102,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-the-beast-in-me-badlands",
@@ -1010,7 +1234,9 @@
       "location": "Laguna Bend Reservoir, Laguna Bend Dam, Jackson Plains",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 101
+      "order": 103,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-the-beast-in-me-santo-domingo",
@@ -1020,7 +1246,9 @@
       "location": "Arroyo, Rancho Coronado",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 102
+      "order": 104,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-the-beast-in-me-the-big-race",
@@ -1030,7 +1258,9 @@
       "location": "Charter Hill, Northside, Kabuki (dependent)",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 103
+      "order": 105,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-human-nature",
@@ -1040,7 +1270,9 @@
       "location": "Megabuilding H10, V's Apartment",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 104
+      "order": 106,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-tune-up",
@@ -1050,7 +1282,9 @@
       "location": "Vista del Rey, Delamain Corp Headquarters",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 105
+      "order": 107,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy",
@@ -1060,7 +1294,9 @@
       "location": "Vista del Rey, Delamain Corp Headquarters",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 106
+      "order": 108,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy-wellsprings",
@@ -1070,7 +1306,9 @@
       "location": "Wellsprings",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 107
+      "order": 109,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy-north-oak",
@@ -1080,7 +1318,9 @@
       "location": "North Oak, North Oak Sign, Vista del Rey",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 108
+      "order": 110,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy-coastview",
@@ -1090,7 +1330,9 @@
       "location": "Coastview",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 109
+      "order": 111,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy-rancho-coronado",
@@ -1100,7 +1342,9 @@
       "location": "Rancho Coronado",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 110
+      "order": 112,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy-northside",
@@ -1110,7 +1354,9 @@
       "location": "Northside",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 111
+      "order": 113,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy-badlands",
@@ -1120,7 +1366,9 @@
       "location": "Red Peaks, Municipal Landfill",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 112
+      "order": 114,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-epistrophy-the-glen",
@@ -1130,7 +1378,9 @@
       "location": "The Glen",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 113
+      "order": 115,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-dont-lose-your-mind",
@@ -1140,7 +1390,9 @@
       "location": "Vista del Rey, Delamain Corp Headquarters",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 114
+      "order": 116,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-new-person-same-old-mistakes",
@@ -1150,7 +1402,9 @@
       "location": "The Glen, Coyoacan",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 115
+      "order": 117,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (PL): Unlocks after completing Gig: Waiting for Dodger (check Bill's hot dog stand)."
     },
     {
       "id": "side-job-the-gig",
@@ -1160,7 +1414,9 @@
       "location": "Japantown, Jig-Jig Street, Pachinko Parlor",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 116
+      "order": 118,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-the-gun",
@@ -1170,7 +1426,9 @@
       "location": "Megabuilding H10",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 117
+      "order": 119,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "side-job-the-gift",
@@ -1180,7 +1438,117 @@
       "location": "Kabuki, Edge Net",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 118
+      "order": 120,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-a-like-supreme-quest",
+      "name": "A Like Supreme (quest)",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 121,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-chippin-in-quest",
+      "name": "Chippin' In (quest)",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Little ChinaNorthsideNorthern Oil Fields, Watson",
+      "objective": "|district = Watson",
+      "phantomLiberty": false,
+      "order": 122,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-houses-in-motion-makeovers",
+      "name": "Houses In Motion: Makeovers",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Little China, Watson",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 123,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-off-the-leash-quest",
+      "name": "Off the Leash (quest)",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Charter Hill, Westbrook",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 124,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-second-conflict-quest",
+      "name": "Second Conflict (quest)",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Northside, Watson",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 125,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-welcome-home-corpo-plaza",
+      "name": "Welcome Home: Corpo Plaza",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Corpo Plaza, City Center",
+      "objective": "Rent the Corpo Plaza apartment: (€$110,000, one-time fee)",
+      "phantomLiberty": false,
+      "order": 126,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-welcome-home-japantown",
+      "name": "Welcome Home: Japantown",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Japantown, Westbrook",
+      "objective": "Rent the Japantown Plaza apartment: (€$30,000, one-time fee)",
+      "phantomLiberty": false,
+      "order": 127,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-welcome-home-northside",
+      "name": "Welcome Home: Northside",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "Northside, Watson",
+      "objective": "Rent the Northside apartment: (€$10,000, one-time fee)",
+      "phantomLiberty": false,
+      "order": 128,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "side-job-welcome-home-the-glen",
+      "name": "Welcome Home: The Glen",
+      "type": "Side Job",
+      "group": "Night City — Side Jobs",
+      "location": "The Glen, Heywood",
+      "objective": "Rent the The Glen Plaza apartment: (€$80,000, one-time fee)",
+      "phantomLiberty": false,
+      "order": 129,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-venus-in-furs",
@@ -1190,7 +1558,9 @@
       "location": "Kabuki, No-Tell Motel",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 119
+      "order": 130,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (choice-locked): Requires siding with Meredith Stout (or paying Maelstrom with her credchip) in The Pickup. Rewards Sir John Phallustiff."
     },
     {
       "id": "minor-job-ill-fly-away",
@@ -1200,7 +1570,9 @@
       "location": "Rocky Ridge, Mobile Camp",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 120
+      "order": 131,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-gun-music",
@@ -1210,7 +1582,9 @@
       "location": "Arroyo",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 121
+      "order": 132,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-space-oddity",
@@ -1220,7 +1594,9 @@
       "location": "Rancho Coronado, Jackson Plains",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 122
+      "order": 133,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-only-pain",
@@ -1230,7 +1606,9 @@
       "location": "Corpo Plaza",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 123
+      "order": 134,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-love-rollercoaster",
@@ -1240,7 +1618,9 @@
       "location": "Coastview, Eden Beach",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 124
+      "order": 135,
+      "choiceLocked": true,
+      "unlockCondition": "Missable hidden job: Must be started by talking to the guys at the Pacifica rollercoaster BEFORE completing Double Life."
     },
     {
       "id": "minor-job-machine-gun",
@@ -1250,7 +1630,9 @@
       "location": "Kabuki, Yaiba Tower",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 125
+      "order": 136,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-stadium-love",
@@ -1260,7 +1642,9 @@
       "location": "Rancho Coronado, The Badlands Dam",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 126
+      "order": 137,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-happy-together",
@@ -1270,7 +1654,9 @@
       "location": "Little China, Megabuilding H10, North Oak",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 127
+      "order": 138,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-shoot-to-thrill",
@@ -1280,7 +1666,9 @@
       "location": "Little China, Megabuilding H10",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 128
+      "order": 139,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-burning-desire-night-moves",
@@ -1290,7 +1678,9 @@
       "location": "Little China, Northside, Ryder's Clinic",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 129
+      "order": 140,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-a-day-in-the-life",
@@ -1300,7 +1690,9 @@
       "location": "Arroyo, The Manufactory",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 130
+      "order": 141,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-imagine",
@@ -1310,7 +1702,9 @@
       "location": "Corpo Plaza, Reconciliation Park",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 131
+      "order": 142,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-stairway-to-heaven",
@@ -1320,7 +1714,9 @@
       "location": "Japantown",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 132
+      "order": 143,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Second Zen Master meditation — unlocks after Imagine."
     },
     {
       "id": "minor-job-poem-of-the-atoms",
@@ -1330,7 +1726,9 @@
       "location": "North Oak",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 133
+      "order": 144,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Third Zen Master meditation — unlocks after Stairway to Heaven."
     },
     {
       "id": "minor-job-meetings-along-the-edge",
@@ -1340,7 +1738,9 @@
       "location": "Jackson Plains",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 134
+      "order": 145,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Final Zen Master meditation — unlocks after Poem of the Atoms."
     },
     {
       "id": "minor-job-spellbound",
@@ -1350,7 +1750,9 @@
       "location": "Westbrook, Charter Hill, Little China",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 135
+      "order": 146,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-kold-mirage",
@@ -1360,7 +1762,9 @@
       "location": "Little China, Afterlife, Red Peaks",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 136
+      "order": 147,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-small-man-big-mouth",
@@ -1370,7 +1774,9 @@
       "location": "The Glen, El Coyote Cojo, Rancho Coronado",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 137
+      "order": 148,
+      "choiceLocked": true,
+      "unlockCondition": "Lifepath-locked (2nd mission): Streetkid lifepath only — unlocks in Act 2 from Kirk Sawyer."
     },
     {
       "id": "minor-job-killing-in-the-name",
@@ -1380,7 +1786,9 @@
       "location": "Little China, Megabuilding H10, Rancho Coronado",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 138
+      "order": 149,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-violence",
@@ -1390,7 +1798,9 @@
       "location": "Little China, No-Tell Motel",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 139
+      "order": 150,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-fortunate-son",
@@ -1400,7 +1810,9 @@
       "location": "Little China, Night City Medical Center",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 140
+      "order": 151,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-ezekiel-saw-the-wheel",
@@ -1410,7 +1822,9 @@
       "location": "Arroyo, BuryGer",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 141
+      "order": 152,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-the-ballad-of-buck-ravers",
@@ -1420,7 +1834,9 @@
       "location": "Japantown, Cherry Blossom Market",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 142
+      "order": 153,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-full-disclosure",
@@ -1430,7 +1846,9 @@
       "location": "Little China, Sandra Dorsett's Apartment",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 143
+      "order": 154,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-beat-on-the-brat",
@@ -1440,7 +1858,9 @@
       "location": "Little China, Megabuilding H10, Coastview",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 144
+      "order": 155,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-beat-on-the-brat-kabuki",
@@ -1450,7 +1870,9 @@
       "location": "Kabuki",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 145
+      "order": 156,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-beat-on-the-brat-arroyo",
@@ -1460,7 +1882,9 @@
       "location": "Arroyo",
       "phantomLiberty": false,
       "choiceWarning": "CHOICE-LOCKED LOOT: Before starting the fight with Buck, choose the dialogue option that makes him bet his rifle (or taunt him after winning) to claim O'Five.",
-      "order": 146
+      "order": 157,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-beat-on-the-brat-the-glen",
@@ -1470,7 +1894,9 @@
       "location": "The Glen",
       "phantomLiberty": false,
       "choiceWarning": "CHOICE-LOCKED LOOT: After beating Cesar, choose to keep the car (you can still let him keep the money) to unlock Alvarado \"Vato\".",
-      "order": 147
+      "order": 158,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-beat-on-the-brat-pacifica",
@@ -1480,7 +1906,9 @@
       "location": "Coastview",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 148
+      "order": 159,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-beat-on-the-brat-rancho-coronado",
@@ -1490,7 +1918,9 @@
       "location": "Rancho Coronado",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 149
+      "order": 160,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-the-prophets-song",
@@ -1500,7 +1930,9 @@
       "location": "Little China, Urmland Street, Northside",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 150
+      "order": 161,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-every-breath-you-take",
@@ -1510,7 +1942,9 @@
       "location": "Kabuki, Kabuki Roundabout",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 151
+      "order": 162,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-the-highwayman",
@@ -1520,7 +1954,9 @@
       "location": "Rancho Coronado, Josie Alcazar's House, James Ito's Garage",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 152
+      "order": 163,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-bullets",
@@ -1530,7 +1966,9 @@
       "location": "Downtown, Jinguji",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 153
+      "order": 164,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-sacrum-profanum-losing-my-religion",
@@ -1540,7 +1978,9 @@
       "location": "Little China, Abandoned Warehouse",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 154
+      "order": 165,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-fool-on-the-hill",
@@ -1550,7 +1990,9 @@
       "location": "Little China, Misty's Esoterica",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 155
+      "order": 166,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-you-tell-me",
@@ -1560,7 +2002,9 @@
       "location": "Little China, Misty's Esoterica",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 156
+      "order": 167,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-send-in-the-clowns",
@@ -1570,7 +2014,9 @@
       "location": "Japantown, Cherry Blossom Market, Little China",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 157
+      "order": 168,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-sweet-dreams",
@@ -1580,7 +2026,9 @@
       "location": "Japantown, Cherry Blossom Market, Scavenger Den",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 158
+      "order": 169,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-i-can-see-clearly-now",
@@ -1590,7 +2038,9 @@
       "location": "Japantown, Megabuilding H8",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 159
+      "order": 170,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-spray-paint",
@@ -1600,7 +2050,9 @@
       "location": "Japantown, Megabuilding H8",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 160
+      "order": 171,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks after helping Brendan in I Can See Clearly Now."
     },
     {
       "id": "minor-job-coin-operated-boy",
@@ -1610,7 +2062,9 @@
       "location": "Japantown, Megabuilding H8, The Glen",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 161
+      "order": 172,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Final Brendan job — unlocks after Spray Paint."
     },
     {
       "id": "minor-job-big-in-japan",
@@ -1620,7 +2074,9 @@
       "location": "Little China, Afterlife, Kabuki",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 162
+      "order": 173,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-raymond-chandler-evening",
@@ -1630,7 +2086,9 @@
       "location": "The Glen, El Coyote Cojo",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 163
+      "order": 174,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-war-pigs",
@@ -1640,7 +2098,9 @@
       "location": "Kabuki",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 164
+      "order": 175,
+      "choiceLocked": true,
+      "unlockCondition": "Lifepath-locked (2nd mission): Corpo lifepath only — unlocks in Act 2 (loot Apparition from Frank)."
     },
     {
       "id": "minor-job-these-boots-are-made-for-walkin",
@@ -1650,7 +2110,9 @@
       "location": "Red Peaks, Municipal Landfill",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 165
+      "order": 176,
+      "choiceLocked": true,
+      "unlockCondition": "Lifepath-locked (2nd mission): Nomad lifepath only — unlocks in Act 2 (recover Galena \"Rattler\")."
     },
     {
       "id": "minor-job-psycho-killer",
@@ -1660,7 +2122,9 @@
       "location": "Kabuki, Yaiba Tower",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 166
+      "order": 177,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-sex-on-wheels",
@@ -1670,7 +2134,9 @@
       "location": "Rancho Coronado, Rancho Coronado Container Freight Station",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 167
+      "order": 178,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission: Unlocks shortly after completing Gig: Life's Work (rewards free Quadra Turbo-R V-Tech)."
     },
     {
       "id": "minor-job-paid-in-full",
@@ -1680,7 +2146,9 @@
       "location": "Little China, Viktor's Clinic",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 168
+      "order": 179,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-murk-man-returns-again-once-more-forever",
@@ -1690,7 +2158,9 @@
       "location": "Rocky Ridge",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 169
+      "order": 180,
+      "choiceLocked": true,
+      "unlockCondition": "Unlocks after Ghost Town + Street Cred 40 (NOT missable — free Caliburn \"Murkmobile\")."
     },
     {
       "id": "minor-job-dressed-to-kill",
@@ -1700,7 +2170,9 @@
       "location": "Rocky Ridge, Desert Film Set",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 170
+      "order": 181,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-upgrade-u",
@@ -1710,7 +2182,9 @@
       "location": "Little China, Viktor's Clinic",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 171
+      "order": 182,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-over-the-edge",
@@ -1720,7 +2194,9 @@
       "location": "Rancho Coronado, Megabuilding H4",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 172
+      "order": 183,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-im-in-love-with-my-car",
@@ -1730,7 +2206,9 @@
       "location": "Northside",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 173
+      "order": 184,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-i-really-want-to-stay-at-your-house",
@@ -1740,7 +2218,9 @@
       "location": "mq055_romance",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 174
+      "order": 185,
+      "choiceLocked": true,
+      "unlockCondition": "Repeatable romance hangout job — unlocks after completing a romance partner's questline."
     },
     {
       "id": "minor-job-the-distance",
@@ -1750,7 +2230,9 @@
       "location": "mq056_race_replay",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 175
+      "order": 186,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-motorbreath",
@@ -1760,7 +2242,9 @@
       "location": "mq057_motorbreath",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 176
+      "order": 187,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-where-eagles-dare",
@@ -1770,7 +2254,9 @@
       "location": "Claire Russell",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 177
+      "order": 188,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-freedom",
@@ -1780,7 +2266,9 @@
       "location": "mq059_freedom",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 178
+      "order": 189,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-nitro-youth-energy",
@@ -1790,7 +2278,9 @@
       "location": "Charter Hill, Kiroshi Campus",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 179
+      "order": 190,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-welcome-to-paradise",
@@ -1800,7 +2290,9 @@
       "location": "Kabuki",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 180
+      "order": 191,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-clampdown",
@@ -1810,7 +2302,9 @@
       "location": "Arroyo",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 181
+      "order": 192,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-shape-of-a-pony",
@@ -1820,7 +2314,9 @@
       "location": "Biotechnica Flats",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 182
+      "order": 193,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-career-opportunities",
@@ -1830,7 +2326,9 @@
       "location": "Little China, Night City Medical Center",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 183
+      "order": 194,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-last-call",
@@ -1840,7 +2338,9 @@
       "location": "Little China, V's Apartment (Stash)",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 184
+      "order": 195,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-professional-widow",
@@ -1850,7 +2350,9 @@
       "location": "Little China, V's Apartment (Stash)",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 185
+      "order": 196,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-every-grain-of-sand",
@@ -1860,7 +2362,9 @@
       "location": "Little China, Megabuilding H10 (Parking Garage)",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 186
+      "order": 197,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-god-bless-this-mess",
@@ -1870,7 +2374,9 @@
       "location": "Little China, V's Apartment (Stash)",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 187
+      "order": 198,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-ride-captain-ride",
@@ -1880,7 +2386,9 @@
       "location": "Little China, V's Apartment (Stash)",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 188
+      "order": 199,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-gas-gas-gas",
@@ -1890,7 +2398,9 @@
       "location": "Little China, Megabuilding H10 (Parking Garage)",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 189
+      "order": 200,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-tomorrow-never-knows",
@@ -1900,7 +2410,9 @@
       "location": "Coastview, Dogtown Gate, Dogtown",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 190
+      "order": 201,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-balls-to-the-wall",
@@ -1910,7 +2422,9 @@
       "location": "Dogtown, Black Sapphire",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 191
+      "order": 202,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-dazed-and-confused",
@@ -1920,7 +2434,9 @@
       "location": "Dogtown, Brainporium, Lina's Residence",
       "phantomLiberty": true,
       "choiceWarning": "CHOICE-LOCKED LOOT: Have Lina Malina tell Tool that he is her sister to unlock the free Arch \"Malina Mobile\" motorcycle (in addition to Baby Boomer).",
-      "order": 192
+      "order": 203,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-run-this-town",
@@ -1930,7 +2446,9 @@
       "location": "Dogtown, Heavy Hearts",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 193
+      "order": 204,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (PL): Unlocks after Hansen's fate in Firestarter (rewards Mancinella)."
     },
     {
       "id": "minor-job-shot-by-both-sides",
@@ -1940,7 +2458,9 @@
       "location": "Wellsprings, Bree Whitney's Apartment, Dogtown",
       "phantomLiberty": true,
       "choiceWarning": "CHOICE-LOCKED LOOT: Side with Bree and kill Dante Caruso to loot Ol' Reliable (you can ALSO pick up Riskit from the small table). Siding with Dante gives only Riskit and locks out Ol' Reliable.",
-      "order": 194
+      "order": 205,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-no-easy-way-out",
@@ -1950,7 +2470,9 @@
       "location": "Dogtown, Montezuma's Throne, Digimmortal",
       "phantomLiberty": true,
       "choiceWarning": "CHOICE-LOCKED LOOT: When Angelica Whelan arrives at the clinic, REFUSE her deal and defeat her to loot Cheetah. Accepting her deal locks you out of Cheetah.",
-      "order": 195
+      "order": 206,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-moving-heat",
@@ -1960,7 +2482,9 @@
       "location": "Dogtown, EBM Petrochem Stadium",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 196
+      "order": 207,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (PL): Unlocks after Firestarter (steal Sport R-7 \"Charon\")."
     },
     {
       "id": "minor-job-dirty-second-hands",
@@ -1970,7 +2494,9 @@
       "location": "Dogtown, EBM Petrochem Stadium",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 197
+      "order": 208,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-voodoo-treasure",
@@ -1980,7 +2506,9 @@
       "location": "Dogtown, The Needle",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 198
+      "order": 209,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-money-for-nothing",
@@ -1990,7 +2518,9 @@
       "location": "Dogtown, Organitopia, Longshore Stacks",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 199
+      "order": 210,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-the-show-must-go-on",
@@ -2000,7 +2530,9 @@
       "location": "Wellsprings, Wellsprings Docks",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 200
+      "order": 211,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-corpo-of-the-month",
@@ -2010,7 +2542,9 @@
       "location": "Dogtown, Luxor High Wellness Spa",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 201
+      "order": 212,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-addicted-to-chaos",
@@ -2020,7 +2554,9 @@
       "location": "Dogtown, Terra Cognita",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 202
+      "order": 213,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (choice-locked, PL): Requires SPARING Leon Rinder in Gig: The Man Who Killed Jason Foreman (code 1975 for Dezerter)."
     },
     {
       "id": "minor-job-go-your-own-way",
@@ -2030,7 +2566,9 @@
       "location": "Dogtown, Longshore Stacks",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 203
+      "order": 214,
+      "choiceLocked": true,
+      "unlockCondition": "2nd mission (choice-locked, PL): Requires choosing to LET HASAN GO in Gig: Prototype in the Scraper (rewards Ambition)."
     },
     {
       "id": "minor-job-one-way-or-another",
@@ -2040,7 +2578,9 @@
       "location": "Dogtown",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 204
+      "order": 215,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-hi-ho-silver-lining",
@@ -2050,7 +2590,9 @@
       "location": "Heavy Hearts",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 205
+      "order": 216,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-push-it-to-the-limit",
@@ -2060,7 +2602,9 @@
       "location": "Corpo Plaza, Arasaka Port",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 206
+      "order": 217,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-just-another-story",
@@ -2070,7 +2614,9 @@
       "location": "N/A",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 207
+      "order": 218,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-baby-let-me-take-you",
@@ -2080,7 +2626,9 @@
       "location": "Corpo Plaza, Arasaka Port",
       "phantomLiberty": true,
       "choiceWarning": "",
-      "order": 208
+      "order": 219,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "minor-job-beat-on-the-brat-the-champ",
@@ -2091,7 +2639,57 @@
       "objective": "Final championship bout against Razor Hughes",
       "phantomLiberty": false,
       "choiceWarning": "",
-      "order": 209
+      "order": 220,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "minor-job-burning-desire",
+      "name": "Burning Desire",
+      "type": "Minor Job",
+      "group": "Night City — Minor Jobs",
+      "location": "Little ChinaNorthside, Watson",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 221,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "minor-job-i-really-want-to-stay-at-your-house-quest",
+      "name": "I Really Want to Stay at Your House (quest)",
+      "type": "Minor Job",
+      "group": "Night City — Minor Jobs",
+      "location": "|location =, |sub_district =",
+      "objective": "|district =",
+      "phantomLiberty": false,
+      "order": 222,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "minor-job-sacrum-profanum",
+      "name": "Sacrum Profanum",
+      "type": "Minor Job",
+      "group": "Night City — Minor Jobs",
+      "location": "Northside, Watson",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 223,
+      "choiceLocked": false,
+      "unlockCondition": ""
+    },
+    {
+      "id": "minor-job-the-ballad-of-buck-ravers-quest",
+      "name": "The Ballad of Buck Ravers (quest)",
+      "type": "Minor Job",
+      "group": "Night City — Minor Jobs",
+      "location": "Japantown, Westbrook",
+      "objective": "|district = Westbrook",
+      "phantomLiberty": false,
+      "order": 224,
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-dancing-on-a-minefield",
@@ -2101,8 +2699,10 @@
       "location": "Vasquez Pass, Badlands",
       "objective": "Retrieve the abandoned car from the minefield and deliver it to Dakota",
       "phantomLiberty": false,
-      "order": 210,
-      "choiceWarning": ""
+      "order": 225,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-flying-drugs",
@@ -2112,8 +2712,10 @@
       "location": "Red Peaks, Badlands",
       "objective": "Eliminate cause for drone disappearance",
       "phantomLiberty": false,
-      "order": 211,
-      "choiceWarning": ""
+      "order": 226,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-goodbye-night-city",
@@ -2123,8 +2725,10 @@
       "location": "Jackson Plains, Badlands",
       "objective": "Rescue Bruce Welby",
       "phantomLiberty": false,
-      "order": 212,
-      "choiceWarning": ""
+      "order": 227,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-mia",
@@ -2134,8 +2738,10 @@
       "location": "Biotechnica Flats, Badlands",
       "objective": "Find Benedict McAdams",
       "phantomLiberty": false,
-      "order": 213,
-      "choiceWarning": ""
+      "order": 228,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-no-fixers",
@@ -2145,8 +2751,10 @@
       "location": "Rocky Ridge, Badlands",
       "objective": "Rescue Iris Tanner",
       "phantomLiberty": false,
-      "order": 214,
-      "choiceWarning": ""
+      "order": 229,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-sparring-partner",
@@ -2156,8 +2764,10 @@
       "location": "Red Peaks, Badlands",
       "objective": "Retrieve data from broken training bot",
       "phantomLiberty": false,
-      "order": 215,
-      "choiceWarning": ""
+      "order": 230,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-trevor-s-last-ride",
@@ -2167,8 +2777,10 @@
       "location": "Biotechnica Flats, Badlands",
       "objective": "Find Trevor's remains and deliver them to his family",
       "phantomLiberty": false,
-      "order": 216,
-      "choiceWarning": ""
+      "order": 231,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-a-lack-of-empathy",
@@ -2178,8 +2790,10 @@
       "location": "Corpo Plaza, City Center",
       "objective": "Upload a virus to Empathy's subnet",
       "phantomLiberty": false,
-      "order": 217,
-      "choiceWarning": ""
+      "order": 232,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-an-inconvenient-killer",
@@ -2189,8 +2803,10 @@
       "location": "Downtown, City Center",
       "objective": "Neutralize Jack Mausser",
       "phantomLiberty": false,
-      "order": 218,
-      "choiceWarning": ""
+      "order": 233,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-guinea-pigs",
@@ -2200,8 +2816,10 @@
       "location": "Downtown, City Center",
       "objective": "Eliminate Joanne Koch",
       "phantomLiberty": false,
-      "order": 219,
-      "choiceWarning": ""
+      "order": 234,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-serial-suicide",
@@ -2211,8 +2829,10 @@
       "location": "Corpo Plaza, City Center",
       "objective": "Steal CCTV footage",
       "phantomLiberty": false,
-      "order": 220,
-      "choiceWarning": ""
+      "order": 235,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-the-frolics-of-councilwoman-cole",
@@ -2222,8 +2842,10 @@
       "location": "Downtown, City Center",
       "objective": "Steal recordings of Eva Cole",
       "phantomLiberty": false,
-      "order": 221,
-      "choiceWarning": ""
+      "order": 236,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-eye-for-an-eye",
@@ -2233,8 +2855,10 @@
       "location": "The Glen, Heywood",
       "objective": "Neutralize Tucker Albach",
       "phantomLiberty": false,
-      "order": 222,
-      "choiceWarning": ""
+      "order": 237,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-fifth-column",
@@ -2244,8 +2868,10 @@
       "location": "The Glen, Heywood",
       "objective": "Steal data on Javier Alvarado's embezzlement activity",
       "phantomLiberty": false,
-      "order": 223,
-      "choiceWarning": ""
+      "order": 238,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-going-up-or-down",
@@ -2255,8 +2881,10 @@
       "location": "The Glen, Heywood",
       "objective": "Steal the Scandium rods",
       "phantomLiberty": false,
-      "order": 224,
-      "choiceWarning": ""
+      "order": 239,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-hot-merchandise",
@@ -2266,8 +2894,10 @@
       "location": "Wellsprings, Heywood",
       "objective": "Neutralize Rebeca Price",
       "phantomLiberty": false,
-      "order": 225,
-      "choiceWarning": ""
+      "order": 240,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-jeopardy",
@@ -2277,8 +2907,10 @@
       "location": "Vista del Rey, Heywood",
       "objective": "Shard with daemon program",
       "phantomLiberty": false,
-      "order": 226,
-      "choiceWarning": ""
+      "order": 241,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-life-s-work",
@@ -2288,8 +2920,10 @@
       "location": "The Glen, Heywood",
       "objective": "Upload a virus and retrieve Jake Estevez's custom car",
       "phantomLiberty": false,
-      "order": 227,
-      "choiceWarning": ""
+      "order": 242,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-old-friends",
@@ -2299,8 +2933,10 @@
       "location": "Vista del Rey, Heywood",
       "objective": "Neutralize Karubo Bairei",
       "phantomLiberty": false,
-      "order": 228,
-      "choiceWarning": ""
+      "order": 243,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-on-a-tight-leash",
@@ -2310,8 +2946,10 @@
       "location": "Wellsprings, Heywood",
       "objective": "Neutralize José Luis",
       "phantomLiberty": false,
-      "order": 229,
-      "choiceWarning": ""
+      "order": 244,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-psychofan",
@@ -2321,8 +2959,10 @@
       "location": "The Glen, Heywood",
       "objective": "Steal Kerry Eurodyne's guitar",
       "phantomLiberty": false,
-      "order": 230,
-      "choiceWarning": ""
+      "order": 245,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-sr-ladrillo-s-private-collection",
@@ -2332,8 +2972,10 @@
       "location": "Vista del Rey, Heywood",
       "objective": "Steal data from a computer",
       "phantomLiberty": false,
-      "order": 231,
-      "choiceWarning": ""
+      "order": 246,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-the-lord-giveth-and-taketh-away",
@@ -2343,8 +2985,10 @@
       "location": "Wellsprings, Heywood",
       "objective": "Retrieve the Militech car purchased by the nomads",
       "phantomLiberty": false,
-      "order": 232,
-      "choiceWarning": ""
+      "order": 247,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-big-pete-s-got-big-problems",
@@ -2354,8 +2998,10 @@
       "location": "Night City",
       "objective": "",
       "phantomLiberty": false,
-      "order": 233,
-      "choiceWarning": ""
+      "order": 248,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-bring-me-the-head-of-gustavo-orta",
@@ -2365,8 +3011,10 @@
       "location": "Night City",
       "objective": "",
       "phantomLiberty": false,
-      "order": 234,
-      "choiceWarning": ""
+      "order": 249,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-dogtown-saints",
@@ -2376,8 +3024,10 @@
       "location": "Night City",
       "objective": "",
       "phantomLiberty": false,
-      "order": 235,
-      "choiceWarning": ""
+      "order": 250,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-family-heirloom",
@@ -2387,8 +3037,10 @@
       "location": "Night City",
       "objective": "",
       "phantomLiberty": false,
-      "order": 236,
-      "choiceWarning": ""
+      "order": 251,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-radar-love",
@@ -2398,8 +3050,10 @@
       "location": "Night City",
       "objective": "",
       "phantomLiberty": false,
-      "order": 237,
-      "choiceWarning": ""
+      "order": 252,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-until-death-do-us-part",
@@ -2409,8 +3063,10 @@
       "location": "Night City",
       "objective": "",
       "phantomLiberty": false,
-      "order": 238,
-      "choiceWarning": ""
+      "order": 253,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-we-have-your-wife",
@@ -2420,8 +3076,10 @@
       "location": "Night City",
       "objective": "",
       "phantomLiberty": false,
-      "order": 239,
-      "choiceWarning": ""
+      "order": 254,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-heaviest-of-hearts",
@@ -2431,8 +3089,10 @@
       "location": "Dogtown, Pacifica",
       "objective": "Complete assignment from Michael Maldonado",
       "phantomLiberty": false,
-      "order": 240,
-      "choiceWarning": ""
+      "order": 255,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-prototype-in-the-scraper",
@@ -2442,8 +3102,10 @@
       "location": "Dogtown, Pacifica",
       "objective": "Retrieve a prototype implant and its schematics",
       "phantomLiberty": false,
-      "order": 241,
-      "choiceWarning": "CHOICE-LOCKED LOOT: Choose to LET HASAN GO at the end of the gig. Handing him to Zetatech locks out Go Your Own Way and the Ambition pistol."
+      "order": 256,
+      "choiceWarning": "CHOICE-LOCKED LOOT: Choose to LET HASAN GO at the end of the gig. Handing him to Zetatech locks out Go Your Own Way and the Ambition pistol.",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-roads-to-redemption",
@@ -2453,8 +3115,10 @@
       "location": "Dogtown, Pacifica",
       "objective": "Thwart a terrorist attack",
       "phantomLiberty": false,
-      "order": 242,
-      "choiceWarning": ""
+      "order": 257,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-spy-in-the-jungle",
@@ -2464,8 +3128,10 @@
       "location": "Dogtown, Pacifica",
       "objective": "Find Mark Bana",
       "phantomLiberty": false,
-      "order": 243,
-      "choiceWarning": ""
+      "order": 258,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-talent-academy",
@@ -2475,8 +3141,10 @@
       "location": "Dogtown, Pacifica",
       "objective": "Acquire Fiona Vargas' clients' data",
       "phantomLiberty": false,
-      "order": 244,
-      "choiceWarning": ""
+      "order": 259,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-the-man-who-killed-jason-foreman",
@@ -2486,8 +3154,10 @@
       "location": "Dogtown, Pacifica",
       "objective": "Neutralize Leon Rinder",
       "phantomLiberty": false,
-      "order": 245,
-      "choiceWarning": "CHOICE-LOCKED LOOT: Spare Leon Rinder at the end to receive his stash coordinates and code 1975 (triggers Addicted to Chaos for the Dezerter shotgun)."
+      "order": 260,
+      "choiceWarning": "CHOICE-LOCKED LOOT: Spare Leon Rinder at the end to receive his stash coordinates and code 1975 (triggers Addicted to Chaos for the Dezerter shotgun).",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-treating-symptoms",
@@ -2497,8 +3167,10 @@
       "location": "Dogtown, Pacifica",
       "objective": "Eliminate Milko Alexis",
       "phantomLiberty": false,
-      "order": 246,
-      "choiceWarning": ""
+      "order": 261,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-two-wrongs-makes-us-right",
@@ -2508,8 +3180,10 @@
       "location": "West Wind Estate, Pacifica",
       "objective": "Steal a van hauling the Animals' medical supplies",
       "phantomLiberty": false,
-      "order": 247,
-      "choiceWarning": ""
+      "order": 262,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-waiting-for-dodger",
@@ -2519,8 +3193,10 @@
       "location": "Coastview, Pacifica",
       "objective": "Extract NCPD officers from Dodger's base",
       "phantomLiberty": false,
-      "order": 248,
-      "choiceWarning": "CHOICE-LOCKED LOOT: Fight and defeat Dodger in the garage to loot Rosco. Resolving the standoff peacefully skips the weapon drop."
+      "order": 263,
+      "choiceWarning": "CHOICE-LOCKED LOOT: Fight and defeat Dodger in the garage to loot Rosco. Resolving the standoff peacefully skips the weapon drop.",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-breaking-news",
@@ -2530,8 +3206,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Install the tracker on the van",
       "phantomLiberty": false,
-      "order": 249,
-      "choiceWarning": ""
+      "order": 264,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-cuckoo-s-nest",
@@ -2541,8 +3219,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Rescue Jasmine Dixon",
       "phantomLiberty": false,
-      "order": 250,
-      "choiceWarning": ""
+      "order": 265,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-desperate-measures",
@@ -2552,8 +3232,10 @@
       "location": "Arroyo, Santo Domingo",
       "objective": "Steal an automated Zetatech vehicle",
       "phantomLiberty": false,
-      "order": 251,
-      "choiceWarning": ""
+      "order": 266,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-error-404",
@@ -2563,8 +3245,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Bring down propaganda machine slandering Weldon Holt",
       "phantomLiberty": false,
-      "order": 252,
-      "choiceWarning": ""
+      "order": 267,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-family-matters",
@@ -2574,8 +3258,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Retrieve the Zetatech data Juliet Horrigan owes El Capitán",
       "phantomLiberty": false,
-      "order": 253,
-      "choiceWarning": ""
+      "order": 268,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-for-my-son",
@@ -2585,8 +3271,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Neutralize Logan Garcia",
       "phantomLiberty": false,
-      "order": 254,
-      "choiceWarning": ""
+      "order": 269,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-going-away-party",
@@ -2596,8 +3284,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Rescue Flavio dos Santos",
       "phantomLiberty": false,
-      "order": 255,
-      "choiceWarning": ""
+      "order": 270,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-hacking-the-hacker",
@@ -2607,8 +3297,10 @@
       "location": "Arroyo, Santo Domingo",
       "objective": "Infect 6th Street computer with a virus",
       "phantomLiberty": false,
-      "order": 256,
-      "choiceWarning": ""
+      "order": 271,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-nasty-hangover",
@@ -2618,8 +3310,10 @@
       "location": "Arroyo, Santo Domingo",
       "objective": "Retrieve the Kang Tao shard stolen from Karl Ginsky",
       "phantomLiberty": false,
-      "order": 257,
-      "choiceWarning": ""
+      "order": 272,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-race-to-the-top",
@@ -2629,8 +3323,10 @@
       "location": "Arroyo, Santo Domingo",
       "objective": "Steal documents incriminating Matheus Stove",
       "phantomLiberty": false,
-      "order": 258,
-      "choiceWarning": ""
+      "order": 273,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-serious-side-effects",
@@ -2640,8 +3336,10 @@
       "location": "Arroyo, Santo Domingo",
       "objective": "Retrieve a container containing beta acid",
       "phantomLiberty": false,
-      "order": 259,
-      "choiceWarning": ""
+      "order": 274,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-severance-package",
@@ -2651,8 +3349,10 @@
       "location": "Arroyo, Santo Domingo",
       "objective": "Retrieve Rihanna Kumar's Cytech research",
       "phantomLiberty": false,
-      "order": 260,
-      "choiceWarning": ""
+      "order": 275,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-the-union-strikes-back",
@@ -2662,8 +3362,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Neutralize Vic Vega",
       "phantomLiberty": false,
-      "order": 261,
-      "choiceWarning": ""
+      "order": 276,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-backs-against-the-wall",
@@ -2673,8 +3375,10 @@
       "location": "Kabuki, Watson",
       "objective": "Recovered stolen medicine",
       "phantomLiberty": false,
-      "order": 262,
-      "choiceWarning": ""
+      "order": 277,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-bloodsport",
@@ -2684,8 +3388,10 @@
       "location": "Little China, Watson",
       "objective": "Roh Chi-Won",
       "phantomLiberty": false,
-      "order": 263,
-      "choiceWarning": ""
+      "order": 278,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-catch-a-tyger-s-toe",
@@ -2695,8 +3401,10 @@
       "location": "Northside, Watson",
       "objective": "Upload b@d's malware",
       "phantomLiberty": false,
-      "order": 264,
-      "choiceWarning": ""
+      "order": 279,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-concrete-cage-trap",
@@ -2706,8 +3414,10 @@
       "location": "Kabuki, Watson",
       "objective": "Rescue Tiny Mike from the Militech raid",
       "phantomLiberty": false,
-      "order": 265,
-      "choiceWarning": "MISSABLE LOOT: Pick up Hypercritical from Tiny Mike's bathroom counter before finishing the gig — the apartment cannot be re-entered afterward."
+      "order": 280,
+      "choiceWarning": "MISSABLE LOOT: Pick up Hypercritical from Tiny Mike's bathroom counter before finishing the gig — the apartment cannot be re-entered afterward.",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-dirty-biz",
@@ -2717,8 +3427,10 @@
       "location": "Northside, Watson",
       "objective": "Get the raw BD of the murder of Bryce Stone's son",
       "phantomLiberty": false,
-      "order": 266,
-      "choiceWarning": ""
+      "order": 281,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-fixer-merc-soldier-spy",
@@ -2728,8 +3440,10 @@
       "location": "Kabuki, Watson",
       "objective": "Steal Mikhail Akulov's datashard",
       "phantomLiberty": false,
-      "order": 267,
-      "choiceWarning": ""
+      "order": 282,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-flight-of-the-cheetah",
@@ -2739,8 +3453,10 @@
       "location": "Northside, Watson",
       "objective": "Escort Hwangbo to the meeting with the Nomads",
       "phantomLiberty": false,
-      "order": 268,
-      "choiceWarning": ""
+      "order": 283,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-freedom-of-the-press",
@@ -2750,8 +3466,10 @@
       "location": "Northside, Watson",
       "objective": "Rescue Max and bring him to me",
       "phantomLiberty": false,
-      "order": 269,
-      "choiceWarning": ""
+      "order": 284,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-hippocratic-oath",
@@ -2761,8 +3479,10 @@
       "location": "Northside, Watson",
       "objective": "Rescue Lucy Thackery from Maelstrom captivity",
       "phantomLiberty": false,
-      "order": 270,
-      "choiceWarning": ""
+      "order": 285,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-last-login",
@@ -2772,8 +3492,10 @@
       "location": "Kabuki, Watson",
       "objective": "Steal Alois Daquin's laptop",
       "phantomLiberty": false,
-      "order": 271,
-      "choiceWarning": ""
+      "order": 286,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-lousy-kleppers",
@@ -2783,8 +3505,10 @@
       "location": "Northside, Watson",
       "objective": "Steal the databank with the transport route data from Malorian Ltd.",
       "phantomLiberty": false,
-      "order": 272,
-      "choiceWarning": ""
+      "order": 287,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-many-ways-to-skin-a-cat",
@@ -2794,8 +3518,10 @@
       "location": "Northside, Watson",
       "objective": "Steal a Revere Courier Services van",
       "phantomLiberty": false,
-      "order": 273,
-      "choiceWarning": ""
+      "order": 288,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-monster-hunt",
@@ -2805,8 +3531,10 @@
       "location": "Kabuki, Watson",
       "objective": "Neutralize Jotaro Shobo",
       "phantomLiberty": false,
-      "order": 274,
-      "choiceWarning": ""
+      "order": 289,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-occupational-hazard",
@@ -2816,8 +3544,10 @@
       "location": "Northside, Watson",
       "objective": "Rescue Hal Cantos from a cyberpsycho",
       "phantomLiberty": false,
-      "order": 275,
-      "choiceWarning": ""
+      "order": 290,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-playing-for-keeps",
@@ -2827,8 +3557,10 @@
       "location": "Little China, Watson",
       "objective": "Jacob Lamb's implant",
       "phantomLiberty": false,
-      "order": 276,
-      "choiceWarning": ""
+      "order": 291,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-rite-of-passage",
@@ -2838,8 +3570,10 @@
       "location": "Northside, Watson",
       "objective": "Steal a recording of Maelstrom's initiation rite",
       "phantomLiberty": false,
-      "order": 277,
-      "choiceWarning": ""
+      "order": 292,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-scrolls-before-swine",
@@ -2849,8 +3583,10 @@
       "location": "Northside, Watson",
       "objective": "Retrieve the CCTV footage",
       "phantomLiberty": false,
-      "order": 278,
-      "choiceWarning": ""
+      "order": 293,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-shark-in-the-water",
@@ -2860,8 +3596,10 @@
       "location": "Kabuki, Watson",
       "objective": "Eliminate Blake Croyle",
       "phantomLiberty": false,
-      "order": 279,
-      "choiceWarning": ""
+      "order": 294,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-small-man-big-evil",
@@ -2871,8 +3609,10 @@
       "location": "Kabuki, Watson",
       "objective": "Neutralize Jae-Hyun",
       "phantomLiberty": false,
-      "order": 280,
-      "choiceWarning": ""
+      "order": 295,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-the-heisenberg-principle",
@@ -2882,8 +3622,10 @@
       "location": "Little China, Watson",
       "objective": "Destroy the glitter lab",
       "phantomLiberty": false,
-      "order": 281,
-      "choiceWarning": ""
+      "order": 296,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-troublesome-neighbors",
@@ -2893,8 +3635,10 @@
       "location": "Kabuki, Watson",
       "objective": "Neutralize Taki Kenmochi",
       "phantomLiberty": false,
-      "order": 282,
-      "choiceWarning": ""
+      "order": 297,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-welcome-to-america-comrade",
@@ -2904,8 +3648,10 @@
       "location": "Kabuki, Watson",
       "objective": "Place GPS tracker on Mikhail Akulov's car",
       "phantomLiberty": false,
-      "order": 283,
-      "choiceWarning": ""
+      "order": 298,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-woman-of-la-mancha",
@@ -2915,8 +3661,10 @@
       "location": "Kabuki, Watson",
       "objective": "Force Anna Hamill to drop her police investigation",
       "phantomLiberty": false,
-      "order": 284,
-      "choiceWarning": ""
+      "order": 299,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-a-shrine-defiled",
@@ -2926,8 +3674,10 @@
       "location": "North Oak, Westbrook",
       "objective": "Place a wiretap in a Tyger Claw-controlled shrine",
       "phantomLiberty": false,
-      "order": 285,
-      "choiceWarning": ""
+      "order": 300,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-getting-warmer",
@@ -2937,8 +3687,10 @@
       "location": "Japantown, Westbrook",
       "objective": "Rescue netrunner from Tyger Claws",
       "phantomLiberty": false,
-      "order": 286,
-      "choiceWarning": ""
+      "order": 301,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-greed-never-pays",
@@ -2948,8 +3700,10 @@
       "location": "Japantown, Westbrook",
       "objective": "Retrieve Leah Gladen's lockbreaker device",
       "phantomLiberty": false,
-      "order": 287,
-      "choiceWarning": ""
+      "order": 302,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-olive-branch",
@@ -2959,8 +3713,10 @@
       "location": "Japantown, Westbrook",
       "objective": "Meet with Sergei Karasinsky and deliver his gift to the designated address",
       "phantomLiberty": false,
-      "order": 288,
-      "choiceWarning": ""
+      "order": 303,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-tyger-and-vulture",
@@ -2970,8 +3726,10 @@
       "location": "Charter Hill, Westbrook",
       "objective": "Steal Vortex's credchip",
       "phantomLiberty": false,
-      "order": 289,
-      "choiceWarning": ""
+      "order": 304,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "gig-wakako-s-favorite",
@@ -2981,8 +3739,10 @@
       "location": "Japantown, Westbrook",
       "objective": "Locate netrunner Chang-Hoon Nam, 65 years old, regular associate",
       "phantomLiberty": false,
-      "order": 290,
-      "choiceWarning": ""
+      "order": 305,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-fool",
@@ -2992,8 +3752,10 @@
       "location": "Little China, Watson",
       "objective": "Right outside V's Megabuilding H10 apartment door",
       "phantomLiberty": false,
-      "order": 291,
-      "choiceWarning": ""
+      "order": 306,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-magician",
@@ -3003,8 +3765,10 @@
       "location": "Kabuki, Watson",
       "objective": "Support pillar under the monorail near Lizzie's Bar",
       "phantomLiberty": false,
-      "order": 292,
-      "choiceWarning": ""
+      "order": 307,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-high-priestess",
@@ -3014,8 +3778,10 @@
       "location": "Vista del Rey, Heywood",
       "objective": "Inside the abandoned building from Down on the Street",
       "phantomLiberty": false,
-      "order": 293,
-      "choiceWarning": ""
+      "order": 308,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-empress",
@@ -3025,8 +3791,10 @@
       "location": "Watson",
       "objective": "Entrance alley right outside the Afterlife bar",
       "phantomLiberty": false,
-      "order": 294,
-      "choiceWarning": ""
+      "order": 309,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-emperor",
@@ -3036,8 +3804,10 @@
       "location": "Arasaka Waterfront, Watson",
       "objective": "Wall next to the main entrance of Konpeki Plaza",
       "phantomLiberty": false,
-      "order": 295,
-      "choiceWarning": ""
+      "order": 310,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-hierophant",
@@ -3047,8 +3817,10 @@
       "location": "Japantown, Westbrook",
       "objective": "Wall beside the small alley near the river docks",
       "phantomLiberty": false,
-      "order": 296,
-      "choiceWarning": ""
+      "order": 311,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-lovers",
@@ -3058,8 +3830,10 @@
       "location": "North Oak, Westbrook",
       "objective": "Back of the Silver Pixel Cloud drive-in movie screen",
       "phantomLiberty": false,
-      "order": 297,
-      "choiceWarning": ""
+      "order": 312,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-chariot",
@@ -3069,8 +3843,10 @@
       "location": "Little China, Watson",
       "objective": "Wall across from Tom's Diner",
       "phantomLiberty": false,
-      "order": 298,
-      "choiceWarning": ""
+      "order": 313,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-strength",
@@ -3080,8 +3856,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Side of the abandoned water tower / building near the factory",
       "phantomLiberty": false,
-      "order": 299,
-      "choiceWarning": ""
+      "order": 314,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-hermit",
@@ -3091,8 +3869,10 @@
       "location": "Pacifica (Coastview)",
       "objective": "Wall of the abandoned chapel near the Voodoo Boys turf",
       "phantomLiberty": false,
-      "order": 300,
-      "choiceWarning": ""
+      "order": 315,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-wheel-of-fortune",
@@ -3102,8 +3882,10 @@
       "location": "Badlands (Red Peaks)",
       "objective": "Side of the Sunset Motel sign/wall",
       "phantomLiberty": false,
-      "order": 301,
-      "choiceWarning": ""
+      "order": 316,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-justice",
@@ -3113,8 +3895,10 @@
       "location": "Santo Domingo (Arroyo)",
       "objective": "Rear wall of the electric power plant behind the giant tanks",
       "phantomLiberty": false,
-      "order": 302,
-      "choiceWarning": ""
+      "order": 317,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-hanged-man",
@@ -3124,8 +3908,10 @@
       "location": "Badlands (Oil Fields)",
       "objective": "Water tower in the northern Oil Fields",
       "phantomLiberty": false,
-      "order": 303,
-      "choiceWarning": ""
+      "order": 318,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-death",
@@ -3135,8 +3921,10 @@
       "location": "The Glen, Heywood",
       "objective": "Outer wall right beside Embers",
       "phantomLiberty": false,
-      "order": 304,
-      "choiceWarning": ""
+      "order": 319,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-temperance",
@@ -3146,8 +3934,10 @@
       "location": "North Oak, Westbrook",
       "objective": "Stone wall inside the Columbarium",
       "phantomLiberty": false,
-      "order": 305,
-      "choiceWarning": ""
+      "order": 320,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-devil",
@@ -3157,8 +3947,10 @@
       "location": "Badlands (North Oak border)",
       "objective": "Underneath the highway overpass / dam access wall",
       "phantomLiberty": false,
-      "order": 306,
-      "choiceWarning": ""
+      "order": 321,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-tower",
@@ -3168,8 +3960,10 @@
       "location": "Corpo Plaza, City Center",
       "objective": "Inside Arasaka Tower Memorial Park ruins",
       "phantomLiberty": false,
-      "order": 307,
-      "choiceWarning": ""
+      "order": 322,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-star",
@@ -3179,8 +3973,10 @@
       "location": "Badlands (Southern Desert)",
       "objective": "Solar power tower / radio array in the southern Badlands",
       "phantomLiberty": false,
-      "order": 308,
-      "choiceWarning": ""
+      "order": 323,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-moon",
@@ -3190,8 +3986,10 @@
       "location": "North Oak, Westbrook",
       "objective": "Outer perimeter wall of the Arasaka Estate",
       "phantomLiberty": false,
-      "order": 309,
-      "choiceWarning": ""
+      "order": 324,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-the-sun",
@@ -3201,8 +3999,10 @@
       "location": "Little China, Watson",
       "objective": "Overpass pillar near Megabuilding H10 / Misty's Esoterica",
       "phantomLiberty": false,
-      "order": 310,
-      "choiceWarning": ""
+      "order": 325,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-king-of-wands-pl",
@@ -3212,8 +4012,10 @@
       "location": "Dogtown (Pacifica)",
       "objective": "Ruined wall near the Dogtown stadium entrance / Longshore Stacks",
       "phantomLiberty": true,
-      "order": 311,
-      "choiceWarning": ""
+      "order": 326,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-king-of-pentacles-pl",
@@ -3223,8 +4025,10 @@
       "location": "Dogtown (Pacifica)",
       "objective": "Inside Kress Street hideout building wall",
       "phantomLiberty": true,
-      "order": 312,
-      "choiceWarning": ""
+      "order": 327,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-king-of-swords-pl",
@@ -3234,8 +4038,10 @@
       "location": "Dogtown (Pacifica)",
       "objective": "Near the crashed Space Force One / Terra Cognita area",
       "phantomLiberty": true,
-      "order": 313,
-      "choiceWarning": ""
+      "order": 328,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "tarot-king-of-cups-pl",
@@ -3245,8 +4051,10 @@
       "location": "Dogtown (Pacifica)",
       "objective": "Wall near the Luxor High Wellness Spa / Golden Pacific",
       "phantomLiberty": true,
-      "order": 314,
-      "choiceWarning": ""
+      "order": 329,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-ticket-to-the-major-leagues",
@@ -3256,8 +4064,10 @@
       "location": "Little China, Watson",
       "objective": "Alleyway shootout — Alec Johnson",
       "phantomLiberty": false,
-      "order": 315,
-      "choiceWarning": ""
+      "order": 330,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-bloody-ritual",
@@ -3267,8 +4077,10 @@
       "location": "Northside, Watson",
       "objective": "After 8:00 PM only — Zaria Hughes (Maelstrom ritual tub)",
       "phantomLiberty": false,
-      "order": 316,
-      "choiceWarning": ""
+      "order": 331,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-where-the-bodies-hit-the-floor",
@@ -3278,8 +4090,10 @@
       "location": "Northside, Watson",
       "objective": "Back alley behind the warehouse — Ellis Carter",
       "phantomLiberty": false,
-      "order": 317,
-      "choiceWarning": ""
+      "order": 332,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-six-feet-under",
@@ -3289,8 +4103,10 @@
       "location": "Little China, Watson",
       "objective": "Railroad tracks yard — Lely Hein",
       "phantomLiberty": false,
-      "order": 318,
-      "choiceWarning": ""
+      "order": 333,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-lt-mower",
@@ -3300,8 +4116,10 @@
       "location": "Kabuki, Watson",
       "objective": "Flooded courtyard — Matt Liaw / Lt. Mower (use EMP/electrical)",
       "phantomLiberty": false,
-      "order": 319,
-      "choiceWarning": ""
+      "order": 334,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-phantom-of-night-city",
@@ -3311,8 +4129,10 @@
       "location": "Downtown, City Center",
       "objective": "Alleyway plaza — Norio Akuhara (fast katana user)",
       "phantomLiberty": false,
-      "order": 320,
-      "choiceWarning": ""
+      "order": 335,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-demons-of-war",
@@ -3322,8 +4142,10 @@
       "location": "Kabuki, Watson",
       "objective": "Unfinished highway overpass — Matt Liaw (sniper + mines)",
       "phantomLiberty": false,
-      "order": 321,
-      "choiceWarning": ""
+      "order": 336,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-on-deaf-ears",
@@ -3333,8 +4155,10 @@
       "location": "Downtown, City Center",
       "objective": "Underground parking garage — Cedric Muller",
       "phantomLiberty": false,
-      "order": 322,
-      "choiceWarning": ""
+      "order": 337,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-seaside-cafe",
@@ -3344,8 +4168,10 @@
       "location": "Wellsprings, Heywood",
       "objective": "Pier / boardwalk cafe — Dao Hyunh",
       "phantomLiberty": false,
-      "order": 323,
-      "choiceWarning": ""
+      "order": 338,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-letter-of-the-law",
@@ -3355,8 +4181,10 @@
       "location": "Wellsprings, Heywood",
       "objective": "Barricaded garage with mines/turrets — Gaston Phillips",
       "phantomLiberty": false,
-      "order": 324,
-      "choiceWarning": ""
+      "order": 339,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-lex-talionis",
@@ -3366,8 +4194,10 @@
       "location": "Coastview, Pacifica",
       "objective": "Garage full of drones & mechs — Ben Debaillon",
       "phantomLiberty": false,
-      "order": 325,
-      "choiceWarning": ""
+      "order": 340,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-smoke-on-the-water",
@@ -3377,8 +4207,10 @@
       "location": "Coastview, Pacifica",
       "objective": "Long pier next to the van — Diego Ramirez",
       "phantomLiberty": false,
-      "order": 326,
-      "choiceWarning": ""
+      "order": 341,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-discount-doc",
@@ -3388,8 +4220,10 @@
       "location": "Rancho Coronado, Santo Domingo",
       "objective": "Junkyard garage — Chase Coley (heavy exo-suit)",
       "phantomLiberty": false,
-      "order": 327,
-      "choiceWarning": ""
+      "order": 342,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-under-the-bridge",
@@ -3399,8 +4233,10 @@
       "location": "Arroyo, Santo Domingo",
       "objective": "Industrial underpass — Tamara Cosby",
       "phantomLiberty": false,
-      "order": 328,
-      "choiceWarning": ""
+      "order": 343,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-house-on-a-hill",
@@ -3410,8 +4246,10 @@
       "location": "Badlands (Eastern)",
       "objective": "Fenced farmhouse with mines — Russell Greene",
       "phantomLiberty": false,
-      "order": 329,
-      "choiceWarning": ""
+      "order": 344,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-second-chances",
@@ -3421,8 +4259,10 @@
       "location": "Badlands (Eastern)",
       "objective": "Desert ambush — Zion Wylde (sniper)",
       "phantomLiberty": false,
-      "order": 330,
-      "choiceWarning": ""
+      "order": 345,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     },
     {
       "id": "psycho-cyberpsycho-sighting-the-wasteland",
@@ -3432,8 +4272,10 @@
       "location": "Badlands (Southern)",
       "objective": "Crashed Militech convoy — Euralio Alma (heavy mech suit)",
       "phantomLiberty": false,
-      "order": 331,
-      "choiceWarning": ""
+      "order": 346,
+      "choiceWarning": "",
+      "choiceLocked": false,
+      "unlockCondition": ""
     }
   ]
 }

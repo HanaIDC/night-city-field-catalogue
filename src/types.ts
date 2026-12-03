@@ -45,6 +45,8 @@ export type MissionType =
   | 'Tarot'
   | 'Cyberpsycho';
 
+export type SortMode = 'order' | 'az' | 'za';
+
 export interface MissionItem {
   id: string;
   name: string;
@@ -53,6 +55,8 @@ export interface MissionItem {
   location: string;
   objective?: string;
   choiceWarning?: string;
+  choiceLocked?: boolean;
+  unlockCondition?: string;
   phantomLiberty: boolean;
   order: number;
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { CatalogueItem, MissionItem, MissionType, UserEntry } from '../types';
+import type { CatalogueItem, MissionItem, MissionType, SortMode, UserEntry } from '../types';
 import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
 
 interface MissionsViewProps {
@@ -31,9 +31,11 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
 }) => {
   const [typeFilter, setTypeFilter] = useState<MissionType | 'All'>('All');
   const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
+  const [sortMode, setSortMode] = useState<SortMode>('order');
   const [plOnly, setPlOnly] = useState(false);
   const [hasLootOnly, setHasLootOnly] = useState(false);
   const [hasChoiceOnly, setHasChoiceOnly] = useState(false);
+  const [choiceLockedOnly, setChoiceLockedOnly] = useState(false);
   const [hasNoteOnly, setHasNoteOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId || null);
 
@@ -45,6 +47,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
     setPlOnly(false);
     setHasLootOnly(false);
     setHasChoiceOnly(false);
+    setChoiceLockedOnly(false);
     setHasNoteOnly(false);
     window.setTimeout(() => {
       const el = document.querySelector(`[data-mission-id="${CSS.escape(initialSelectedId)}"]`);
@@ -126,6 +129,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
       if (plOnly && !m.phantomLiberty) return false;
       if (hasLootOnly && !(itemsByMissionId[m.id]?.length > 0)) return false;
       if (hasChoiceOnly && !m.choiceWarning) return false;
+      if (choiceLockedOnly && !m.choiceLocked) return false;
       if (hasNoteOnly && note.trim().length === 0) return false;
       if (q) {
         const linkedNames = (itemsByMissionId[m.id] || []).map((i) => i.name.toLowerCase()).join(' ');
@@ -134,18 +138,35 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
           m.group.toLowerCase().includes(q) ||
           m.location.toLowerCase().includes(q) ||
           (m.choiceWarning || '').toLowerCase().includes(q) ||
+          (m.unlockCondition || '').toLowerCase().includes(q) ||
           linkedNames.includes(q) ||
           note.toLowerCase().includes(q);
         if (!hit) return false;
       }
       return true;
     });
-  }, [entries, hasChoiceOnly, hasLootOnly, hasNoteOnly, itemsByMissionId, missions, plOnly, searchQuery, statusFilter, typeFilter]);
+  }, [choiceLockedOnly, entries, hasChoiceOnly, hasLootOnly, hasNoteOnly, itemsByMissionId, missions, plOnly, searchQuery, statusFilter, typeFilter]);
 
-  // Group filtered missions preserving original order
+  const sortedFiltered = useMemo(() => {
+    const arr = [...filtered];
+    if (sortMode === 'az') arr.sort((a, b) => a.name.localeCompare(b.name));
+    else if (sortMode === 'za') arr.sort((a, b) => b.name.localeCompare(a.name));
+    return arr;
+  }, [filtered, sortMode]);
+
+  // Group filtered missions preserving original order when sortMode === 'order'
   const groups = useMemo(() => {
+    if (sortMode !== 'order') {
+      return [
+        {
+          label: sortMode === 'az' ? 'Alphabetical (A → Z)' : 'Alphabetical (Z → A)',
+          type: 'Main Job' as MissionType,
+          items: sortedFiltered
+        }
+      ];
+    }
     const map = new Map<string, { label: string; type: MissionType; items: MissionItem[] }>();
-    for (const m of filtered) {
+    for (const m of sortedFiltered) {
       const key = `${m.type}::${m.group}`;
       if (!map.has(key)) {
         map.set(key, { label: m.group, type: m.type, items: [] });
@@ -153,7 +174,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
       map.get(key)!.items.push(m);
     }
     return Array.from(map.values());
-  }, [filtered]);
+  }, [sortMode, sortedFiltered]);
 
   return (
     <div className="workspace" style={{ flex: 1 }}>
@@ -251,6 +272,18 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
               <span>Choice-locked loot</span>
             </label>
 
+            <label
+              className="check-filter"
+              title="2nd / follow-up missions unlocked only by a specific prior choice or lifepath"
+            >
+              <input
+                type="checkbox"
+                checked={choiceLockedOnly}
+                onChange={(e) => setChoiceLockedOnly(e.target.checked)}
+              />
+              <span>2nd / Choice-gated</span>
+            </label>
+
             <label className="check-filter">
               <input
                 type="checkbox"
@@ -266,9 +299,29 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
       <main className="main-area">
         <div className="main-header">
           <div className="main-title">
-            <span>{typeFilter === 'All' ? 'All Missions & Gigs' : `${typeFilter}s`}</span>
+            <span>{typeFilter === 'All' ? 'All Missions & Activities' : `${typeFilter}s`}</span>
           </div>
-          <div className="main-meta">{filtered.length} shown</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="segmented" role="group" aria-label="Sort missions">
+              {(
+                [
+                  ['order', 'In Order'],
+                  ['az', 'A–Z'],
+                  ['za', 'Z–A']
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`seg-btn${sortMode === mode ? ' active' : ''}`}
+                  onClick={() => setSortMode(mode)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="main-meta">{filtered.length} shown</div>
+          </div>
         </div>
 
         <div className="main-scroll">
@@ -337,6 +390,14 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                             </div>
 
                             <div className="list-flags">
+                              {m.choiceLocked && (
+                                <span
+                                  className="mini-tag"
+                                  title={m.unlockCondition || 'Unlocked by a specific choice or lifepath'}
+                                >
+                                  2nd
+                                </span>
+                              )}
                               {m.choiceWarning && (
                                 <span
                                   className="mini-tag loot-missable"
@@ -431,6 +492,13 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                 </tr>
               </tbody>
             </table>
+
+            {selectedMission.unlockCondition && !spoilersHidden && (
+              <div className="choice-callout unlock-after">
+                <div className="choice-callout-title">2nd / Choice-Gated Unlock</div>
+                <div className="choice-callout-body">{selectedMission.unlockCondition}</div>
+              </div>
+            )}
 
             {selectedMission.choiceWarning && !spoilersHidden && (
               <div className="choice-callout">

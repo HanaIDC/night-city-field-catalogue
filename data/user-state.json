@@ -202,7 +202,11 @@
     "shard-world-drops-t2": "shard-capacity.png",
     "shard-world-drops-t3": "shard-capacity.png",
     "shard-world-drops-t4": "shard-capacity.png",
-    "shard-world-drops-t5": "shard-capacity.png"
+    "shard-world-drops-t5": "shard-capacity.png",
+    "davids-jacket": "davids-jacket.webp",
+    "aldecaldos-rally-bolero": "aldecaldos-rally-bolero.webp",
+    "joker-of-night-city-shirt": "joker-of-night-city-shirt.webp",
+    "porsche-911-cabriolet": "porsche-911-cabriolet.webp"
   },
   "profiles": {
     "playthrough-1": {

@@ -8,6 +8,7 @@ import type {
   MapData,
   MissionsData,
   PlaythroughProfile,
+  SortMode,
   UserEntry,
   UserPreferences
 } from './types';
@@ -40,6 +41,7 @@ const DEFAULT_FILTERS: FilterState = {
   subType: '',
   collectedStatus: 'all',
   missableOnly: false,
+  choiceLockedOnly: false,
   phantomLibertyOnly: false,
   stashWallOnly: false,
   dogtownVendorOnly: false,
@@ -92,6 +94,7 @@ export const App: React.FC = () => {
   >('catalogue');
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const [catalogueSort, setCatalogueSort] = useState<SortMode>('order');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [picVersions, setPicVersions] = useState<Record<string, number>>({});
   const [backupOpen, setBackupOpen] = useState(false);
@@ -185,6 +188,7 @@ export const App: React.FC = () => {
       if (filters.collectedStatus === 'collected' && !collected) return false;
       if (filters.collectedStatus === 'uncollected' && collected) return false;
       if (filters.missableOnly && !item.missable) return false;
+      if (filters.choiceLockedOnly && item.acquisitionType !== 'choice') return false;
       if (filters.phantomLibertyOnly && !item.phantomLiberty) return false;
       if (filters.stashWallOnly && !item.stashWall) return false;
       if (filters.dogtownVendorOnly && !item.dogtownVendorAvailable) return false;
@@ -201,11 +205,18 @@ export const App: React.FC = () => {
     });
   }, [catalogue, entries, filters, searchQuery]);
 
+  const sortedFilteredItems = useMemo(() => {
+    const arr = [...filteredItems];
+    if (catalogueSort === 'az') arr.sort((a, b) => a.name.localeCompare(b.name));
+    else if (catalogueSort === 'za') arr.sort((a, b) => b.name.localeCompare(a.name));
+    return arr;
+  }, [catalogueSort, filteredItems]);
+
   // Visible ordered IDs for keyboard navigation
   const visibleIds = useMemo(() => {
     if (!catalogue) return [];
     if (activeTab === 'catalogue') {
-      return filteredItems.map((i) => i.id);
+      return sortedFilteredItems.map((i) => i.id);
     }
     const q = searchQuery.trim().toLowerCase();
     const ids: string[] = [];
@@ -836,10 +847,32 @@ export const App: React.FC = () => {
                   <span>Missable Items — Quest Order</span>
                 )}
               </div>
-              <div className="main-meta">
-                {activeTab === 'catalogue'
-                  ? `${filteredItems.length} shown`
-                  : `${missableStats.done} / ${missableStats.total} collected`}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                {activeTab === 'catalogue' && (
+                  <div className="segmented" role="group" aria-label="Sort collectibles">
+                    {(
+                      [
+                        ['order', 'In Order'],
+                        ['az', 'A–Z'],
+                        ['za', 'Z–A']
+                      ] as const
+                    ).map(([mode, label]) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        className={`seg-btn${catalogueSort === mode ? ' active' : ''}`}
+                        onClick={() => setCatalogueSort(mode)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <div className="main-meta">
+                  {activeTab === 'catalogue'
+                    ? `${sortedFilteredItems.length} shown`
+                    : `${missableStats.done} / ${missableStats.total} collected`}
+                </div>
               </div>
             </div>
 
@@ -847,7 +880,7 @@ export const App: React.FC = () => {
               {activeTab === 'catalogue' ? (
                 prefs.viewMode === 'grid' ? (
                   <ItemGrid
-                    items={filteredItems}
+                    items={sortedFilteredItems}
                     entries={entries}
                     selectedId={selectedId}
                     picVersions={picVersions}
@@ -856,7 +889,7 @@ export const App: React.FC = () => {
                   />
                 ) : (
                   <ItemList
-                    items={filteredItems}
+                    items={sortedFilteredItems}
                     entries={entries}
                     selectedId={selectedId}
                     spoilersHidden={prefs.spoilersHidden}
