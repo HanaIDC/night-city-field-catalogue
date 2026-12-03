@@ -33,6 +33,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
   const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
   const [plOnly, setPlOnly] = useState(false);
   const [hasLootOnly, setHasLootOnly] = useState(false);
+  const [hasChoiceOnly, setHasChoiceOnly] = useState(false);
   const [hasNoteOnly, setHasNoteOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId || null);
 
@@ -43,6 +44,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
     setStatusFilter('all');
     setPlOnly(false);
     setHasLootOnly(false);
+    setHasChoiceOnly(false);
     setHasNoteOnly(false);
     window.setTimeout(() => {
       const el = document.querySelector(`[data-mission-id="${CSS.escape(initialSelectedId)}"]`);
@@ -91,7 +93,14 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
   const pct = totalCount > 0 ? Math.round((totalDone / totalCount) * 100) : 0;
 
   const typeCounts = useMemo(() => {
-    const types: MissionType[] = ['Main Job', 'Side Job', 'Gig', 'Tarot', 'Cyberpsycho'];
+    const types: MissionType[] = [
+      'Main Job',
+      'Side Job',
+      'Minor Job',
+      'Gig',
+      'Tarot',
+      'Cyberpsycho'
+    ];
     return types.map((t) => {
       const list = missions.filter((m) => m.type === t);
       const done = list.filter((m) => entries[m.id]?.collected).length;
@@ -116,6 +125,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
       if (statusFilter === 'left' && done) return false;
       if (plOnly && !m.phantomLiberty) return false;
       if (hasLootOnly && !(itemsByMissionId[m.id]?.length > 0)) return false;
+      if (hasChoiceOnly && !m.choiceWarning) return false;
       if (hasNoteOnly && note.trim().length === 0) return false;
       if (q) {
         const linkedNames = (itemsByMissionId[m.id] || []).map((i) => i.name.toLowerCase()).join(' ');
@@ -123,13 +133,14 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
           m.name.toLowerCase().includes(q) ||
           m.group.toLowerCase().includes(q) ||
           m.location.toLowerCase().includes(q) ||
+          (m.choiceWarning || '').toLowerCase().includes(q) ||
           linkedNames.includes(q) ||
           note.toLowerCase().includes(q);
         if (!hit) return false;
       }
       return true;
     });
-  }, [entries, hasLootOnly, hasNoteOnly, itemsByMissionId, missions, plOnly, searchQuery, statusFilter, typeFilter]);
+  }, [entries, hasChoiceOnly, hasLootOnly, hasNoteOnly, itemsByMissionId, missions, plOnly, searchQuery, statusFilter, typeFilter]);
 
   // Group filtered missions preserving original order
   const groups = useMemo(() => {
@@ -234,6 +245,15 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
             <label className="check-filter">
               <input
                 type="checkbox"
+                checked={hasChoiceOnly}
+                onChange={(e) => setHasChoiceOnly(e.target.checked)}
+              />
+              <span>Choice-locked loot</span>
+            </label>
+
+            <label className="check-filter">
+              <input
+                type="checkbox"
                 checked={hasNoteOnly}
                 onChange={(e) => setHasNoteOnly(e.target.checked)}
               />
@@ -317,6 +337,14 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                             </div>
 
                             <div className="list-flags">
+                              {m.choiceWarning && (
+                                <span
+                                  className="mini-tag loot-missable"
+                                  title="Choices in this mission affect loot or lockouts"
+                                >
+                                  Choice
+                                </span>
+                              )}
                               {linkedItems.length > 0 && (
                                 <span
                                   className={`mini-tag${hasMissableLoot ? ' loot-missable' : ''}`}
@@ -404,6 +432,13 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
               </tbody>
             </table>
 
+            {selectedMission.choiceWarning && !spoilersHidden && (
+              <div className="choice-callout">
+                <div className="choice-callout-title">Choice &amp; Loot Warning</div>
+                <div className="choice-callout-body">{selectedMission.choiceWarning}</div>
+              </div>
+            )}
+
             {(itemsByMissionId[selectedMission.id] || []).length > 0 && (
               <div className="section-block">
                 <div className="section-heading">
@@ -418,6 +453,13 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                 <div className="linked-items-box">
                   {(itemsByMissionId[selectedMission.id] || []).map((it) => {
                     const got = Boolean(entries[it.id]?.collected);
+                    const tag = it.missable
+                      ? 'Missable'
+                      : it.acquisitionType === 'choice'
+                        ? 'Choice-locked'
+                        : it.acquisitionType === 'unlock-after'
+                          ? 'Unlocks after (not missable)'
+                          : '';
                     return (
                       <div
                         key={it.id}
@@ -439,7 +481,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                           <div className="linked-item-name">{it.name}</div>
                           <div className="linked-item-sub">
                             {it.subType || it.category}
-                            {it.missable ? ' · Missable' : ''}
+                            {tag ? ` · ${tag}` : ''}
                           </div>
                         </div>
                         <span className="link-chip-meta">View →</span>

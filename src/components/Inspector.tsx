@@ -282,6 +282,21 @@ export const Inspector: React.FC<InspectorProps> = ({
           </tbody>
         </table>
 
+        {!hideSpoilers && item.choiceNote && (
+          <div
+            className={`choice-callout${
+              item.acquisitionType === 'unlock-after' ? ' unlock-after' : ''
+            }`}
+          >
+            <div className="choice-callout-title">
+              {item.acquisitionType === 'unlock-after'
+                ? 'Unlocks After Quest — Not Missable'
+                : 'Choice / Route Requirement'}
+            </div>
+            <div className="choice-callout-body">{renderWithMonoCodes(item.choiceNote)}</div>
+          </div>
+        )}
+
         {!hideSpoilers && itemPins.length > 0 && (
           <MiniMapPreview
             mapData={mapData}

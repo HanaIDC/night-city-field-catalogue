@@ -96,7 +96,9 @@
       "phantomLiberty": true,
       "order": 1,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Must choose to LET HASAN GO in Prototype in the Scraper (PL) so he gifts it in Go Your Own Way."
     },
     {
       "id": "apparition",
@@ -144,7 +146,9 @@
       "phantomLiberty": false,
       "order": 4,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Mutually exclusive with Doom Doom: Royce MUST die in The Pickup so you can loot Chaos."
     },
     {
       "id": "cheetah",
@@ -160,7 +164,9 @@
       "phantomLiberty": true,
       "order": 5,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Must REFUSE Angelica Whelan's deal and defeat her in No Easy Way Out (PL)."
     },
     {
       "id": "crimestopper",
@@ -192,7 +198,8 @@
       "phantomLiberty": false,
       "order": 7,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "dying-night",
@@ -272,7 +279,8 @@
       "phantomLiberty": false,
       "order": 12,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "la-chingona-dorada",
@@ -288,7 +296,9 @@
       "phantomLiberty": false,
       "order": 13,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "acquisitionType": "choice",
+      "choiceNote": "Requires sending Jackie's body to his family (NOT Viktor) after The Heist to unlock Heroes."
     },
     {
       "id": "lexington-x-mod2",
@@ -368,7 +378,9 @@
       "phantomLiberty": true,
       "order": 18,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Phantom Liberty Songbird route (The Killing Moon) only — defeat Solomon Reed at the launchpad."
     },
     {
       "id": "plan-b",
@@ -416,7 +428,9 @@
       "phantomLiberty": true,
       "order": 21,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Side with Dante in Shot by Both Sides, OR side with Bree and pick it up from the small table before leaving."
     },
     {
       "id": "rook",
@@ -528,7 +542,9 @@
       "phantomLiberty": true,
       "order": 28,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — locks out Songbird route items (Pariah, Murphy's Law, Quantum Tuner)."
     },
     {
       "id": "comrades-hammer",
@@ -592,7 +608,9 @@
       "phantomLiberty": false,
       "order": 32,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Mutually exclusive with Chaos: Keep Dum Dum alive in The Pickup, then defeat and loot him in Second Conflict."
     },
     {
       "id": "gris-gris",
@@ -656,7 +674,9 @@
       "phantomLiberty": true,
       "order": 36,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Side with Bree and kill Dante Caruso in Shot by Both Sides (PL). Siding with Dante locks this out."
     },
     {
       "id": "rosco",
@@ -672,7 +692,9 @@
       "phantomLiberty": true,
       "order": 37,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Fight and defeat Dodger in Waiting for Dodger (PL); peaceful resolution skips the drop."
     },
     {
       "id": "taigan",
@@ -736,7 +758,9 @@
       "phantomLiberty": true,
       "order": 41,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Phantom Liberty Reed route (Somewhat Damaged) — mutually exclusive with crafting Militech Canto Mk.6."
     },
     {
       "id": "fenrir",
@@ -960,7 +984,8 @@
       "phantomLiberty": false,
       "order": 55,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "kyubi-x-mod2",
@@ -1056,7 +1081,9 @@
       "phantomLiberty": true,
       "order": 61,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "unlock-after",
+      "choiceNote": "Unlocks ~24 in-game hours AFTER Lucretia My Reflection inside the Wild Blue hotel (Dogtown)."
     },
     {
       "id": "widow-maker",
@@ -1104,7 +1131,9 @@
       "phantomLiberty": true,
       "order": 64,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — looted from Kurt Hansen."
     },
     {
       "id": "alabai",
@@ -1152,7 +1181,9 @@
       "phantomLiberty": false,
       "order": 67,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "acquisitionType": "unlock-after",
+      "choiceNote": "NOT missable — unlocks AFTER completing any ending with an Adam Smasher fight (use his Access Token on the Ebunike)."
     },
     {
       "id": "bloody-maria",
@@ -1184,7 +1215,9 @@
       "phantomLiberty": true,
       "order": 69,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Spare Leon Rinder in The Man Who Killed Jason Foreman (PL) to get garage code 1975."
     },
     {
       "id": "guts",
@@ -1216,7 +1249,9 @@
       "phantomLiberty": false,
       "order": 71,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "acquisitionType": "unlock-after",
+      "choiceNote": "Unlocks AFTER completing Judy's questline (Pyramid Song) — Judy texts you and leaves it on her kitchen table."
     },
     {
       "id": "order",
@@ -1296,7 +1331,9 @@
       "phantomLiberty": true,
       "order": 76,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "unlock-after",
+      "choiceNote": "Unlocks AFTER Lucretia My Reflection at the airdrop near Brave Atlas (Dogtown)."
     },
     {
       "id": "breakthrough",
@@ -1360,7 +1397,9 @@
       "phantomLiberty": false,
       "order": 80,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Use the Body dialogue option in Beat on the Brat: Arroyo so Buck bets O'Five before the fight."
     },
     {
       "id": "overwatch",
@@ -1472,7 +1511,8 @@
       "phantomLiberty": false,
       "order": 87,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "cut-o-matic-x-mod2",
@@ -1552,7 +1592,8 @@
       "phantomLiberty": false,
       "order": 92,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "acquisitionType": "missable"
     },
     {
       "id": "scalpel",
@@ -1600,7 +1641,8 @@
       "phantomLiberty": false,
       "order": 95,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "volkodav",
@@ -1664,7 +1706,8 @@
       "phantomLiberty": false,
       "order": 99,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "acquisitionType": "missable"
     },
     {
       "id": "claw-x-mod2",
@@ -1696,7 +1739,9 @@
       "phantomLiberty": true,
       "order": 101,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — looted from Kurt Hansen."
     },
     {
       "id": "headhunter",
@@ -1728,7 +1773,8 @@
       "phantomLiberty": false,
       "order": 103,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "acquisitionType": "missable"
     },
     {
       "id": "ozobs-nose",
@@ -1760,7 +1806,8 @@
       "phantomLiberty": false,
       "order": 105,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "baby-boomer",
@@ -1840,7 +1887,8 @@
       "phantomLiberty": false,
       "order": 110,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "crowbar",
@@ -1856,7 +1904,9 @@
       "phantomLiberty": true,
       "order": 111,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Phantom Liberty Reed route (Somewhat Damaged) only — behind a Body 20 door."
     },
     {
       "id": "gold-plated-baseball-bat",
@@ -1872,7 +1922,8 @@
       "phantomLiberty": false,
       "order": 112,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "murphys-law",
@@ -1888,7 +1939,9 @@
       "phantomLiberty": true,
       "order": 113,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Phantom Liberty Songbird route only — loot Albert Murphy during the escape."
     },
     {
       "id": "sasquatchs-hammer",
@@ -1920,7 +1973,9 @@
       "phantomLiberty": false,
       "order": 115,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Requires siding with Meredith Stout (or paying with her credchip) in The Pickup to unlock Venus in Furs."
     },
     {
       "id": "tinker-bell",
@@ -1936,7 +1991,8 @@
       "phantomLiberty": false,
       "order": 116,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "archer-hella-vs-car",
@@ -2007,7 +2063,7 @@
       "name": "Caliburn \"Murkmobile\"",
       "category": "Vehicles",
       "subType": "Cars and trucks",
-      "howToGet": "Detailed guide:\n1. Fast travel to Sunset Motel (Badlands (Eastern Tunnel)) — click the map preview above to zoom in.\n2. After Ghost Town & Street Cred 40, drive into the long cave tunnel; inside the open shipping container.\n3. It is rewarded at the end of Murk Man Returns Again Once More Forever.\n\nRequirement: Street Cred 40.",
+      "howToGet": "Detailed guide:\n1. NOT missable during Ghost Town: This car simply does not spawn until AFTER you finish the main job \"Ghost Town\" and reach Street Cred 40.\n2. Wait a couple of in-game days after Ghost Town, then fast travel to Sunset Motel (Badlands) and drive into the long Raffen Shiv cave tunnel.\n3. Halfway through the tunnel, look inside the open shipping container on the side to claim the matte-black Rayfield Caliburn \"Murkmobile\" for free (triggers \"Murk Man Returns Again Once More Forever\").\n\nRequirement: Complete Ghost Town + Street Cred 40.",
       "quest": "Ghost Town",
       "requirement": "Street Cred 40",
       "missable": false,
@@ -2016,7 +2072,9 @@
       "phantomLiberty": false,
       "order": 121,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "unlock-after",
+      "choiceNote": "NOT missable during Ghost Town — simply stays locked until you complete Ghost Town AND reach Street Cred 40, then spawns permanently in the Badlands tunnel (Murk Man Returns Again Once More Forever)."
     },
     {
       "id": "turbo-r-v-tech",
@@ -2048,7 +2106,9 @@
       "phantomLiberty": false,
       "order": 123,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Spare Grayson (or loot the access card from his body) in Chippin' In to open the shipping container."
     },
     {
       "id": "quartz-bandit",
@@ -2064,7 +2124,9 @@
       "phantomLiberty": false,
       "order": 124,
       "rarity": "Rare",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Free only if you refuse to help Panam kill Nash in Ghost Town (otherwise still buyable via Autofixer; helping Panam gives Widow Maker)."
     },
     {
       "id": "type-66-640-ts",
@@ -2096,7 +2158,9 @@
       "phantomLiberty": false,
       "order": 126,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "Free if you convince Claire to spare Sampson in The Beast in Me (otherwise buyable via Autofixer later)."
     },
     {
       "id": "type-66-hoon",
@@ -2128,7 +2192,9 @@
       "phantomLiberty": false,
       "order": 128,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "WARNING: Getting the free red version by betraying Panam to Saul permanently locks out Panam's later quests (including Stinger) and the Aldecaldos ending."
     },
     {
       "id": "sport-r-7-charon",
@@ -2336,7 +2402,9 @@
       "phantomLiberty": true,
       "order": 141,
       "rarity": "Rare",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "choice",
+      "choiceNote": "In Dazed and Confused (PL), have Lina say Tool is her sister to unlock the free bike."
     },
     {
       "id": "scorpions-apollo",
@@ -2400,7 +2468,8 @@
       "phantomLiberty": false,
       "order": 145,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "acquisitionType": "missable"
     },
     {
       "id": "samurai-jacket-replica",
@@ -2608,7 +2677,8 @@
       "missableNote": "Loot the cache in the EBM Petrochem Stadium parking garage before leaving.",
       "phantomLiberty": true,
       "howToGet": "Detailed guide:\n1. During the opening Phantom Liberty main job \"Dog Eat Dog\", follow Songbird's directions into the EBM Petrochem Stadium Parking Garage.\n2. Before exiting the parking garage section, search the hidden loot cache/container tucked along the garage side area.\n3. Grants a Tier 3 (+3 Capacity) or Tier 4 (+4 Capacity) Cyberware Capacity Shard. Reach Level 25+ before entering to guarantee the Tier 4 (+4) version.\n\nMissable: Create a manual save before starting Dog Eat Dog — you cannot return to this mission cache later.\nRequirement: Level 25+ for Tier 4 (+4).",
-      "order": 158
+      "order": 158,
+      "acquisitionType": "missable"
     },
     {
       "id": "shard-psycho-killer-cache",

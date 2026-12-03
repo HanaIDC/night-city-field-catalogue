@@ -5,8 +5,8 @@
     "spoilersHidden": false,
     "viewMode": "grid",
     "windowBounds": {
-      "x": 270,
-      "y": 100,
+      "x": 544,
+      "y": 99,
       "width": 1380,
       "height": 880,
       "maximized": false
@@ -293,9 +293,9 @@
           "updatedAt": "2026-12-03T15:40:31.585Z"
         },
         "chaos": {
-          "collected": false,
+          "collected": true,
           "note": "",
-          "updatedAt": "2026-12-03T15:45:06.548Z"
+          "updatedAt": "2026-12-03T18:30:21.628Z"
         },
         "cw-ram-reallocator": {
           "collected": false,
@@ -333,6 +333,276 @@
           "note": "",
           "tier": "T2",
           "updatedAt": "2026-12-03T16:36:51.499Z"
+        },
+        "guts": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:29:40.301Z"
+        },
+        "lizzie": {
+          "collected": false,
+          "note": "",
+          "updatedAt": "2026-12-03T18:30:35.662Z"
+        },
+        "kongou": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:30:09.363Z"
+        },
+        "dying-night": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:30:37.279Z"
+        },
+        "sihil": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:31:14.893Z"
+        },
+        "satori": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:31:16.385Z"
+        },
+        "errata": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:31:18.172Z"
+        },
+        "black-unicorn": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:31:29.900Z"
+        },
+        "cottonmouth": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:31:57.068Z"
+        },
+        "nehan": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:32:23.339Z"
+        },
+        "scorch": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:32:52.917Z"
+        },
+        "widow-maker": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:33:15.577Z"
+        },
+        "iguana": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:34:19.373Z"
+        },
+        "nibbles-the-cat": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:34:20.018Z"
+        },
+        "type-66-hoon": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:34:26.538Z"
+        },
+        "jackies-arch": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:34:29.960Z"
+        },
+        "scorpions-apollo": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:34:31.669Z"
+        },
+        "colby-grand-butte": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:36:26.156Z"
+        },
+        "main-job-the-corpo-rat": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:37:19.429Z"
+        },
+        "main-job-the-nomad": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:37:19.853Z"
+        },
+        "main-job-the-streetkid": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:37:20.260Z"
+        },
+        "main-job-practice-makes-perfect-optional": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:38:18.486Z"
+        },
+        "main-job-the-rescue": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:39:01.898Z"
+        },
+        "main-job-the-ripperdoc": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:39:05.864Z"
+        },
+        "main-job-the-ride": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:39:09.542Z"
+        },
+        "main-job-the-pickup": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:46:37.969Z"
+        },
+        "doom-doom": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:46:39.842Z"
+        },
+        "side-job-second-conflict": {
+          "collected": false,
+          "note": "",
+          "updatedAt": "2026-12-03T18:49:27.415Z"
+        },
+        "main-job-the-information": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:50:54.134Z"
+        },
+        "main-job-the-heist": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:50:58.820Z"
+        },
+        "main-job-love-like-fire": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:51:24.731Z"
+        },
+        "plan-b": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:51:57.186Z"
+        },
+        "main-job-playing-for-time": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:51:59.775Z"
+        },
+        "gig-flying-drugs": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:54:04.793Z"
+        },
+        "gig-many-ways-to-skin-a-cat": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:59:11.282Z"
+        },
+        "gig-hippocratic-oath": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T18:59:28.616Z"
+        },
+        "side-job-both-sides-now": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:00:52.309Z"
+        },
+        "side-job-talkin-bout-a-revolution": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:00:58.905Z"
+        },
+        "main-job-the-space-in-between": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:01:10.292Z"
+        },
+        "main-job-life-during-wartime": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:01:26.283Z"
+        },
+        "main-job-lightning-breaks": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:01:34.231Z"
+        },
+        "side-job-the-gig": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:01:39.790Z"
+        },
+        "cocktail-stick": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:29:26.658Z"
+        },
+        "main-job-automatic-love": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:29:28.538Z"
+        },
+        "quartz-bandit": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:33:53.705Z"
+        },
+        "main-job-ghost-town": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:33:58.208Z"
+        },
+        "main-job-down-on-the-street": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:34:27.331Z"
+        },
+        "main-job-disasterpiece": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:35:12.494Z"
+        },
+        "main-job-double-life": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:42:00.494Z"
+        },
+        "side-job-the-gift": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:42:34.240Z"
+        },
+        "side-job-the-gun": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:42:48.009Z"
+        },
+        "side-job-heroes": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:43:24.950Z"
+        },
+        "psycho-cyberpsycho-sighting-demons-of-war": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:43:40.839Z"
+        },
+        "psycho-cyberpsycho-sighting-where-the-bodies-hit-the-floor": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:43:51.300Z"
         }
       },
       "perkAmbidextrous": false,

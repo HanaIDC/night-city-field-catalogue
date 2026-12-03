@@ -8,6 +8,8 @@ export interface CatalogueItem {
   subType: string;
   rarity?: Rarity;
   stashWall?: boolean;
+  acquisitionType?: 'missable' | 'choice' | 'unlock-after' | 'standard';
+  choiceNote?: string;
   howToGet: string;
   quest: string;
   requirement: string;
@@ -33,7 +35,13 @@ export interface Catalogue {
   items: CatalogueItem[];
 }
 
-export type MissionType = 'Main Job' | 'Side Job' | 'Gig' | 'Tarot' | 'Cyberpsycho';
+export type MissionType =
+  | 'Main Job'
+  | 'Side Job'
+  | 'Minor Job'
+  | 'Gig'
+  | 'Tarot'
+  | 'Cyberpsycho';
 
 export interface MissionItem {
   id: string;
@@ -42,6 +50,7 @@ export interface MissionItem {
   group: string;
   location: string;
   objective?: string;
+  choiceWarning?: string;
   phantomLiberty: boolean;
   order: number;
 }

@@ -2263,3 +2263,38 @@ textarea:focus-visible {
 .profile-card {
   transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
 }
+
+/* Choice-Locked & Unlock-After Callouts */
+.choice-callout {
+  border: 1px solid var(--accent);
+  border-left-width: 3px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.choice-callout.unlock-after {
+  border-color: var(--rarity-rare);
+  background: var(--bg-recessed);
+}
+
+.choice-callout-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.choice-callout.unlock-after .choice-callout-title {
+  color: var(--rarity-rare);
+}
+
+.choice-callout-body {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--text-primary);
+}

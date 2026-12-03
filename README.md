@@ -11,7 +11,7 @@ No cloud accounts, no telemetry, no neon clutter — all data lives in plain edi
 Grab the latest standalone Windows build from the [**Releases**](../../releases/latest) page:
 
 - **`Night-City-Field-Catalogue-Portable.exe`** — 1-click portable app (no install required; creates its editable `data/` folder right beside the `.exe`)
-- **`Night-City-Field-Catalogue-Setup-1.0.0.exe`** — Standard Windows installer
+- **`Night-City-Field-Catalogue-Setup-1.1.0.exe`** — Standard Windows installer
 
 ---
 
@@ -35,7 +35,7 @@ Grab the latest standalone Windows build from the [**Releases**](../../releases/
   - Rarity-coded flat borders (`Common` → `Legendary`), **V's Apartment Stash Wall (30)** filter, Grid & Compact List views, and click-to-copy door codes (`2906`, `941229`, `0214`, `1975`, `605185`).
   - Drag-and-drop, file picker, or `Ctrl+V` screenshot paste into `data/pictures/`.
 - **Missable Tracker:** Dedicated quest-ordered checklist (`The Heist` through `Concrete Cage Trap`) with manual-save reminders and Herold Lowe black market fallback notes.
-- **100% Missions Hub (240 entries):** Main Jobs (72), Side Jobs (46), Fixer Gigs (81), **Tarot Cards (24)**, and **Cyberpsycho Sightings (17)** — linked two-way with the Catalogue so every mission shows the collectibles inside it.
+- **100% Missions Hub (331 entries):** Main Jobs (72), Side Jobs (46), **Minor & Hidden Jobs (91 — including *Imagine*, *I Can See Clearly Now*, *Beat on the Brat*, *The Highwayman*, *Over the Edge*, etc.)**, Fixer Gigs (81), **Tarot Cards (24)**, and **Cyberpsycho Sightings (17)** — linked two-way with the Catalogue, with explicit **Choice-Locked Loot Warnings** and clear distinctions between **Missable**, **Choice-Locked**, and **Unlocks After Quest** (such as `Caliburn "Murkmobile"`).
 - **Easter Eggs & Secrets (20 walkthroughs):** Step-by-step offline guides including the **Update 2.2 Balatro 10-Joker Hunt** (in sequential order), **FF:06:B5**, **CDPR Dev Room (`605185`)**, **Edgerunners**, **Blade Runner**, **Death Stranding**, and more.
 - **Cyberware Ripperdoc Schematic (122 implants):** Interactive 10-slot body diagram with exact per-slot limits (`Arms 1`, `Frontal Cortex 3`, `Hands 1→2` via **Ambidextrous**, `Skeleton 2→3` via **License to Chrome**), live Capacity & Net RAM meters, and per-tier effect scaling across all 11 in-game tiers (`T1`–`T5++`).
 - **Offline Interactive Map:** Switchable **4K Road & Districts** and **Satellite** maps with 44 unmarked free-roam & Balatro Joker pins, zoom/pan, Inspector mini-map previews, and a persistent **Move pin** editor.
