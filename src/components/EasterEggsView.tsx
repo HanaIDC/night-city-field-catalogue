@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { EasterEggItem, MapData, SortMode, UserEntry } from '../types';
+import type { CatalogueItem, EasterEggItem, MapData, SortMode, UserEntry } from '../types';
 import { renderWithMonoCodes } from '../utils/formatText';
 import { CheckIcon, CloseIcon, EyeIcon, ImageIcon, NoteIcon, TrashIcon } from './Icons';
 import { MiniMapPreview } from './MiniMapPreview';
 
 interface EasterEggsViewProps {
   items: EasterEggItem[];
+  itemsById: Record<string, CatalogueItem>;
   entries: Record<string, UserEntry>;
   picVersions: Record<string, number>;
   mapData: MapData;
@@ -13,6 +14,7 @@ interface EasterEggsViewProps {
   spoilersHidden: boolean;
   initialSelectedId?: string | null;
   onOpenFullMap: (pinId: string) => void;
+  onOpenCatalogueItem: (itemId: string) => void;
   onToggleFound: (id: string) => void;
   onSaveNote: (id: string, note: string) => Promise<void>;
   onPickPicture: (id: string) => Promise<void>;
@@ -24,6 +26,7 @@ const EMPTY_ENTRY: UserEntry = { collected: false, note: '', picture: '' };
 
 export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
   items,
+  itemsById,
   entries,
   picVersions,
   mapData,
@@ -31,6 +34,7 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
   spoilersHidden,
   initialSelectedId,
   onOpenFullMap,
+  onOpenCatalogueItem,
   onToggleFound,
   onSaveNote,
   onPickPicture,
@@ -45,12 +49,12 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
   const [selectedId, setSelectedId] = useState<string | null>(
     initialSelectedId || items[0]?.id || null
   );
+  const [dragOver, setDragOver] = useState(false);
+  const [revealedHere, setRevealedHere] = useState(false);
 
   useEffect(() => {
     if (initialSelectedId) setSelectedId(initialSelectedId);
   }, [initialSelectedId]);
-  const [dragOver, setDragOver] = useState(false);
-  const [revealedHere, setRevealedHere] = useState(false);
 
   const totalCount = items.length;
   const totalFound = items.filter((e) => entries[e.id]?.collected).length;
@@ -72,6 +76,7 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
           egg.name.toLowerCase().includes(q) ||
           egg.reference.toLowerCase().includes(q) ||
           egg.district.toLowerCase().includes(q) ||
+          (egg.fastTravel || '').toLowerCase().includes(q) ||
           egg.reward.toLowerCase().includes(q) ||
           egg.howToDoIt.toLowerCase().includes(q) ||
           note.toLowerCase().includes(q);
@@ -186,8 +191,8 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
         </div>
 
         <div className="sidebar-footer">
-          <span>Stored in data/easter-eggs.json</span>
-          <span>Separate from your 157-item list</span>
+          <span>Click any card for exact</span>
+          <span>Fast Travel, Map &amp; Steps</span>
         </div>
       </aside>
 
@@ -223,62 +228,85 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
           {filtered.length === 0 ? (
             <div className="empty-state">No easter eggs match the current search.</div>
           ) : (
-            <div className="missable-wrap">
-              <div className="missable-quest-card">
-                {filtered.map((egg) => {
-                  const e = entries[egg.id];
-                  const done = Boolean(e?.collected);
-                  const hasNote = Boolean(e?.note && e.note.trim().length > 0);
-                  const isSelected = selectedId === egg.id;
+            <div className="ee-grid">
+              {filtered.map((egg) => {
+                const e = entries[egg.id];
+                const done = Boolean(e?.collected);
+                const hasNote = Boolean(e?.note && e.note.trim().length > 0);
+                const picture = e?.picture || '';
+                const isSelected = selectedId === egg.id;
+                const v = picVersions[egg.id] || 0;
 
-                  return (
-                    <div
-                      key={egg.id}
-                      className={`missable-item-row${isSelected ? ' selected' : ''}${
-                        done ? ' collected' : ''
-                      }`}
-                      onClick={() => setSelectedId(egg.id)}
-                    >
+                return (
+                  <div
+                    key={egg.id}
+                    className={`item-card ee-card${isSelected ? ' selected' : ''}${
+                      done ? ' collected' : ''
+                    }`}
+                    onClick={() => setSelectedId(egg.id)}
+                  >
+                    <div className="card-pic-wrap">
+                      {picture ? (
+                        <img
+                          className="card-pic-img"
+                          src={`cp-pic://${encodeURIComponent(picture)}?v=${v}`}
+                          alt={egg.name}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="pic-placeholder">
+                          <ImageIcon size={22} />
+                          <span className="pic-placeholder-name">{egg.name}</span>
+                        </div>
+                      )}
+
                       <button
                         type="button"
-                        className={`list-check${done ? ' checked' : ''}`}
+                        className={`card-check-btn${done ? ' checked' : ''}`}
+                        title={done ? 'Mark unfound' : 'Mark found'}
                         onClick={(ev) => {
                           ev.stopPropagation();
                           onToggleFound(egg.id);
                         }}
-                        aria-label={done ? `Mark ${egg.name} unfound` : `Mark ${egg.name} found`}
                       >
-                        <CheckIcon size={11} />
+                        <CheckIcon size={12} />
                       </button>
 
-                      <div className="missable-item-main">
-                        <div className="missable-item-name">{egg.name}</div>
-                        <div className="missable-item-sub">
-                          {egg.reference} · {egg.district}
+                      {(egg.missable || egg.phantomLiberty) && (
+                        <div className="card-badges">
+                          {egg.missable && (
+                            <span className="mini-tag" title="Missable">
+                              M
+                            </span>
+                          )}
+                          {egg.phantomLiberty && (
+                            <span className="mini-tag" title="Phantom Liberty">
+                              PL
+                            </span>
+                          )}
                         </div>
-                      </div>
+                      )}
+                    </div>
 
-                      <div className="list-flags">
-                        {egg.missable && (
-                          <span className="mini-tag" title="Missable">
-                            M
-                          </span>
-                        )}
-                        {egg.phantomLiberty && (
-                          <span className="mini-tag" title="Phantom Liberty">
-                            PL
-                          </span>
-                        )}
+                    <div className="ee-card-body">
+                      <div className="ee-card-top">
+                        <div className="card-title">{egg.name}</div>
                         {hasNote && (
                           <span className="note-marker" title="Has side note">
                             <NoteIcon size={13} />
                           </span>
                         )}
                       </div>
+                      <div className="ee-card-meta">
+                        <span className="ee-meta-key">Where:</span> {egg.district}
+                      </div>
+                      <div className="ee-card-meta">
+                        <span className="ee-meta-key">Reward:</span> {egg.reward}
+                      </div>
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
@@ -370,6 +398,7 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
               </button>
             </div>
 
+            {/* Clear Location & Reward Summary Table */}
             <table className="meta-table">
               <tbody>
                 <tr>
@@ -377,7 +406,11 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
                   <td>{selectedEgg.reference}</td>
                 </tr>
                 <tr>
-                  <th>Where</th>
+                  <th>Fast Travel</th>
+                  <td>{selectedEgg.fastTravel || selectedEgg.district}</td>
+                </tr>
+                <tr>
+                  <th>District</th>
                   <td>{selectedEgg.district}</td>
                 </tr>
                 <tr>
@@ -388,12 +421,38 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
                   <th>Missable</th>
                   <td>{selectedEgg.missable ? 'Yes' : 'No'}</td>
                 </tr>
-                <tr>
-                  <th>Phantom Liberty</th>
-                  <td>{selectedEgg.phantomLiberty ? 'Yes' : 'No'}</td>
-                </tr>
               </tbody>
             </table>
+
+            {!hideSpoilers &&
+              selectedEgg.rewardItemIds &&
+              selectedEgg.rewardItemIds.length > 0 && (
+                <div className="section-block">
+                  <div className="section-heading">
+                    <span>Linked Catalogue Rewards</span>
+                  </div>
+                  <div className="linked-list">
+                    {selectedEgg.rewardItemIds.map((iid) => {
+                      const it = itemsById[iid];
+                      if (!it) return null;
+                      const got = Boolean(entries[it.id]?.collected);
+                      return (
+                        <button
+                          key={it.id}
+                          type="button"
+                          className={`link-chip${got ? ' done' : ''}`}
+                          onClick={() => onOpenCatalogueItem(it.id)}
+                        >
+                          <span>{it.name}</span>
+                          <span className="link-chip-meta">
+                            {got ? 'Collected' : 'View in Catalogue →'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
             {!hideSpoilers && (
               <MiniMapPreview
@@ -405,7 +464,7 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
 
             <div className="section-block">
               <div className="section-heading">
-                <span>Full walkthrough</span>
+                <span>Step-by-step walkthrough</span>
               </div>
               <div className="directions-box">
                 {hideSpoilers ? (

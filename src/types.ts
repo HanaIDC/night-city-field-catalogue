@@ -81,7 +81,9 @@ export interface EasterEggItem {
   name: string;
   reference: string;
   district: string;
+  fastTravel?: string;
   reward: string;
+  rewardItemIds?: string[];
   phantomLiberty: boolean;
   missable: boolean;
   howToDoIt: string;

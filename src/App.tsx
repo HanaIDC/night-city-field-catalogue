@@ -804,6 +804,7 @@ export const App: React.FC = () => {
       ) : activeTab === 'easter-eggs' ? (
         <EasterEggsView
           items={easterEggsData.items}
+          itemsById={itemsById}
           entries={entries}
           picVersions={picVersions}
           mapData={mapData}
@@ -813,6 +814,12 @@ export const App: React.FC = () => {
           onOpenFullMap={(pinId) => {
             setFocusedPinId(pinId);
             setActiveTab('map');
+          }}
+          onOpenCatalogueItem={(itemId) => {
+            setFilters(DEFAULT_FILTERS);
+            setSearchQuery('');
+            setSelectedId(itemId);
+            setActiveTab('catalogue');
           }}
           onToggleFound={handleToggleCollected}
           onSaveNote={handleSaveNote}
