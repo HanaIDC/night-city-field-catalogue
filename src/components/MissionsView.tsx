@@ -1,0 +1,476 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type { CatalogueItem, MissionItem, MissionType, UserEntry } from '../types';
+import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
+
+interface MissionsViewProps {
+  missions: MissionItem[];
+  itemsByMissionId: Record<string, CatalogueItem[]>;
+  entries: Record<string, UserEntry>;
+  searchQuery: string;
+  spoilersHidden: boolean;
+  initialSelectedId?: string | null;
+  onClearInitialSelected?: () => void;
+  onToggleDone: (id: string) => void;
+  onOpenCatalogueItem: (itemId: string) => void;
+  onSaveNote: (id: string, note: string) => Promise<void>;
+}
+
+const EMPTY_ENTRY: UserEntry = { collected: false, note: '', picture: '' };
+
+export const MissionsView: React.FC<MissionsViewProps> = ({
+  missions,
+  itemsByMissionId,
+  entries,
+  searchQuery,
+  spoilersHidden,
+  initialSelectedId,
+  onClearInitialSelected,
+  onToggleDone,
+  onOpenCatalogueItem,
+  onSaveNote
+}) => {
+  const [typeFilter, setTypeFilter] = useState<MissionType | 'All'>('All');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
+  const [plOnly, setPlOnly] = useState(false);
+  const [hasLootOnly, setHasLootOnly] = useState(false);
+  const [hasNoteOnly, setHasNoteOnly] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId || null);
+
+  useEffect(() => {
+    if (!initialSelectedId) return;
+    setSelectedId(initialSelectedId);
+    setTypeFilter('All');
+    setStatusFilter('all');
+    setPlOnly(false);
+    setHasLootOnly(false);
+    setHasNoteOnly(false);
+    window.setTimeout(() => {
+      const el = document.querySelector(`[data-mission-id="${CSS.escape(initialSelectedId)}"]`);
+      el?.scrollIntoView({ block: 'center' });
+    }, 40);
+    onClearInitialSelected?.();
+  }, [initialSelectedId]);
+
+  // Side note state for selected mission
+  const selectedMission = useMemo(
+    () => (selectedId ? missions.find((m) => m.id === selectedId) || null : null),
+    [missions, selectedId]
+  );
+  const selectedEntry = selectedMission
+    ? entries[selectedMission.id] || EMPTY_ENTRY
+    : EMPTY_ENTRY;
+
+  const [noteDraft, setNoteDraft] = useState('');
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setNoteDraft(selectedEntry.note || '');
+    setSaveState('idle');
+  }, [selectedMission?.id, selectedEntry.note]);
+
+  const handleNoteChange = (val: string) => {
+    if (!selectedMission) return;
+    setNoteDraft(val);
+    setSaveState('saving');
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    const id = selectedMission.id;
+    timerRef.current = window.setTimeout(async () => {
+      timerRef.current = null;
+      await onSaveNote(id, val);
+      setSaveState('saved');
+    }, 250);
+  };
+
+  const totalCount = missions.length;
+  const totalDone = missions.filter((m) => entries[m.id]?.collected).length;
+  const pct = totalCount > 0 ? Math.round((totalDone / totalCount) * 100) : 0;
+
+  const typeCounts = useMemo(() => {
+    const types: MissionType[] = ['Main Job', 'Side Job', 'Gig', 'Tarot', 'Cyberpsycho'];
+    return types.map((t) => {
+      const list = missions.filter((m) => m.type === t);
+      const done = list.filter((m) => entries[m.id]?.collected).length;
+      const label =
+        t === 'Tarot'
+          ? 'Tarot Cards'
+          : t === 'Cyberpsycho'
+            ? 'Cyberpsychos'
+            : `${t}s`;
+      return { type: t, label, done, total: list.length };
+    });
+  }, [entries, missions]);
+
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return missions.filter((m) => {
+      if (typeFilter !== 'All' && m.type !== typeFilter) return false;
+      const e = entries[m.id];
+      const done = Boolean(e?.collected);
+      const note = e?.note || '';
+      if (statusFilter === 'done' && !done) return false;
+      if (statusFilter === 'left' && done) return false;
+      if (plOnly && !m.phantomLiberty) return false;
+      if (hasLootOnly && !(itemsByMissionId[m.id]?.length > 0)) return false;
+      if (hasNoteOnly && note.trim().length === 0) return false;
+      if (q) {
+        const linkedNames = (itemsByMissionId[m.id] || []).map((i) => i.name.toLowerCase()).join(' ');
+        const hit =
+          m.name.toLowerCase().includes(q) ||
+          m.group.toLowerCase().includes(q) ||
+          m.location.toLowerCase().includes(q) ||
+          linkedNames.includes(q) ||
+          note.toLowerCase().includes(q);
+        if (!hit) return false;
+      }
+      return true;
+    });
+  }, [entries, hasLootOnly, hasNoteOnly, itemsByMissionId, missions, plOnly, searchQuery, statusFilter, typeFilter]);
+
+  // Group filtered missions preserving original order
+  const groups = useMemo(() => {
+    const map = new Map<string, { label: string; type: MissionType; items: MissionItem[] }>();
+    for (const m of filtered) {
+      const key = `${m.type}::${m.group}`;
+      if (!map.has(key)) {
+        map.set(key, { label: m.group, type: m.type, items: [] });
+      }
+      map.get(key)!.items.push(m);
+    }
+    return Array.from(map.values());
+  }, [filtered]);
+
+  return (
+    <div className="workspace" style={{ flex: 1 }}>
+      <aside className="sidebar" aria-label="Mission progress and filters">
+        <div>
+          <div className="sidebar-section-label">100% Completion</div>
+          <div className="progress-box">
+            <div className="progress-row">
+              <span className="progress-big">
+                {totalDone} / {totalCount}
+              </span>
+              <span className="progress-pct">{pct}%</span>
+            </div>
+            <div className="progress-track">
+              <div className="progress-fill" style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div className="sidebar-section-label">Mission Types</div>
+          <div className="cat-list">
+            <button
+              type="button"
+              className={`cat-btn${typeFilter === 'All' ? ' active' : ''}`}
+              onClick={() => setTypeFilter('All')}
+            >
+              <span>All missions</span>
+              <span className="cat-count">
+                {totalDone}/{totalCount}
+              </span>
+            </button>
+            {typeCounts.map((tc) => (
+              <button
+                key={tc.type}
+                type="button"
+                className={`cat-btn${typeFilter === tc.type ? ' active' : ''}`}
+                onClick={() => setTypeFilter(tc.type)}
+              >
+                <span>{tc.label}</span>
+                <span className="cat-count">
+                  {tc.done}/{tc.total}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="sidebar-section-label">Filters</div>
+          <div className="filter-group">
+            <div className="status-pills" role="group" aria-label="Mission status filter">
+              {(
+                [
+                  ['all', 'All'],
+                  ['left', 'Left'],
+                  ['done', 'Done']
+                ] as const
+              ).map(([val, label]) => (
+                <button
+                  key={val}
+                  type="button"
+                  className={`status-pill${statusFilter === val ? ' active' : ''}`}
+                  onClick={() => setStatusFilter(val)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <label className="check-filter">
+              <input
+                type="checkbox"
+                checked={plOnly}
+                onChange={(e) => setPlOnly(e.target.checked)}
+              />
+              <span>Phantom Liberty</span>
+            </label>
+
+            <label className="check-filter">
+              <input
+                type="checkbox"
+                checked={hasLootOnly}
+                onChange={(e) => setHasLootOnly(e.target.checked)}
+              />
+              <span>Has collectibles</span>
+            </label>
+
+            <label className="check-filter">
+              <input
+                type="checkbox"
+                checked={hasNoteOnly}
+                onChange={(e) => setHasNoteOnly(e.target.checked)}
+              />
+              <span>Has a side note</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <div className="main-header">
+          <div className="main-title">
+            <span>{typeFilter === 'All' ? 'All Missions & Gigs' : `${typeFilter}s`}</span>
+          </div>
+          <div className="main-meta">{filtered.length} shown</div>
+        </div>
+
+        <div className="main-scroll">
+          {groups.length === 0 ? (
+            <div className="empty-state">No missions match the current filters.</div>
+          ) : (
+            <div className="missable-wrap">
+              {groups.map((g) => {
+                const doneCount = g.items.filter((m) => entries[m.id]?.collected).length;
+                return (
+                  <section key={`${g.type}-${g.label}`} className="missable-quest-card">
+                    <div className="missable-quest-header">
+                      <div className="missable-quest-left">
+                        <span className="mini-tag">{g.type}</span>
+                        <span className="missable-quest-name">
+                          {spoilersHidden ? `${g.type} Group (Hidden)` : g.label}
+                        </span>
+                      </div>
+                      <span className="cat-count">
+                        {doneCount}/{g.items.length}
+                      </span>
+                    </div>
+
+                    <div>
+                      {g.items.map((m) => {
+                        const e = entries[m.id];
+                        const done = Boolean(e?.collected);
+                        const hasNote = Boolean(e?.note && e.note.trim().length > 0);
+                        const isSelected = selectedId === m.id;
+                        const linkedItems = itemsByMissionId[m.id] || [];
+                        const linkedDone = linkedItems.filter(
+                          (it) => entries[it.id]?.collected
+                        ).length;
+                        const hasMissableLoot = linkedItems.some((it) => it.missable);
+
+                        return (
+                          <div
+                            key={m.id}
+                            data-mission-id={m.id}
+                            className={`missable-item-row${isSelected ? ' selected' : ''}${
+                              done ? ' collected' : ''
+                            }`}
+                            onClick={() => setSelectedId(m.id)}
+                          >
+                            <button
+                              type="button"
+                              className={`list-check${done ? ' checked' : ''}`}
+                              onClick={(ev) => {
+                                ev.stopPropagation();
+                                onToggleDone(m.id);
+                              }}
+                              aria-label={done ? `Mark ${m.name} incomplete` : `Mark ${m.name} complete`}
+                            >
+                              <CheckIcon size={11} />
+                            </button>
+
+                            <div className="missable-item-main">
+                              <div className="missable-item-name">
+                                {spoilersHidden && !done ? 'Mission title hidden' : m.name}
+                              </div>
+                              {(m.location || m.objective) && !spoilersHidden && (
+                                <div className="missable-item-sub">
+                                  {[m.location, m.objective].filter(Boolean).join(' · ')}
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="list-flags">
+                              {linkedItems.length > 0 && (
+                                <span
+                                  className={`mini-tag${hasMissableLoot ? ' loot-missable' : ''}`}
+                                  title={`${linkedDone}/${linkedItems.length} collectibles in this mission`}
+                                >
+                                  {linkedDone}/{linkedItems.length} loot
+                                </span>
+                              )}
+                              {m.phantomLiberty && <span className="mini-tag">PL</span>}
+                              {hasNote && (
+                                <span className="note-marker" title="Has side note">
+                                  <NoteIcon size={13} />
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </main>
+
+      {selectedMission && (
+        <aside className="inspector" aria-label="Mission details">
+          <div className="inspector-top">
+            <span className="inspector-breadcrumb">
+              {selectedMission.type} / {selectedMission.group}
+            </span>
+            <button
+              type="button"
+              className="inspector-close"
+              onClick={() => setSelectedId(null)}
+              aria-label="Close panel"
+            >
+              <CloseIcon size={14} />
+            </button>
+          </div>
+
+          <div className="inspector-scroll">
+            <div className="inspector-title-row">
+              <h2 className="inspector-name">{selectedMission.name}</h2>
+              <button
+                type="button"
+                className={`collected-toggle${selectedEntry.collected ? ' checked' : ''}`}
+                onClick={() => onToggleDone(selectedMission.id)}
+              >
+                <CheckIcon size={13} />
+                {selectedEntry.collected ? 'Completed' : 'Mark done'}
+              </button>
+            </div>
+
+            <table className="meta-table">
+              <tbody>
+                <tr>
+                  <th>Type</th>
+                  <td>{selectedMission.type}</td>
+                </tr>
+                <tr>
+                  <th>Group</th>
+                  <td>{selectedMission.group}</td>
+                </tr>
+                <tr>
+                  <th>Location</th>
+                  <td>
+                    {selectedMission.location || (
+                      <span style={{ color: 'var(--text-muted)' }}>—</span>
+                    )}
+                  </td>
+                </tr>
+                {selectedMission.objective && (
+                  <tr>
+                    <th>Objective</th>
+                    <td>{selectedMission.objective}</td>
+                  </tr>
+                )}
+                <tr>
+                  <th>Phantom Liberty</th>
+                  <td>{selectedMission.phantomLiberty ? 'Yes' : 'No'}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            {(itemsByMissionId[selectedMission.id] || []).length > 0 && (
+              <div className="section-block">
+                <div className="section-heading">
+                  <span>
+                    Collectibles in this mission ({
+                      (itemsByMissionId[selectedMission.id] || []).filter(
+                        (it) => entries[it.id]?.collected
+                      ).length
+                    }/{(itemsByMissionId[selectedMission.id] || []).length})
+                  </span>
+                </div>
+                <div className="linked-items-box">
+                  {(itemsByMissionId[selectedMission.id] || []).map((it) => {
+                    const got = Boolean(entries[it.id]?.collected);
+                    return (
+                      <div
+                        key={it.id}
+                        className={`linked-item-row${got ? ' done' : ''}`}
+                        onClick={() => onOpenCatalogueItem(it.id)}
+                      >
+                        <button
+                          type="button"
+                          className={`list-check${got ? ' checked' : ''}`}
+                          onClick={(ev) => {
+                            ev.stopPropagation();
+                            onToggleDone(it.id);
+                          }}
+                          title={got ? 'Mark uncollected' : 'Mark collected'}
+                        >
+                          <CheckIcon size={11} />
+                        </button>
+                        <div className="linked-item-info">
+                          <div className="linked-item-name">{it.name}</div>
+                          <div className="linked-item-sub">
+                            {it.subType || it.category}
+                            {it.missable ? ' · Missable' : ''}
+                          </div>
+                        </div>
+                        <span className="link-chip-meta">View →</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="section-block">
+              <div className="section-heading">
+                <span>My side note</span>
+                <span className="save-status">
+                  {saveState === 'saving'
+                    ? 'Saving...'
+                    : saveState === 'saved'
+                      ? 'Saved'
+                      : 'Autosaves'}
+                </span>
+              </div>
+              <textarea
+                className="note-textarea"
+                value={noteDraft}
+                onChange={(e) => handleNoteChange(e.target.value)}
+                placeholder="Track choices, endings, or reminders for this mission..."
+              />
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+};

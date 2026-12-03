@@ -1,0 +1,2288 @@
+{
+  "schemaVersion": 1,
+  "title": "Cyberpunk 2077 100% Mission & Gig Tracker",
+  "missions": [
+    {
+      "id": "main-job-the-corpo-rat",
+      "name": "The Corpo-Rat",
+      "type": "Main Job",
+      "group": "Prologue",
+      "location": "Arasaka Tower, Lizzie's Bar",
+      "phantomLiberty": false,
+      "order": 1
+    },
+    {
+      "id": "main-job-the-nomad",
+      "name": "The Nomad",
+      "type": "Main Job",
+      "group": "Prologue",
+      "location": "Yucca, Dry Creek, Border Crossing",
+      "phantomLiberty": false,
+      "order": 2
+    },
+    {
+      "id": "main-job-the-streetkid",
+      "name": "The Streetkid",
+      "type": "Main Job",
+      "group": "Prologue",
+      "location": "El Coyote Cojo, Embers",
+      "phantomLiberty": false,
+      "order": 3
+    },
+    {
+      "id": "main-job-practice-makes-perfect-optional",
+      "name": "Practice Makes Perfect [optional]",
+      "type": "Main Job",
+      "group": "Act 1",
+      "location": "Virtual Reality",
+      "phantomLiberty": false,
+      "order": 4
+    },
+    {
+      "id": "main-job-the-rescue",
+      "name": "The Rescue",
+      "type": "Main Job",
+      "group": "Act 1",
+      "location": "Scavenger Den, Megabuilding H10, V's Apartment",
+      "phantomLiberty": false,
+      "order": 5
+    },
+    {
+      "id": "main-job-the-ripperdoc",
+      "name": "The Ripperdoc",
+      "type": "Main Job",
+      "group": "Act 1",
+      "location": "Urmland Street, Misty's Esoterica, Viktor's Clinic",
+      "phantomLiberty": false,
+      "order": 6
+    },
+    {
+      "id": "main-job-the-ride",
+      "name": "The Ride",
+      "type": "Main Job",
+      "group": "Act 1",
+      "location": "Urmland Street, Kabuki Roundabout",
+      "phantomLiberty": false,
+      "order": 7
+    },
+    {
+      "id": "main-job-the-pickup",
+      "name": "The Pickup",
+      "type": "Main Job",
+      "group": "Act 1",
+      "location": "All Foods Factory",
+      "phantomLiberty": false,
+      "order": 8
+    },
+    {
+      "id": "main-job-the-information",
+      "name": "The Information",
+      "type": "Main Job",
+      "group": "Act 1",
+      "location": "Lizzie's Bar",
+      "phantomLiberty": false,
+      "order": 9
+    },
+    {
+      "id": "main-job-the-heist",
+      "name": "The Heist",
+      "type": "Main Job",
+      "group": "Act 1",
+      "location": "Afterlife, Konpeki Plaza",
+      "phantomLiberty": false,
+      "order": 10
+    },
+    {
+      "id": "main-job-love-like-fire",
+      "name": "Love Like Fire",
+      "type": "Main Job",
+      "group": "Interlude",
+      "location": "The Hammer, Arasaka Towers",
+      "phantomLiberty": false,
+      "order": 11
+    },
+    {
+      "id": "main-job-playing-for-time",
+      "name": "Playing for Time",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Municipal Landfill, Viktor's Clinic, V's Apartment",
+      "phantomLiberty": false,
+      "order": 12
+    },
+    {
+      "id": "main-job-tapeworm",
+      "name": "Tapeworm",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Hotel Pistis Sophia, Megabuilding H8, Pacifica Serenity Bible Church",
+      "phantomLiberty": false,
+      "order": 13
+    },
+    {
+      "id": "main-job-anders-hellman",
+      "name": "+ Anders Hellman",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "",
+      "phantomLiberty": false,
+      "order": 14
+    },
+    {
+      "id": "main-job-ghost-town",
+      "name": "Ghost Town",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Afterlife, Mobile Camp, Rocky Ridge",
+      "phantomLiberty": false,
+      "order": 15
+    },
+    {
+      "id": "main-job-lightning-breaks",
+      "name": "Lightning Breaks",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Sunset Motel, Satwave Power Plant",
+      "phantomLiberty": false,
+      "order": 16
+    },
+    {
+      "id": "main-job-life-during-wartime",
+      "name": "Life During Wartime",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Jackson Plains Regional Airport, Fuel Station, Sunset Motel",
+      "phantomLiberty": false,
+      "order": 17
+    },
+    {
+      "id": "main-job-evelyn-parker",
+      "name": "+ Evelyn Parker",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "",
+      "phantomLiberty": false,
+      "order": 18
+    },
+    {
+      "id": "main-job-automatic-love",
+      "name": "Automatic Love",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Kabuki, Lizzie's Bar, Japantown",
+      "phantomLiberty": false,
+      "order": 19
+    },
+    {
+      "id": "main-job-the-space-in-between",
+      "name": "The Space in Between",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Japantown, Jig-Jig Street, Fingers' Clinic",
+      "phantomLiberty": false,
+      "order": 20
+    },
+    {
+      "id": "main-job-disasterpiece",
+      "name": "Disasterpiece",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Japantown, Jig-Jig Street, Rancho Coronado",
+      "phantomLiberty": false,
+      "order": 21
+    },
+    {
+      "id": "main-job-double-life",
+      "name": "Double Life",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Kabuki, Judy's Apartment",
+      "phantomLiberty": false,
+      "order": 22
+    },
+    {
+      "id": "main-job-alt-cunningham",
+      "name": "+ Alt Cunningham",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "",
+      "phantomLiberty": false,
+      "order": 23
+    },
+    {
+      "id": "main-job-map-tann-p-len",
+      "name": "M'ap Tann Pèlen",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Coastview, Pacifica Serenity Bible Church, Rolland's Butcher Shop",
+      "phantomLiberty": false,
+      "order": 24
+    },
+    {
+      "id": "main-job-i-walk-the-line",
+      "name": "I Walk the Line",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Coastview, Batty's Hotel, Grand Imperial Mall",
+      "phantomLiberty": false,
+      "order": 25
+    },
+    {
+      "id": "main-job-transmission",
+      "name": "Transmission",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Coastview, Pacifica Serenity Bible Church, Maglev Tunnel",
+      "phantomLiberty": false,
+      "order": 26
+    },
+    {
+      "id": "main-job-never-fade-away",
+      "name": "Never Fade Away",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "The Hammer, Atlantis, Arasaka Towers",
+      "phantomLiberty": false,
+      "order": 27
+    },
+    {
+      "id": "main-job-goro-takemura",
+      "name": "+ Goro Takemura",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "",
+      "phantomLiberty": false,
+      "order": 28
+    },
+    {
+      "id": "main-job-down-on-the-street",
+      "name": "Down on the Street",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Japantown, Jig-Jig Street",
+      "phantomLiberty": false,
+      "order": 29
+    },
+    {
+      "id": "main-job-gimme-danger",
+      "name": "Gimme Danger",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Arroyo, Arasaka Industrial Park",
+      "phantomLiberty": false,
+      "order": 30
+    },
+    {
+      "id": "main-job-play-it-safe",
+      "name": "Play It Safe",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Japantown, Redwood Market",
+      "phantomLiberty": false,
+      "order": 31
+    },
+    {
+      "id": "main-job-search-and-destroy",
+      "name": "Search and Destroy",
+      "type": "Main Job",
+      "group": "Act 2",
+      "location": "Heywood, Abandoned Apartment Building, Rocky Ridge",
+      "phantomLiberty": false,
+      "order": 32
+    },
+    {
+      "id": "main-job-phantom-liberty",
+      "name": "Phantom Liberty",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "Night City",
+      "phantomLiberty": true,
+      "order": 33
+    },
+    {
+      "id": "main-job-dog-eat-dog",
+      "name": "Dog Eat Dog",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "Northern Dogtown Gate, EBM Petrochem Stadium",
+      "phantomLiberty": true,
+      "order": 34
+    },
+    {
+      "id": "main-job-hole-in-the-sky",
+      "name": "Hole in the Sky",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "EBM Petrochem Stadium, Golden Pacific",
+      "phantomLiberty": true,
+      "order": 35
+    },
+    {
+      "id": "main-job-spider-and-the-fly",
+      "name": "Spider and the Fly",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "EBM Petrochem Stadium, Founding Our Future Expo",
+      "phantomLiberty": true,
+      "order": 36
+    },
+    {
+      "id": "main-job-lucretia-my-reflection",
+      "name": "Lucretia My Reflection",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "Founding Our Future Expo, Kress Street Hideout, Capitán Caliente",
+      "phantomLiberty": true,
+      "order": 37
+    },
+    {
+      "id": "main-job-the-damned",
+      "name": "The Damned",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "The Moth, Eventide Resort & Spa",
+      "phantomLiberty": true,
+      "order": 38
+    },
+    {
+      "id": "main-job-get-it-together",
+      "name": "Get It Together",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "The Moth, Heavy Hearts",
+      "phantomLiberty": true,
+      "order": 39
+    },
+    {
+      "id": "main-job-you-know-my-name",
+      "name": "You Know My Name",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "Black Sapphire",
+      "phantomLiberty": true,
+      "order": 40
+    },
+    {
+      "id": "main-job-birds-with-broken-wings",
+      "name": "Birds with Broken Wings",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "The Moth, Tranquil Terrace, Farida's Clinic",
+      "phantomLiberty": true,
+      "order": 41
+    },
+    {
+      "id": "main-job-ive-seen-that-face-before",
+      "name": "I've Seen That Face Before",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "Eden Plaza, Golden Pacific",
+      "phantomLiberty": true,
+      "order": 42
+    },
+    {
+      "id": "main-job-firestarter",
+      "name": "Firestarter",
+      "type": "Main Job",
+      "group": "Phantom Liberty",
+      "location": "EBM Petrochem Stadium",
+      "phantomLiberty": true,
+      "order": 43
+    },
+    {
+      "id": "main-job-black-steel-in-the-hour-of-chaos",
+      "name": "Black Steel In The Hour of Chaos",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Solomon Reed's Path",
+      "location": "Dogtown, West Wind Estate",
+      "phantomLiberty": true,
+      "order": 44
+    },
+    {
+      "id": "main-job-somewhat-damaged",
+      "name": "Somewhat Damaged",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Solomon Reed's Path",
+      "location": "West Wind Estate, Cynosure Facility",
+      "phantomLiberty": true,
+      "order": 45
+    },
+    {
+      "id": "main-job-leave-in-silence",
+      "name": "Leave in Silence",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Solomon Reed's Path",
+      "location": "Southern Badlands, Border Crossing",
+      "phantomLiberty": true,
+      "order": 46
+    },
+    {
+      "id": "main-job-four-score-and-seven",
+      "name": "Four Score and Seven",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Solomon Reed's Path",
+      "location": "Dogtown, Tranquil Terrace",
+      "phantomLiberty": true,
+      "order": 47
+    },
+    {
+      "id": "main-job-this-corrosion",
+      "name": "This Corrosion",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Solomon Reed's Path",
+      "location": "Kabuki, EdgeNET",
+      "phantomLiberty": true,
+      "order": 48
+    },
+    {
+      "id": "main-job-the-killing-moon",
+      "name": "The Killing Moon",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Songbird's Path",
+      "location": "City Center, Downtown, Morro Rock",
+      "phantomLiberty": true,
+      "order": 49
+    },
+    {
+      "id": "main-job-colspan-4-if-v-surrenders-songbird-to-reed",
+      "name": "colspan=\"4\" | If V surrenders Songbird to Reed",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Songbird's Path",
+      "location": "",
+      "phantomLiberty": true,
+      "order": 50
+    },
+    {
+      "id": "main-job-through-pain-to-heaven",
+      "name": "Through Pain to Heaven",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Songbird's Path",
+      "location": "Rancho Coronado",
+      "phantomLiberty": true,
+      "order": 51
+    },
+    {
+      "id": "main-job-colspan-4-if-v-helps-songbird-to-escape",
+      "name": "colspan=\"4\" | If V helps Songbird to escape",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Songbird's Path",
+      "location": "",
+      "phantomLiberty": true,
+      "order": 52
+    },
+    {
+      "id": "main-job-unfinished-sympathy",
+      "name": "Unfinished Sympathy",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Songbird's Path",
+      "location": "Dogtown, The Moth",
+      "phantomLiberty": true,
+      "order": 53
+    },
+    {
+      "id": "main-job-from-her-to-eternity",
+      "name": "From Her to Eternity",
+      "type": "Main Job",
+      "group": "Phantom Liberty — Songbird's Path",
+      "location": "Dogtown, Tranquil Terrace",
+      "phantomLiberty": true,
+      "order": 54
+    },
+    {
+      "id": "main-job-nocturne-op55n1",
+      "name": "Nocturne Op55N1",
+      "type": "Main Job",
+      "group": "Act 3",
+      "location": "Heywood, Embers, Watson",
+      "phantomLiberty": false,
+      "order": 55
+    },
+    {
+      "id": "main-job-last-caress",
+      "name": "Last Caress",
+      "type": "Main Job",
+      "group": "Act 3 — Hanako Arasaka",
+      "location": "North Oak, Arasaka Estate",
+      "phantomLiberty": false,
+      "order": 56
+    },
+    {
+      "id": "main-job-totalimmortal",
+      "name": "Totalimmortal",
+      "type": "Main Job",
+      "group": "Act 3 — Hanako Arasaka",
+      "location": "Corpo Plaza, Arasaka Tower",
+      "phantomLiberty": false,
+      "order": 57
+    },
+    {
+      "id": "main-job-we-gotta-live-together",
+      "name": "We Gotta Live Together",
+      "type": "Main Job",
+      "group": "Act 3 — Aldecaldos",
+      "location": "Rocky Ridge, Nomad Camp",
+      "phantomLiberty": false,
+      "order": 58
+    },
+    {
+      "id": "main-job-forward-to-death",
+      "name": "Forward to Death",
+      "type": "Main Job",
+      "group": "Act 3 — Aldecaldos",
+      "location": "Rocky Ridge, Nomad Camp, Maglev Tunnel Construction Site",
+      "phantomLiberty": false,
+      "order": 59
+    },
+    {
+      "id": "main-job-belly-of-the-beast",
+      "name": "Belly of the Beast",
+      "type": "Main Job",
+      "group": "Act 3 — Aldecaldos",
+      "location": "Corpo Plaza, Arasaka Tower",
+      "phantomLiberty": false,
+      "order": 60
+    },
+    {
+      "id": "main-job-changes",
+      "name": "Changes",
+      "type": "Main Job",
+      "group": "Act 3 — Aldecaldos",
+      "location": "Cyberspace",
+      "phantomLiberty": false,
+      "order": 61
+    },
+    {
+      "id": "main-job-for-whom-the-bell-tolls",
+      "name": "For Whom the Bell Tolls",
+      "type": "Main Job",
+      "group": "Act 3 — The Afterlife",
+      "location": "Little China, Afterlife",
+      "phantomLiberty": false,
+      "order": 62
+    },
+    {
+      "id": "main-job-knockin-on-heavens-door",
+      "name": "Knockin' on Heaven's Door",
+      "type": "Main Job",
+      "group": "Act 3 — The Afterlife",
+      "location": "Little China, Afterlife, Corpo Plaza",
+      "phantomLiberty": false,
+      "order": 63
+    },
+    {
+      "id": "main-job-changes-64",
+      "name": "Changes",
+      "type": "Main Job",
+      "group": "Act 3 — The Afterlife",
+      "location": "Cyberspace",
+      "phantomLiberty": false,
+      "order": 64
+    },
+    {
+      "id": "main-job-dont-fear-the-reaper",
+      "name": "(Don't Fear) The Reaper",
+      "type": "Main Job",
+      "group": "Act 3 — Secret Ending",
+      "location": "Corpo Plaza, Arasaka Tower",
+      "phantomLiberty": false,
+      "order": 65
+    },
+    {
+      "id": "main-job-changes-66",
+      "name": "Changes",
+      "type": "Main Job",
+      "group": "Act 3 — Secret Ending",
+      "location": "Cyberspace",
+      "phantomLiberty": false,
+      "order": 66
+    },
+    {
+      "id": "main-job-where-is-my-mind",
+      "name": "Where is My Mind?",
+      "type": "Main Job",
+      "group": "Epilogue — The Devil",
+      "location": "Arasaka Orbital Station",
+      "phantomLiberty": false,
+      "order": 67
+    },
+    {
+      "id": "main-job-all-along-the-watchtower",
+      "name": "All Along the Watchtower",
+      "type": "Main Job",
+      "group": "Epilogue — The Star",
+      "location": "Rancho Coronado, Dam Viewpoint, Jackson Plains",
+      "phantomLiberty": false,
+      "order": 68
+    },
+    {
+      "id": "main-job-path-of-glory",
+      "name": "Path of Glory",
+      "type": "Main Job",
+      "group": "Epilogue — The Sun",
+      "location": "Little China, V's Penthouse, Afterlife",
+      "phantomLiberty": false,
+      "order": 69
+    },
+    {
+      "id": "main-job-new-dawn-fades",
+      "name": "New Dawn Fades",
+      "type": "Main Job",
+      "group": "Epilogue — Temperance",
+      "location": "West Wind Estate, West Wind Apartments, City Center",
+      "phantomLiberty": false,
+      "order": 70
+    },
+    {
+      "id": "main-job-who-wants-to-live-forever",
+      "name": "Who Wants to Live Forever",
+      "type": "Main Job",
+      "group": "Epilogue — The Tower",
+      "location": "Little China, Misty's Esoterica",
+      "phantomLiberty": false,
+      "order": 71
+    },
+    {
+      "id": "main-job-things-done-changed",
+      "name": "Things Done Changed",
+      "type": "Main Job",
+      "group": "Epilogue — The Tower",
+      "location": "Edward Kernaghan Military Medical Center, Little China, Misty's Esoterica",
+      "phantomLiberty": false,
+      "order": 72
+    },
+    {
+      "id": "side-job-both-sides-now",
+      "name": "Both Sides, Now",
+      "type": "Side Job",
+      "group": "Romances — Judy Álvarez",
+      "location": "Northside, Judy's Apartment",
+      "phantomLiberty": false,
+      "order": 73
+    },
+    {
+      "id": "side-job-ex-factor",
+      "name": "Ex-Factor",
+      "type": "Side Job",
+      "group": "Romances — Judy Álvarez",
+      "location": "Japantown, Megabuilding H8, Clouds",
+      "phantomLiberty": false,
+      "order": 74
+    },
+    {
+      "id": "side-job-talkin-bout-a-revolution",
+      "name": "Talkin' 'bout a Revolution",
+      "type": "Side Job",
+      "group": "Romances — Judy Álvarez",
+      "location": "Northside, Judy's Apartment",
+      "phantomLiberty": false,
+      "order": 75
+    },
+    {
+      "id": "side-job-pisces",
+      "name": "Pisces",
+      "type": "Side Job",
+      "group": "Romances — Judy Álvarez",
+      "location": "Japantown, Megabuilding H8, Hiromi's Apartment",
+      "phantomLiberty": false,
+      "order": 76
+    },
+    {
+      "id": "side-job-pyramid-song",
+      "name": "Pyramid Song",
+      "type": "Side Job",
+      "group": "Romances — Judy Álvarez",
+      "location": "Laguna Bend Reservoir, Abandoned Lake Dwelling",
+      "phantomLiberty": false,
+      "order": 77
+    },
+    {
+      "id": "side-job-riders-on-the-storm",
+      "name": "Riders on the Storm",
+      "type": "Side Job",
+      "group": "Romances — Panam Palmer",
+      "location": "Rocky Ridge, Mobile Camp, Ingalls Farm",
+      "phantomLiberty": false,
+      "order": 78
+    },
+    {
+      "id": "side-job-with-a-little-help-from-my-friends",
+      "name": "With a Little Help from My Friends",
+      "type": "Side Job",
+      "group": "Romances — Panam Palmer",
+      "location": "Rocky Ridge, Mobile Camp, Corp-Bud Railroad Station",
+      "phantomLiberty": false,
+      "order": 79
+    },
+    {
+      "id": "side-job-queen-of-the-highway",
+      "name": "Queen of the Highway",
+      "type": "Side Job",
+      "group": "Romances — Panam Palmer",
+      "location": "Rocky Ridge, Mobile Camp/Nomad Camp",
+      "phantomLiberty": false,
+      "order": 80
+    },
+    {
+      "id": "side-job-rebel-rebel",
+      "name": "Rebel! Rebel!",
+      "type": "Side Job",
+      "group": "Romances — Kerry Eurodyne",
+      "location": "Rancho Coronado, Foodscape, Capitán Caliente",
+      "phantomLiberty": false,
+      "order": 81
+    },
+    {
+      "id": "side-job-i-dont-wanna-hear-it",
+      "name": "I Don't Wanna Hear It",
+      "type": "Side Job",
+      "group": "Romances — Kerry Eurodyne",
+      "location": "Little China, Riot",
+      "phantomLiberty": false,
+      "order": 82
+    },
+    {
+      "id": "side-job-off-the-leash",
+      "name": "Off the Leash",
+      "type": "Side Job",
+      "group": "Romances — Kerry Eurodyne",
+      "location": "Charter Hill, Dark Matter",
+      "phantomLiberty": false,
+      "order": 83
+    },
+    {
+      "id": "side-job-boat-drinks",
+      "name": "Boat Drinks",
+      "type": "Side Job",
+      "group": "Romances — Kerry Eurodyne",
+      "location": "Wellsprings, Gold Beach Marina, Northern Oil Fields",
+      "phantomLiberty": false,
+      "order": 84
+    },
+    {
+      "id": "side-job-the-hunt",
+      "name": "The Hunt",
+      "type": "Side Job",
+      "group": "Romances — River Ward",
+      "location": "The Glen, NCPD Lab, Red Peaks",
+      "phantomLiberty": false,
+      "order": 85
+    },
+    {
+      "id": "side-job-following-the-river",
+      "name": "Following the River",
+      "type": "Side Job",
+      "group": "Romances — River Ward",
+      "location": "Red Peaks, Kutcher's Home",
+      "phantomLiberty": false,
+      "order": 86
+    },
+    {
+      "id": "side-job-chippin-in",
+      "name": "Chippin' In",
+      "type": "Side Job",
+      "group": "Story Characters — Johnny Silverhand",
+      "location": "Little China, Afterlife, Northside",
+      "phantomLiberty": false,
+      "order": 87
+    },
+    {
+      "id": "side-job-a-cool-metal-fire",
+      "name": "A Cool Metal Fire",
+      "type": "Side Job",
+      "group": "Story Characters — Johnny Silverhand",
+      "location": "Northside, Ryder's Clinic, Downtown",
+      "phantomLiberty": false,
+      "order": 88
+    },
+    {
+      "id": "side-job-blistering-love",
+      "name": "Blistering Love",
+      "type": "Side Job",
+      "group": "Story Characters — Johnny Silverhand",
+      "location": "Little China, Afterlife, North Oak",
+      "phantomLiberty": false,
+      "order": 89
+    },
+    {
+      "id": "side-job-holdin-on",
+      "name": "Holdin' On",
+      "type": "Side Job",
+      "group": "Story Characters — Johnny Silverhand",
+      "location": "North Oak, North Oak Sign, Villa Eurodyne",
+      "phantomLiberty": false,
+      "order": 90
+    },
+    {
+      "id": "side-job-second-conflict",
+      "name": "Second Conflict",
+      "type": "Side Job",
+      "group": "Story Characters — Johnny Silverhand",
+      "location": "North Oak, Villa Eurodyne, Denny's Mansion",
+      "phantomLiberty": false,
+      "order": 91
+    },
+    {
+      "id": "side-job-a-like-supreme",
+      "name": "A Like Supreme",
+      "type": "Side Job",
+      "group": "Story Characters — Johnny Silverhand",
+      "location": "Arroyo, Red Dirt",
+      "phantomLiberty": false,
+      "order": 92
+    },
+    {
+      "id": "side-job-heroes",
+      "name": "Heroes",
+      "type": "Side Job",
+      "group": "Story Characters — Mamá Welles",
+      "location": "Megabuilding H10, V's Apartment, Heywood",
+      "phantomLiberty": false,
+      "order": 93
+    },
+    {
+      "id": "side-job-i-fought-the-law",
+      "name": "I Fought the Law",
+      "type": "Side Job",
+      "group": "Story Characters — Peralezes",
+      "location": "Wellsprings, Wellsprings Water Treatment Facility, The Glen",
+      "phantomLiberty": false,
+      "order": 94
+    },
+    {
+      "id": "side-job-dream-on",
+      "name": "Dream On",
+      "type": "Side Job",
+      "group": "Story Characters — Peralezes",
+      "location": "Charter Hill, Peralezes' Apartment, Northside",
+      "phantomLiberty": false,
+      "order": 95
+    },
+    {
+      "id": "side-job-sinnerman",
+      "name": "Sinnerman",
+      "type": "Side Job",
+      "group": "Story Characters — Joshua Stephenson",
+      "location": "Arroyo",
+      "phantomLiberty": false,
+      "order": 96
+    },
+    {
+      "id": "side-job-there-is-a-light-that-never-goes-out",
+      "name": "There Is A Light That Never Goes Out",
+      "type": "Side Job",
+      "group": "Story Characters — Joshua Stephenson",
+      "location": "Rancho Coronado, El-Ahmar House, PieZ",
+      "phantomLiberty": false,
+      "order": 97
+    },
+    {
+      "id": "side-job-they-wont-go-when-i-go",
+      "name": "They Won't Go When I Go",
+      "type": "Side Job",
+      "group": "Story Characters — Joshua Stephenson",
+      "location": "Japantown, Fourth Wall Studios",
+      "phantomLiberty": false,
+      "order": 98
+    },
+    {
+      "id": "side-job-the-beast-in-me",
+      "name": "The Beast In Me",
+      "type": "Side Job",
+      "group": "Story Characters — Claire Russell",
+      "location": "Arroyo, Claire's Garage, Arasaka Waterfront (dependent)",
+      "phantomLiberty": false,
+      "order": 99
+    },
+    {
+      "id": "side-job-the-beast-in-me-city-center",
+      "name": "The Beast in Me: City Center",
+      "type": "Side Job",
+      "group": "Story Characters — Claire Russell",
+      "location": "Corporate Plaza, Vista del Rey, Wellsprings",
+      "phantomLiberty": false,
+      "order": 100
+    },
+    {
+      "id": "side-job-the-beast-in-me-badlands",
+      "name": "The Beast in Me: Badlands",
+      "type": "Side Job",
+      "group": "Story Characters — Claire Russell",
+      "location": "Laguna Bend Reservoir, Laguna Bend Dam, Jackson Plains",
+      "phantomLiberty": false,
+      "order": 101
+    },
+    {
+      "id": "side-job-the-beast-in-me-santo-domingo",
+      "name": "The Beast in Me: Santo Domingo",
+      "type": "Side Job",
+      "group": "Story Characters — Claire Russell",
+      "location": "Arroyo, Rancho Coronado",
+      "phantomLiberty": false,
+      "order": 102
+    },
+    {
+      "id": "side-job-the-beast-in-me-the-big-race",
+      "name": "The Beast in Me: The Big Race",
+      "type": "Side Job",
+      "group": "Story Characters — Claire Russell",
+      "location": "Charter Hill, Northside, Kabuki (dependent)",
+      "phantomLiberty": false,
+      "order": 103
+    },
+    {
+      "id": "side-job-human-nature",
+      "name": "Human Nature",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Megabuilding H10, V's Apartment",
+      "phantomLiberty": false,
+      "order": 104
+    },
+    {
+      "id": "side-job-tune-up",
+      "name": "Tune Up",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Vista del Rey, Delamain Corp Headquarters",
+      "phantomLiberty": false,
+      "order": 105
+    },
+    {
+      "id": "side-job-epistrophy",
+      "name": "Epistrophy",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Vista del Rey, Delamain Corp Headquarters",
+      "phantomLiberty": false,
+      "order": 106
+    },
+    {
+      "id": "side-job-epistrophy-wellsprings",
+      "name": "Epistrophy: Wellsprings",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Wellsprings",
+      "phantomLiberty": false,
+      "order": 107
+    },
+    {
+      "id": "side-job-epistrophy-north-oak",
+      "name": "Epistrophy: North Oak",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "North Oak, North Oak Sign, Vista del Rey",
+      "phantomLiberty": false,
+      "order": 108
+    },
+    {
+      "id": "side-job-epistrophy-coastview",
+      "name": "Epistrophy: Coastview",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Coastview",
+      "phantomLiberty": false,
+      "order": 109
+    },
+    {
+      "id": "side-job-epistrophy-rancho-coronado",
+      "name": "Epistrophy: Rancho Coronado",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Rancho Coronado",
+      "phantomLiberty": false,
+      "order": 110
+    },
+    {
+      "id": "side-job-epistrophy-northside",
+      "name": "Epistrophy: Northside",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Northside",
+      "phantomLiberty": false,
+      "order": 111
+    },
+    {
+      "id": "side-job-epistrophy-badlands",
+      "name": "Epistrophy: Badlands",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Red Peaks, Municipal Landfill",
+      "phantomLiberty": false,
+      "order": 112
+    },
+    {
+      "id": "side-job-epistrophy-the-glen",
+      "name": "Epistrophy: The Glen",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "The Glen",
+      "phantomLiberty": false,
+      "order": 113
+    },
+    {
+      "id": "side-job-dont-lose-your-mind",
+      "name": "Don't Lose Your Mind",
+      "type": "Side Job",
+      "group": "Story Characters — Delamain",
+      "location": "Vista del Rey, Delamain Corp Headquarters",
+      "phantomLiberty": false,
+      "order": 114
+    },
+    {
+      "id": "side-job-new-person-same-old-mistakes",
+      "name": "New Person, Same Old Mistakes",
+      "type": "Side Job",
+      "group": "Story Characters — Bill Mitchel",
+      "location": "The Glen, Coyoacan",
+      "phantomLiberty": false,
+      "order": 115
+    },
+    {
+      "id": "side-job-the-gig",
+      "name": "The Gig",
+      "type": "Side Job",
+      "group": "Miscellaneous",
+      "location": "Japantown, Jig-Jig Street, Pachinko Parlor",
+      "phantomLiberty": false,
+      "order": 116
+    },
+    {
+      "id": "side-job-the-gun",
+      "name": "The Gun",
+      "type": "Side Job",
+      "group": "Miscellaneous",
+      "location": "Megabuilding H10",
+      "phantomLiberty": false,
+      "order": 117
+    },
+    {
+      "id": "side-job-the-gift",
+      "name": "The Gift",
+      "type": "Side Job",
+      "group": "Miscellaneous",
+      "location": "Kabuki, Edge Net",
+      "phantomLiberty": false,
+      "order": 118
+    },
+    {
+      "id": "gig-dancing-on-a-minefield",
+      "name": "Gig: Dancing on a Minefield",
+      "type": "Gig",
+      "group": "Badlands",
+      "location": "Vasquez Pass, Badlands",
+      "objective": "Retrieve the abandoned car from the minefield and deliver it to Dakota",
+      "phantomLiberty": false,
+      "order": 119
+    },
+    {
+      "id": "gig-flying-drugs",
+      "name": "Gig: Flying Drugs",
+      "type": "Gig",
+      "group": "Badlands",
+      "location": "Red Peaks, Badlands",
+      "objective": "Eliminate cause for drone disappearance",
+      "phantomLiberty": false,
+      "order": 120
+    },
+    {
+      "id": "gig-goodbye-night-city",
+      "name": "Gig: Goodbye, Night City",
+      "type": "Gig",
+      "group": "Badlands",
+      "location": "Jackson Plains, Badlands",
+      "objective": "Rescue Bruce Welby",
+      "phantomLiberty": false,
+      "order": 121
+    },
+    {
+      "id": "gig-mia",
+      "name": "Gig: MIA",
+      "type": "Gig",
+      "group": "Badlands",
+      "location": "Biotechnica Flats, Badlands",
+      "objective": "Find Benedict McAdams",
+      "phantomLiberty": false,
+      "order": 122
+    },
+    {
+      "id": "gig-no-fixers",
+      "name": "Gig: No Fixers",
+      "type": "Gig",
+      "group": "Badlands",
+      "location": "Rocky Ridge, Badlands",
+      "objective": "Rescue Iris Tanner",
+      "phantomLiberty": false,
+      "order": 123
+    },
+    {
+      "id": "gig-sparring-partner",
+      "name": "Gig: Sparring Partner",
+      "type": "Gig",
+      "group": "Badlands",
+      "location": "Red Peaks, Badlands",
+      "objective": "Retrieve data from broken training bot",
+      "phantomLiberty": false,
+      "order": 124
+    },
+    {
+      "id": "gig-trevor-s-last-ride",
+      "name": "Gig: Trevor's Last Ride",
+      "type": "Gig",
+      "group": "Badlands",
+      "location": "Biotechnica Flats, Badlands",
+      "objective": "Find Trevor's remains and deliver them to his family",
+      "phantomLiberty": false,
+      "order": 125
+    },
+    {
+      "id": "gig-a-lack-of-empathy",
+      "name": "Gig: A Lack of Empathy",
+      "type": "Gig",
+      "group": "City Center",
+      "location": "Corpo Plaza, City Center",
+      "objective": "Upload a virus to Empathy's subnet",
+      "phantomLiberty": false,
+      "order": 126
+    },
+    {
+      "id": "gig-an-inconvenient-killer",
+      "name": "Gig: An Inconvenient Killer",
+      "type": "Gig",
+      "group": "City Center",
+      "location": "Downtown, City Center",
+      "objective": "Neutralize Jack Mausser",
+      "phantomLiberty": false,
+      "order": 127
+    },
+    {
+      "id": "gig-guinea-pigs",
+      "name": "Gig: Guinea Pigs",
+      "type": "Gig",
+      "group": "City Center",
+      "location": "Downtown, City Center",
+      "objective": "Eliminate Joanne Koch",
+      "phantomLiberty": false,
+      "order": 128
+    },
+    {
+      "id": "gig-serial-suicide",
+      "name": "Gig: Serial Suicide",
+      "type": "Gig",
+      "group": "City Center",
+      "location": "Corpo Plaza, City Center",
+      "objective": "Steal CCTV footage",
+      "phantomLiberty": false,
+      "order": 129
+    },
+    {
+      "id": "gig-the-frolics-of-councilwoman-cole",
+      "name": "Gig: The Frolics of Councilwoman Cole",
+      "type": "Gig",
+      "group": "City Center",
+      "location": "Downtown, City Center",
+      "objective": "Steal recordings of Eva Cole",
+      "phantomLiberty": false,
+      "order": 130
+    },
+    {
+      "id": "gig-eye-for-an-eye",
+      "name": "Gig: Eye for an Eye",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "The Glen, Heywood",
+      "objective": "Neutralize Tucker Albach",
+      "phantomLiberty": false,
+      "order": 131
+    },
+    {
+      "id": "gig-fifth-column",
+      "name": "Gig: Fifth Column",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "The Glen, Heywood",
+      "objective": "Steal data on Javier Alvarado's embezzlement activity",
+      "phantomLiberty": false,
+      "order": 132
+    },
+    {
+      "id": "gig-going-up-or-down",
+      "name": "Gig: Going Up or Down?",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "The Glen, Heywood",
+      "objective": "Steal the Scandium rods",
+      "phantomLiberty": false,
+      "order": 133
+    },
+    {
+      "id": "gig-hot-merchandise",
+      "name": "Gig: Hot Merchandise",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "Wellsprings, Heywood",
+      "objective": "Neutralize Rebeca Price",
+      "phantomLiberty": false,
+      "order": 134
+    },
+    {
+      "id": "gig-jeopardy",
+      "name": "Gig: Jeopardy",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "Vista del Rey, Heywood",
+      "objective": "Shard with daemon program",
+      "phantomLiberty": false,
+      "order": 135
+    },
+    {
+      "id": "gig-life-s-work",
+      "name": "Gig: Life's Work",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "The Glen, Heywood",
+      "objective": "Upload a virus and retrieve Jake Estevez's custom car",
+      "phantomLiberty": false,
+      "order": 136
+    },
+    {
+      "id": "gig-old-friends",
+      "name": "Gig: Old Friends",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "Vista del Rey, Heywood",
+      "objective": "Neutralize Karubo Bairei",
+      "phantomLiberty": false,
+      "order": 137
+    },
+    {
+      "id": "gig-on-a-tight-leash",
+      "name": "Gig: On a Tight Leash",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "Wellsprings, Heywood",
+      "objective": "Neutralize José Luis",
+      "phantomLiberty": false,
+      "order": 138
+    },
+    {
+      "id": "gig-psychofan",
+      "name": "Gig: Psychofan",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "The Glen, Heywood",
+      "objective": "Steal Kerry Eurodyne's guitar",
+      "phantomLiberty": false,
+      "order": 139
+    },
+    {
+      "id": "gig-sr-ladrillo-s-private-collection",
+      "name": "Gig: Sr. Ladrillo's Private Collection",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "Vista del Rey, Heywood",
+      "objective": "Steal data from a computer",
+      "phantomLiberty": false,
+      "order": 140
+    },
+    {
+      "id": "gig-the-lord-giveth-and-taketh-away",
+      "name": "Gig: The Lord Giveth and Taketh Away",
+      "type": "Gig",
+      "group": "Heywood",
+      "location": "Wellsprings, Heywood",
+      "objective": "Retrieve the Militech car purchased by the nomads",
+      "phantomLiberty": false,
+      "order": 141
+    },
+    {
+      "id": "gig-big-pete-s-got-big-problems",
+      "name": "Gig: Big Pete's Got Big Problems",
+      "type": "Gig",
+      "group": "Night City",
+      "location": "Night City",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 142
+    },
+    {
+      "id": "gig-bring-me-the-head-of-gustavo-orta",
+      "name": "Gig: Bring Me the Head of Gustavo Orta",
+      "type": "Gig",
+      "group": "Night City",
+      "location": "Night City",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 143
+    },
+    {
+      "id": "gig-dogtown-saints",
+      "name": "Gig: Dogtown Saints",
+      "type": "Gig",
+      "group": "Night City",
+      "location": "Night City",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 144
+    },
+    {
+      "id": "gig-family-heirloom",
+      "name": "Gig: Family Heirloom",
+      "type": "Gig",
+      "group": "Night City",
+      "location": "Night City",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 145
+    },
+    {
+      "id": "gig-radar-love",
+      "name": "Gig: Radar Love",
+      "type": "Gig",
+      "group": "Night City",
+      "location": "Night City",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 146
+    },
+    {
+      "id": "gig-until-death-do-us-part",
+      "name": "Gig: Until Death Do Us Part",
+      "type": "Gig",
+      "group": "Night City",
+      "location": "Night City",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 147
+    },
+    {
+      "id": "gig-we-have-your-wife",
+      "name": "Gig: We Have Your Wife",
+      "type": "Gig",
+      "group": "Night City",
+      "location": "Night City",
+      "objective": "",
+      "phantomLiberty": false,
+      "order": 148
+    },
+    {
+      "id": "gig-heaviest-of-hearts",
+      "name": "Gig: Heaviest of Hearts",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Dogtown, Pacifica",
+      "objective": "Complete assignment from Michael Maldonado",
+      "phantomLiberty": false,
+      "order": 149
+    },
+    {
+      "id": "gig-prototype-in-the-scraper",
+      "name": "Gig: Prototype in the Scraper",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Dogtown, Pacifica",
+      "objective": "Retrieve a prototype implant and its schematics",
+      "phantomLiberty": false,
+      "order": 150
+    },
+    {
+      "id": "gig-roads-to-redemption",
+      "name": "Gig: Roads to Redemption",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Dogtown, Pacifica",
+      "objective": "Thwart a terrorist attack",
+      "phantomLiberty": false,
+      "order": 151
+    },
+    {
+      "id": "gig-spy-in-the-jungle",
+      "name": "Gig: Spy in the Jungle",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Dogtown, Pacifica",
+      "objective": "Find Mark Bana",
+      "phantomLiberty": false,
+      "order": 152
+    },
+    {
+      "id": "gig-talent-academy",
+      "name": "Gig: Talent Academy",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Dogtown, Pacifica",
+      "objective": "Acquire Fiona Vargas' clients' data",
+      "phantomLiberty": false,
+      "order": 153
+    },
+    {
+      "id": "gig-the-man-who-killed-jason-foreman",
+      "name": "Gig: The Man Who Killed Jason Foreman",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Dogtown, Pacifica",
+      "objective": "Neutralize Leon Rinder",
+      "phantomLiberty": false,
+      "order": 154
+    },
+    {
+      "id": "gig-treating-symptoms",
+      "name": "Gig: Treating Symptoms",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Dogtown, Pacifica",
+      "objective": "Eliminate Milko Alexis",
+      "phantomLiberty": false,
+      "order": 155
+    },
+    {
+      "id": "gig-two-wrongs-makes-us-right",
+      "name": "Gig: Two Wrongs Makes Us Right",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "West Wind Estate, Pacifica",
+      "objective": "Steal a van hauling the Animals' medical supplies",
+      "phantomLiberty": false,
+      "order": 156
+    },
+    {
+      "id": "gig-waiting-for-dodger",
+      "name": "Gig: Waiting for Dodger",
+      "type": "Gig",
+      "group": "Pacifica",
+      "location": "Coastview, Pacifica",
+      "objective": "Extract NCPD officers from Dodger's base",
+      "phantomLiberty": false,
+      "order": 157
+    },
+    {
+      "id": "gig-breaking-news",
+      "name": "Gig: Breaking News",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Install the tracker on the van",
+      "phantomLiberty": false,
+      "order": 158
+    },
+    {
+      "id": "gig-cuckoo-s-nest",
+      "name": "Gig: Cuckoo's Nest",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Rescue Jasmine Dixon",
+      "phantomLiberty": false,
+      "order": 159
+    },
+    {
+      "id": "gig-desperate-measures",
+      "name": "Gig: Desperate Measures",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "Steal an automated Zetatech vehicle",
+      "phantomLiberty": false,
+      "order": 160
+    },
+    {
+      "id": "gig-error-404",
+      "name": "Gig: Error 404",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Bring down propaganda machine slandering Weldon Holt",
+      "phantomLiberty": false,
+      "order": 161
+    },
+    {
+      "id": "gig-family-matters",
+      "name": "Gig: Family Matters",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Retrieve the Zetatech data Juliet Horrigan owes El Capitán",
+      "phantomLiberty": false,
+      "order": 162
+    },
+    {
+      "id": "gig-for-my-son",
+      "name": "Gig: For My Son",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Neutralize Logan Garcia",
+      "phantomLiberty": false,
+      "order": 163
+    },
+    {
+      "id": "gig-going-away-party",
+      "name": "Gig: Going-away Party",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Rescue Flavio dos Santos",
+      "phantomLiberty": false,
+      "order": 164
+    },
+    {
+      "id": "gig-hacking-the-hacker",
+      "name": "Gig: Hacking the Hacker",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "Infect 6th Street computer with a virus",
+      "phantomLiberty": false,
+      "order": 165
+    },
+    {
+      "id": "gig-nasty-hangover",
+      "name": "Gig: Nasty Hangover",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "Retrieve the Kang Tao shard stolen from Karl Ginsky",
+      "phantomLiberty": false,
+      "order": 166
+    },
+    {
+      "id": "gig-race-to-the-top",
+      "name": "Gig: Race to the Top",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "Steal documents incriminating Matheus Stove",
+      "phantomLiberty": false,
+      "order": 167
+    },
+    {
+      "id": "gig-serious-side-effects",
+      "name": "Gig: Serious Side Effects",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "Retrieve a container containing beta acid",
+      "phantomLiberty": false,
+      "order": 168
+    },
+    {
+      "id": "gig-severance-package",
+      "name": "Gig: Severance Package",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "Retrieve Rihanna Kumar's Cytech research",
+      "phantomLiberty": false,
+      "order": 169
+    },
+    {
+      "id": "gig-the-union-strikes-back",
+      "name": "Gig: The Union Strikes Back",
+      "type": "Gig",
+      "group": "Santo Domingo",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Neutralize Vic Vega",
+      "phantomLiberty": false,
+      "order": 170
+    },
+    {
+      "id": "gig-backs-against-the-wall",
+      "name": "Gig: Backs Against the Wall",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Recovered stolen medicine",
+      "phantomLiberty": false,
+      "order": 171
+    },
+    {
+      "id": "gig-bloodsport",
+      "name": "Gig: Bloodsport",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Little China, Watson",
+      "objective": "Roh Chi-Won",
+      "phantomLiberty": false,
+      "order": 172
+    },
+    {
+      "id": "gig-catch-a-tyger-s-toe",
+      "name": "Gig: Catch a Tyger's Toe",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Upload b@d's malware",
+      "phantomLiberty": false,
+      "order": 173
+    },
+    {
+      "id": "gig-concrete-cage-trap",
+      "name": "Gig: Concrete Cage Trap",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Rescue Tiny Mike from the Militech raid",
+      "phantomLiberty": false,
+      "order": 174
+    },
+    {
+      "id": "gig-dirty-biz",
+      "name": "Gig: Dirty Biz",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Get the raw BD of the murder of Bryce Stone's son",
+      "phantomLiberty": false,
+      "order": 175
+    },
+    {
+      "id": "gig-fixer-merc-soldier-spy",
+      "name": "Gig: Fixer, Merc, Soldier, Spy",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Steal Mikhail Akulov's datashard",
+      "phantomLiberty": false,
+      "order": 176
+    },
+    {
+      "id": "gig-flight-of-the-cheetah",
+      "name": "Gig: Flight of the Cheetah",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Escort Hwangbo to the meeting with the Nomads",
+      "phantomLiberty": false,
+      "order": 177
+    },
+    {
+      "id": "gig-freedom-of-the-press",
+      "name": "Gig: Freedom of the Press",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Rescue Max and bring him to me",
+      "phantomLiberty": false,
+      "order": 178
+    },
+    {
+      "id": "gig-hippocratic-oath",
+      "name": "Gig: Hippocratic Oath",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Rescue Lucy Thackery from Maelstrom captivity",
+      "phantomLiberty": false,
+      "order": 179
+    },
+    {
+      "id": "gig-last-login",
+      "name": "Gig: Last Login",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Steal Alois Daquin's laptop",
+      "phantomLiberty": false,
+      "order": 180
+    },
+    {
+      "id": "gig-lousy-kleppers",
+      "name": "Gig: Lousy Kleppers",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Steal the databank with the transport route data from Malorian Ltd.",
+      "phantomLiberty": false,
+      "order": 181
+    },
+    {
+      "id": "gig-many-ways-to-skin-a-cat",
+      "name": "Gig: Many Ways to Skin a Cat",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Steal a Revere Courier Services van",
+      "phantomLiberty": false,
+      "order": 182
+    },
+    {
+      "id": "gig-monster-hunt",
+      "name": "Gig: Monster Hunt",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Neutralize Jotaro Shobo",
+      "phantomLiberty": false,
+      "order": 183
+    },
+    {
+      "id": "gig-occupational-hazard",
+      "name": "Gig: Occupational Hazard",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Rescue Hal Cantos from a cyberpsycho",
+      "phantomLiberty": false,
+      "order": 184
+    },
+    {
+      "id": "gig-playing-for-keeps",
+      "name": "Gig: Playing for Keeps",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Little China, Watson",
+      "objective": "Jacob Lamb's implant",
+      "phantomLiberty": false,
+      "order": 185
+    },
+    {
+      "id": "gig-rite-of-passage",
+      "name": "Gig: Rite of Passage",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Steal a recording of Maelstrom's initiation rite",
+      "phantomLiberty": false,
+      "order": 186
+    },
+    {
+      "id": "gig-scrolls-before-swine",
+      "name": "Gig: Scrolls before Swine",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Northside, Watson",
+      "objective": "Retrieve the CCTV footage",
+      "phantomLiberty": false,
+      "order": 187
+    },
+    {
+      "id": "gig-shark-in-the-water",
+      "name": "Gig: Shark in the Water",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Eliminate Blake Croyle",
+      "phantomLiberty": false,
+      "order": 188
+    },
+    {
+      "id": "gig-small-man-big-evil",
+      "name": "Gig: Small Man, Big Evil",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Neutralize Jae-Hyun",
+      "phantomLiberty": false,
+      "order": 189
+    },
+    {
+      "id": "gig-the-heisenberg-principle",
+      "name": "Gig: The Heisenberg Principle",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Little China, Watson",
+      "objective": "Destroy the glitter lab",
+      "phantomLiberty": false,
+      "order": 190
+    },
+    {
+      "id": "gig-troublesome-neighbors",
+      "name": "Gig: Troublesome Neighbors",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Neutralize Taki Kenmochi",
+      "phantomLiberty": false,
+      "order": 191
+    },
+    {
+      "id": "gig-welcome-to-america-comrade",
+      "name": "Gig: Welcome to America, Comrade",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Place GPS tracker on Mikhail Akulov's car",
+      "phantomLiberty": false,
+      "order": 192
+    },
+    {
+      "id": "gig-woman-of-la-mancha",
+      "name": "Gig: Woman of La Mancha",
+      "type": "Gig",
+      "group": "Watson",
+      "location": "Kabuki, Watson",
+      "objective": "Force Anna Hamill to drop her police investigation",
+      "phantomLiberty": false,
+      "order": 193
+    },
+    {
+      "id": "gig-a-shrine-defiled",
+      "name": "Gig: A Shrine Defiled",
+      "type": "Gig",
+      "group": "Westbrook",
+      "location": "North Oak, Westbrook",
+      "objective": "Place a wiretap in a Tyger Claw-controlled shrine",
+      "phantomLiberty": false,
+      "order": 194
+    },
+    {
+      "id": "gig-getting-warmer",
+      "name": "Gig: Getting Warmer...",
+      "type": "Gig",
+      "group": "Westbrook",
+      "location": "Japantown, Westbrook",
+      "objective": "Rescue netrunner from Tyger Claws",
+      "phantomLiberty": false,
+      "order": 195
+    },
+    {
+      "id": "gig-greed-never-pays",
+      "name": "Gig: Greed Never Pays",
+      "type": "Gig",
+      "group": "Westbrook",
+      "location": "Japantown, Westbrook",
+      "objective": "Retrieve Leah Gladen's lockbreaker device",
+      "phantomLiberty": false,
+      "order": 196
+    },
+    {
+      "id": "gig-olive-branch",
+      "name": "Gig: Olive Branch",
+      "type": "Gig",
+      "group": "Westbrook",
+      "location": "Japantown, Westbrook",
+      "objective": "Meet with Sergei Karasinsky and deliver his gift to the designated address",
+      "phantomLiberty": false,
+      "order": 197
+    },
+    {
+      "id": "gig-tyger-and-vulture",
+      "name": "Gig: Tyger and Vulture",
+      "type": "Gig",
+      "group": "Westbrook",
+      "location": "Charter Hill, Westbrook",
+      "objective": "Steal Vortex's credchip",
+      "phantomLiberty": false,
+      "order": 198
+    },
+    {
+      "id": "gig-wakako-s-favorite",
+      "name": "Gig: Wakako's Favorite",
+      "type": "Gig",
+      "group": "Westbrook",
+      "location": "Japantown, Westbrook",
+      "objective": "Locate netrunner Chang-Hoon Nam, 65 years old, regular associate",
+      "phantomLiberty": false,
+      "order": 199
+    },
+    {
+      "id": "tarot-the-fool",
+      "name": "The Fool",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Little China, Watson",
+      "objective": "Right outside V's Megabuilding H10 apartment door",
+      "phantomLiberty": false,
+      "order": 200
+    },
+    {
+      "id": "tarot-the-magician",
+      "name": "The Magician",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Kabuki, Watson",
+      "objective": "Support pillar under the monorail near Lizzie's Bar",
+      "phantomLiberty": false,
+      "order": 201
+    },
+    {
+      "id": "tarot-the-high-priestess",
+      "name": "The High Priestess",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Vista del Rey, Heywood",
+      "objective": "Inside the abandoned building from Down on the Street",
+      "phantomLiberty": false,
+      "order": 202
+    },
+    {
+      "id": "tarot-the-empress",
+      "name": "The Empress",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Watson",
+      "objective": "Entrance alley right outside the Afterlife bar",
+      "phantomLiberty": false,
+      "order": 203
+    },
+    {
+      "id": "tarot-the-emperor",
+      "name": "The Emperor",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Arasaka Waterfront, Watson",
+      "objective": "Wall next to the main entrance of Konpeki Plaza",
+      "phantomLiberty": false,
+      "order": 204
+    },
+    {
+      "id": "tarot-the-hierophant",
+      "name": "The Hierophant",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Japantown, Westbrook",
+      "objective": "Wall beside the small alley near the river docks",
+      "phantomLiberty": false,
+      "order": 205
+    },
+    {
+      "id": "tarot-the-lovers",
+      "name": "The Lovers",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "North Oak, Westbrook",
+      "objective": "Back of the Silver Pixel Cloud drive-in movie screen",
+      "phantomLiberty": false,
+      "order": 206
+    },
+    {
+      "id": "tarot-the-chariot",
+      "name": "The Chariot",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Little China, Watson",
+      "objective": "Wall across from Tom's Diner",
+      "phantomLiberty": false,
+      "order": 207
+    },
+    {
+      "id": "tarot-strength",
+      "name": "Strength",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Side of the abandoned water tower / building near the factory",
+      "phantomLiberty": false,
+      "order": 208
+    },
+    {
+      "id": "tarot-the-hermit",
+      "name": "The Hermit",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Pacifica (Coastview)",
+      "objective": "Wall of the abandoned chapel near the Voodoo Boys turf",
+      "phantomLiberty": false,
+      "order": 209
+    },
+    {
+      "id": "tarot-wheel-of-fortune",
+      "name": "Wheel of Fortune",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Badlands (Red Peaks)",
+      "objective": "Side of the Sunset Motel sign/wall",
+      "phantomLiberty": false,
+      "order": 210
+    },
+    {
+      "id": "tarot-justice",
+      "name": "Justice",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Santo Domingo (Arroyo)",
+      "objective": "Rear wall of the electric power plant behind the giant tanks",
+      "phantomLiberty": false,
+      "order": 211
+    },
+    {
+      "id": "tarot-the-hanged-man",
+      "name": "The Hanged Man",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Badlands (Oil Fields)",
+      "objective": "Water tower in the northern Oil Fields",
+      "phantomLiberty": false,
+      "order": 212
+    },
+    {
+      "id": "tarot-death",
+      "name": "Death",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "The Glen, Heywood",
+      "objective": "Outer wall right beside Embers",
+      "phantomLiberty": false,
+      "order": 213
+    },
+    {
+      "id": "tarot-temperance",
+      "name": "Temperance",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "North Oak, Westbrook",
+      "objective": "Stone wall inside the Columbarium",
+      "phantomLiberty": false,
+      "order": 214
+    },
+    {
+      "id": "tarot-the-devil",
+      "name": "The Devil",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Badlands (North Oak border)",
+      "objective": "Underneath the highway overpass / dam access wall",
+      "phantomLiberty": false,
+      "order": 215
+    },
+    {
+      "id": "tarot-the-tower",
+      "name": "The Tower",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Corpo Plaza, City Center",
+      "objective": "Inside Arasaka Tower Memorial Park ruins",
+      "phantomLiberty": false,
+      "order": 216
+    },
+    {
+      "id": "tarot-the-star",
+      "name": "The Star",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Badlands (Southern Desert)",
+      "objective": "Solar power tower / radio array in the southern Badlands",
+      "phantomLiberty": false,
+      "order": 217
+    },
+    {
+      "id": "tarot-the-moon",
+      "name": "The Moon",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "North Oak, Westbrook",
+      "objective": "Outer perimeter wall of the Arasaka Estate",
+      "phantomLiberty": false,
+      "order": 218
+    },
+    {
+      "id": "tarot-the-sun",
+      "name": "The Sun",
+      "type": "Tarot",
+      "group": "Night City — Major Arcana (20)",
+      "location": "Little China, Watson",
+      "objective": "Overpass pillar near Megabuilding H10 / Misty's Esoterica",
+      "phantomLiberty": false,
+      "order": 219
+    },
+    {
+      "id": "tarot-king-of-wands-pl",
+      "name": "King of Wands (PL)",
+      "type": "Tarot",
+      "group": "Phantom Liberty — King Cards (4)",
+      "location": "Dogtown (Pacifica)",
+      "objective": "Ruined wall near the Dogtown stadium entrance / Longshore Stacks",
+      "phantomLiberty": true,
+      "order": 220
+    },
+    {
+      "id": "tarot-king-of-pentacles-pl",
+      "name": "King of Pentacles (PL)",
+      "type": "Tarot",
+      "group": "Phantom Liberty — King Cards (4)",
+      "location": "Dogtown (Pacifica)",
+      "objective": "Inside Kress Street hideout building wall",
+      "phantomLiberty": true,
+      "order": 221
+    },
+    {
+      "id": "tarot-king-of-swords-pl",
+      "name": "King of Swords (PL)",
+      "type": "Tarot",
+      "group": "Phantom Liberty — King Cards (4)",
+      "location": "Dogtown (Pacifica)",
+      "objective": "Near the crashed Space Force One / Terra Cognita area",
+      "phantomLiberty": true,
+      "order": 222
+    },
+    {
+      "id": "tarot-king-of-cups-pl",
+      "name": "King of Cups (PL)",
+      "type": "Tarot",
+      "group": "Phantom Liberty — King Cards (4)",
+      "location": "Dogtown (Pacifica)",
+      "objective": "Wall near the Luxor High Wellness Spa / Golden Pacific",
+      "phantomLiberty": true,
+      "order": 223
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-ticket-to-the-major-leagues",
+      "name": "Cyberpsycho Sighting: Ticket to the Major Leagues",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Little China, Watson",
+      "objective": "Alleyway shootout — Alec Johnson",
+      "phantomLiberty": false,
+      "order": 224
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-bloody-ritual",
+      "name": "Cyberpsycho Sighting: Bloody Ritual",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Northside, Watson",
+      "objective": "After 8:00 PM only — Zaria Hughes (Maelstrom ritual tub)",
+      "phantomLiberty": false,
+      "order": 225
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-where-the-bodies-hit-the-floor",
+      "name": "Cyberpsycho Sighting: Where the Bodies Hit the Floor",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Northside, Watson",
+      "objective": "Back alley behind the warehouse — Ellis Carter",
+      "phantomLiberty": false,
+      "order": 226
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-six-feet-under",
+      "name": "Cyberpsycho Sighting: Six Feet Under",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Little China, Watson",
+      "objective": "Railroad tracks yard — Lely Hein",
+      "phantomLiberty": false,
+      "order": 227
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-lt-mower",
+      "name": "Cyberpsycho Sighting: Lt. Mower",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Kabuki, Watson",
+      "objective": "Flooded courtyard — Matt Liaw / Lt. Mower (use EMP/electrical)",
+      "phantomLiberty": false,
+      "order": 228
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-phantom-of-night-city",
+      "name": "Cyberpsycho Sighting: Phantom of Night City",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Downtown, City Center",
+      "objective": "Alleyway plaza — Norio Akuhara (fast katana user)",
+      "phantomLiberty": false,
+      "order": 229
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-demons-of-war",
+      "name": "Cyberpsycho Sighting: Demons of War",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Kabuki, Watson",
+      "objective": "Unfinished highway overpass — Matt Liaw (sniper + mines)",
+      "phantomLiberty": false,
+      "order": 230
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-on-deaf-ears",
+      "name": "Cyberpsycho Sighting: On Deaf Ears",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Downtown, City Center",
+      "objective": "Underground parking garage — Cedric Muller",
+      "phantomLiberty": false,
+      "order": 231
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-seaside-cafe",
+      "name": "Cyberpsycho Sighting: Seaside Cafe",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Wellsprings, Heywood",
+      "objective": "Pier / boardwalk cafe — Dao Hyunh",
+      "phantomLiberty": false,
+      "order": 232
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-letter-of-the-law",
+      "name": "Cyberpsycho Sighting: Letter of the Law",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Wellsprings, Heywood",
+      "objective": "Barricaded garage with mines/turrets — Gaston Phillips",
+      "phantomLiberty": false,
+      "order": 233
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-lex-talionis",
+      "name": "Cyberpsycho Sighting: Lex Talionis",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Coastview, Pacifica",
+      "objective": "Garage full of drones & mechs — Ben Debaillon",
+      "phantomLiberty": false,
+      "order": 234
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-smoke-on-the-water",
+      "name": "Cyberpsycho Sighting: Smoke on the Water",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Coastview, Pacifica",
+      "objective": "Long pier next to the van — Diego Ramirez",
+      "phantomLiberty": false,
+      "order": 235
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-discount-doc",
+      "name": "Cyberpsycho Sighting: Discount Doc",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Rancho Coronado, Santo Domingo",
+      "objective": "Junkyard garage — Chase Coley (heavy exo-suit)",
+      "phantomLiberty": false,
+      "order": 236
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-under-the-bridge",
+      "name": "Cyberpsycho Sighting: Under the Bridge",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Arroyo, Santo Domingo",
+      "objective": "Industrial underpass — Tamara Cosby",
+      "phantomLiberty": false,
+      "order": 237
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-house-on-a-hill",
+      "name": "Cyberpsycho Sighting: House on a Hill",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Badlands (Eastern)",
+      "objective": "Fenced farmhouse with mines — Russell Greene",
+      "phantomLiberty": false,
+      "order": 238
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-second-chances",
+      "name": "Cyberpsycho Sighting: Second Chances",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Badlands (Eastern)",
+      "objective": "Desert ambush — Zion Wylde (sniper)",
+      "phantomLiberty": false,
+      "order": 239
+    },
+    {
+      "id": "psycho-cyberpsycho-sighting-the-wasteland",
+      "name": "Cyberpsycho Sighting: The Wasteland",
+      "type": "Cyberpsycho",
+      "group": "Regina Jones — 17 Cyberpsycho Sightings",
+      "location": "Badlands (Southern)",
+      "objective": "Crashed Militech convoy — Euralio Alma (heavy mech suit)",
+      "phantomLiberty": false,
+      "order": 240
+    }
+  ]
+}

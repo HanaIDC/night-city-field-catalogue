@@ -1,0 +1,77 @@
+# Night City Field Catalogue
+
+An offline Windows desktop companion & 100% completion hub for **Cyberpunk 2077** and **Phantom Liberty**, designed like a calm archival field catalogue.
+
+No cloud accounts, no telemetry, no neon clutter — all data lives in plain editable JSON files alongside your own local screenshots.
+
+---
+
+## Preview
+
+> **Motion Graphics Demo (1.8 MB, 1280×720):** [Watch `docs/preview.webm`](docs/preview.webm)
+
+| Catalogue (Dark) | Cyberware Schematic (T1–T5++) |
+| :---: | :---: |
+| ![Catalogue Dark](docs/screen-catalogue-dark.png) | ![Cyberware Schematic](docs/screen-cyberware.png) |
+
+| Offline Night City Map | Catalogue (Light Theme) |
+| :---: | :---: |
+| ![Night City Map](docs/screen-map.png) | ![Catalogue Light](docs/screen-catalogue-light.png) |
+
+---
+
+## Features
+
+- **Collectibles Catalogue (168 items):** Weapons (10 sub-types), Vehicles, Pets, Clothes, and **Cyberware Capacity Shards** (all 5 guaranteed Dogtown Cyberjunkies, *Dog Eat Dog* cache, *Psycho Killer* cache, and Night City enemy drop caps).
+  - Rarity-coded flat borders (`Common` → `Legendary`), **V's Apartment Stash Wall (30)** filter, Grid & Compact List views, and click-to-copy door codes (`2906`, `941229`, `0214`, `1975`, `605185`).
+  - Drag-and-drop, file picker, or `Ctrl+V` screenshot paste into `data/pictures/`.
+- **Missable Tracker:** Dedicated quest-ordered checklist (`The Heist` through `Concrete Cage Trap`) with manual-save reminders and Herold Lowe black market fallback notes.
+- **100% Missions Hub (240 entries):** Main Jobs (72), Side Jobs (46), Fixer Gigs (81), **Tarot Cards (24)**, and **Cyberpsycho Sightings (17)** — linked two-way with the Catalogue so every mission shows the collectibles inside it.
+- **Easter Eggs & Secrets (20 walkthroughs):** Step-by-step offline guides including the **Update 2.2 Balatro 10-Joker Hunt** (in sequential order), **FF:06:B5**, **CDPR Dev Room (`605185`)**, **Edgerunners**, **Blade Runner**, **Death Stranding**, and more.
+- **Cyberware Ripperdoc Schematic (122 implants):** Interactive 10-slot body diagram with exact per-slot limits (`Arms 1`, `Frontal Cortex 3`, `Hands 1→2` via **Ambidextrous**, `Skeleton 2→3` via **License to Chrome**), live Capacity & Net RAM meters, and per-tier effect scaling across all 11 in-game tiers (`T1`–`T5++`).
+- **Offline Interactive Map:** Switchable **4K Road & Districts** and **Satellite** maps with 44 unmarked free-roam & Balatro Joker pins, zoom/pan, Inspector mini-map previews, and a persistent **Move pin** editor.
+- **Multi-Playthrough Profiles:** Steam-style startup playthrough switcher (`Streetkid` / `Corpo` / `Nomad`) with separate progress, notes, and cyberware builds while sharing pictures.
+- **Dark & Light Themes + Spoiler Toggle + `.zip` Backups:** Full backup export/import of your progress, notes, pictures, and data files.
+
+---
+
+## Quick Start (Windows)
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+Or double-click `Start Cyberpunk Tracker.vbs` / `launch.bat` after installing dependencies.
+
+---
+
+## Keyboard Shortcuts
+
+| Key | Action |
+| :--- | :--- |
+| `/` | Focus search |
+| `Arrow Keys` | Navigate grid, list, or missable rows |
+| `Space` | Toggle collected on selected item |
+| `Ctrl+1` – `Ctrl+6` | Switch between Catalogue, Missable, Missions, Easter Eggs, Cyberware, and Map |
+| `Ctrl+V` | Paste a screenshot into the selected item |
+| `Esc` | Close inspector panel or clear focus |
+
+---
+
+## Editable Offline Data Layout
+
+All tracker data is stored separately from code under `data/`:
+
+```text
+data/
+├── items.json          # Collectibles & Capacity Shards catalogue
+├── missions.json       # Main Jobs, Side Jobs, Gigs, Tarot & Cyberpsychos
+├── easter-eggs.json    # Easter Eggs & secret walkthroughs
+├── cyberware.json      # 122 implants with exact baseid tiers & per-tier stats
+├── map-pins.json       # Unmarked & Easter Egg map coordinates
+├── user-state.json     # Playthrough profiles, progress, notes & preferences
+├── pictures/           # Offline item & Easter Egg images
+└── maps/               # Offline 4K Night City maps
+```

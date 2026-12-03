@@ -1,0 +1,394 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type { EasterEggItem, MapData, UserEntry } from '../types';
+import { renderWithMonoCodes } from '../utils/formatText';
+import { CheckIcon, CloseIcon, EyeIcon, ImageIcon, NoteIcon, TrashIcon } from './Icons';
+import { MiniMapPreview } from './MiniMapPreview';
+
+interface EasterEggsViewProps {
+  items: EasterEggItem[];
+  entries: Record<string, UserEntry>;
+  picVersions: Record<string, number>;
+  mapData: MapData;
+  searchQuery: string;
+  spoilersHidden: boolean;
+  initialSelectedId?: string | null;
+  onOpenFullMap: (pinId: string) => void;
+  onToggleFound: (id: string) => void;
+  onSaveNote: (id: string, note: string) => Promise<void>;
+  onPickPicture: (id: string) => Promise<void>;
+  onDropPicture: (id: string, file: File) => Promise<void>;
+  onRemovePicture: (id: string) => Promise<void>;
+}
+
+const EMPTY_ENTRY: UserEntry = { collected: false, note: '', picture: '' };
+
+export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
+  items,
+  entries,
+  picVersions,
+  mapData,
+  searchQuery,
+  spoilersHidden,
+  initialSelectedId,
+  onOpenFullMap,
+  onToggleFound,
+  onSaveNote,
+  onPickPicture,
+  onDropPicture,
+  onRemovePicture
+}) => {
+  const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
+  const [selectedId, setSelectedId] = useState<string | null>(
+    initialSelectedId || items[0]?.id || null
+  );
+
+  useEffect(() => {
+    if (initialSelectedId) setSelectedId(initialSelectedId);
+  }, [initialSelectedId]);
+  const [dragOver, setDragOver] = useState(false);
+  const [revealedHere, setRevealedHere] = useState(false);
+
+  const totalCount = items.length;
+  const totalFound = items.filter((e) => entries[e.id]?.collected).length;
+  const pct = totalCount > 0 ? Math.round((totalFound / totalCount) * 100) : 0;
+
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return items.filter((egg) => {
+      const entry = entries[egg.id];
+      const done = Boolean(entry?.collected);
+      const note = entry?.note || '';
+      if (statusFilter === 'done' && !done) return false;
+      if (statusFilter === 'left' && done) return false;
+      if (q) {
+        const hit =
+          egg.name.toLowerCase().includes(q) ||
+          egg.reference.toLowerCase().includes(q) ||
+          egg.district.toLowerCase().includes(q) ||
+          egg.reward.toLowerCase().includes(q) ||
+          egg.howToDoIt.toLowerCase().includes(q) ||
+          note.toLowerCase().includes(q);
+        if (!hit) return false;
+      }
+      return true;
+    });
+  }, [entries, items, searchQuery, statusFilter]);
+
+  const selectedEgg = useMemo(
+    () => (selectedId ? items.find((i) => i.id === selectedId) || null : null),
+    [items, selectedId]
+  );
+  const selectedEntry = selectedEgg ? entries[selectedEgg.id] || EMPTY_ENTRY : EMPTY_ENTRY;
+
+  const [noteDraft, setNoteDraft] = useState('');
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setNoteDraft(selectedEntry.note || '');
+    setSaveState('idle');
+    setRevealedHere(false);
+  }, [selectedEgg?.id, selectedEntry.note]);
+
+  const handleNoteChange = (val: string) => {
+    if (!selectedEgg) return;
+    setNoteDraft(val);
+    setSaveState('saving');
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    const id = selectedEgg.id;
+    timerRef.current = window.setTimeout(async () => {
+      timerRef.current = null;
+      await onSaveNote(id, val);
+      setSaveState('saved');
+    }, 250);
+  };
+
+  const hideSpoilers = spoilersHidden && !revealedHere;
+
+  return (
+    <div className="workspace" style={{ flex: 1 }}>
+      <aside className="sidebar" aria-label="Easter egg progress and filters">
+        <div>
+          <div className="sidebar-section-label">Easter Eggs Found</div>
+          <div className="progress-box">
+            <div className="progress-row">
+              <span className="progress-big">
+                {totalFound} / {totalCount}
+              </span>
+              <span className="progress-pct">{pct}%</span>
+            </div>
+            <div className="progress-track">
+              <div className="progress-fill" style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div className="sidebar-section-label">Status</div>
+          <div className="filter-group">
+            <div className="status-pills" role="group">
+              {(
+                [
+                  ['all', 'All'],
+                  ['left', 'Left'],
+                  ['done', 'Found']
+                ] as const
+              ).map(([val, label]) => (
+                <button
+                  key={val}
+                  type="button"
+                  className={`status-pill${statusFilter === val ? ' active' : ''}`}
+                  onClick={() => setStatusFilter(val)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="sidebar-footer">
+          <span>Stored in data/easter-eggs.json</span>
+          <span>Separate from your 157-item list</span>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <div className="main-header">
+          <div className="main-title">
+            <span>Easter Eggs &amp; Secret Quests</span>
+          </div>
+          <div className="main-meta">{filtered.length} shown</div>
+        </div>
+
+        <div className="main-scroll">
+          {filtered.length === 0 ? (
+            <div className="empty-state">No easter eggs match the current search.</div>
+          ) : (
+            <div className="missable-wrap">
+              <div className="missable-quest-card">
+                {filtered.map((egg) => {
+                  const e = entries[egg.id];
+                  const done = Boolean(e?.collected);
+                  const hasNote = Boolean(e?.note && e.note.trim().length > 0);
+                  const isSelected = selectedId === egg.id;
+
+                  return (
+                    <div
+                      key={egg.id}
+                      className={`missable-item-row${isSelected ? ' selected' : ''}${
+                        done ? ' collected' : ''
+                      }`}
+                      onClick={() => setSelectedId(egg.id)}
+                    >
+                      <button
+                        type="button"
+                        className={`list-check${done ? ' checked' : ''}`}
+                        onClick={(ev) => {
+                          ev.stopPropagation();
+                          onToggleFound(egg.id);
+                        }}
+                        aria-label={done ? `Mark ${egg.name} unfound` : `Mark ${egg.name} found`}
+                      >
+                        <CheckIcon size={11} />
+                      </button>
+
+                      <div className="missable-item-main">
+                        <div className="missable-item-name">{egg.name}</div>
+                        <div className="missable-item-sub">
+                          {egg.reference} · {egg.district}
+                        </div>
+                      </div>
+
+                      <div className="list-flags">
+                        {egg.missable && (
+                          <span className="mini-tag" title="Missable">
+                            M
+                          </span>
+                        )}
+                        {egg.phantomLiberty && (
+                          <span className="mini-tag" title="Phantom Liberty">
+                            PL
+                          </span>
+                        )}
+                        {hasNote && (
+                          <span className="note-marker" title="Has side note">
+                            <NoteIcon size={13} />
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      {selectedEgg && (
+        <aside className="inspector" aria-label="Easter egg guide">
+          <div className="inspector-top">
+            <span className="inspector-breadcrumb">Easter Egg / {selectedEgg.reference}</span>
+            <button
+              type="button"
+              className="inspector-close"
+              onClick={() => setSelectedId(null)}
+              aria-label="Close panel"
+            >
+              <CloseIcon size={14} />
+            </button>
+          </div>
+
+          <div className="inspector-scroll">
+            <div>
+              <div
+                className={`inspector-pic-zone${dragOver ? ' drag-over' : ''}`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragOver(true);
+                }}
+                onDragLeave={(e) => {
+                  e.preventDefault();
+                  setDragOver(false);
+                }}
+                onDrop={async (e) => {
+                  e.preventDefault();
+                  setDragOver(false);
+                  const f = e.dataTransfer.files?.[0];
+                  if (f) await onDropPicture(selectedEgg.id, f);
+                }}
+              >
+                {selectedEntry.picture ? (
+                  <img
+                    className="inspector-pic-img"
+                    src={`cp-pic://${encodeURIComponent(selectedEntry.picture)}?v=${
+                      picVersions[selectedEgg.id] || 0
+                    }`}
+                    alt={selectedEgg.name}
+                  />
+                ) : (
+                  <div className="pic-placeholder">
+                    <ImageIcon size={24} />
+                    <span className="pic-placeholder-name">{selectedEgg.name}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="pic-actions">
+                <div className="pic-btn-group">
+                  <button
+                    type="button"
+                    className="btn-small"
+                    onClick={() => onPickPicture(selectedEgg.id)}
+                  >
+                    <ImageIcon size={12} />
+                    {selectedEntry.picture ? 'Replace' : 'Add screenshot'}
+                  </button>
+                  {selectedEntry.picture && (
+                    <button
+                      type="button"
+                      className="btn-small danger"
+                      onClick={() => onRemovePicture(selectedEgg.id)}
+                    >
+                      <TrashIcon size={12} />
+                      Remove
+                    </button>
+                  )}
+                </div>
+                <span className="pic-hint">Drop image</span>
+              </div>
+            </div>
+
+            <div className="inspector-title-row">
+              <h2 className="inspector-name">{selectedEgg.name}</h2>
+              <button
+                type="button"
+                className={`collected-toggle${selectedEntry.collected ? ' checked' : ''}`}
+                onClick={() => onToggleFound(selectedEgg.id)}
+              >
+                <CheckIcon size={13} />
+                {selectedEntry.collected ? 'Found' : 'Mark found'}
+              </button>
+            </div>
+
+            <table className="meta-table">
+              <tbody>
+                <tr>
+                  <th>Reference</th>
+                  <td>{selectedEgg.reference}</td>
+                </tr>
+                <tr>
+                  <th>Where</th>
+                  <td>{selectedEgg.district}</td>
+                </tr>
+                <tr>
+                  <th>Reward</th>
+                  <td>{selectedEgg.reward}</td>
+                </tr>
+                <tr>
+                  <th>Missable</th>
+                  <td>{selectedEgg.missable ? 'Yes' : 'No'}</td>
+                </tr>
+                <tr>
+                  <th>Phantom Liberty</th>
+                  <td>{selectedEgg.phantomLiberty ? 'Yes' : 'No'}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            {!hideSpoilers && (
+              <MiniMapPreview
+                mapData={mapData}
+                pins={mapData.pins.filter((p) => p.targetId === selectedEgg.id)}
+                onOpenFullMap={onOpenFullMap}
+              />
+            )}
+
+            <div className="section-block">
+              <div className="section-heading">
+                <span>Full walkthrough</span>
+              </div>
+              <div className="directions-box">
+                {hideSpoilers ? (
+                  <button
+                    type="button"
+                    className="spoiler-mask"
+                    onClick={() => setRevealedHere(true)}
+                  >
+                    <EyeIcon size={12} /> Walkthrough hidden — click to reveal
+                  </button>
+                ) : (
+                  renderWithMonoCodes(selectedEgg.howToDoIt)
+                )}
+              </div>
+            </div>
+
+            <div className="section-block">
+              <div className="section-heading">
+                <span>My side note</span>
+                <span className="save-status">
+                  {saveState === 'saving'
+                    ? 'Saving...'
+                    : saveState === 'saved'
+                      ? 'Saved'
+                      : 'Autosaves'}
+                </span>
+              </div>
+              <textarea
+                className="note-textarea"
+                value={noteDraft}
+                onChange={(e) => handleNoteChange(e.target.value)}
+                placeholder="Track which Balatro Jokers you've picked up or add your own notes..."
+              />
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+};
