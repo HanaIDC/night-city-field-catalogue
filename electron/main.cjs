@@ -55,6 +55,21 @@ function ensureDataDirs() {
   if (app.isPackaged && BUNDLED_DATA_DIR !== DATA_DIR && fs.existsSync(BUNDLED_DATA_DIR)) {
     if (!fs.existsSync(ITEMS_PATH)) {
       fs.cpSync(BUNDLED_DATA_DIR, DATA_DIR, { recursive: true, force: false });
+    } else {
+      // Also backfill any newly bundled pictures into existing portable installs without overwriting user files
+      const bundledPics = path.join(BUNDLED_DATA_DIR, 'pictures');
+      if (fs.existsSync(bundledPics)) {
+        for (const file of fs.readdirSync(bundledPics)) {
+          const dest = path.join(PICTURES_DIR, file);
+          if (!fs.existsSync(dest)) {
+            try {
+              fs.copyFileSync(path.join(bundledPics, file), dest);
+            } catch {
+              // ignore
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -198,7 +213,19 @@ function loadUserState() {
 function buildEffectiveEntries(state) {
   const profile = state.profiles[state.activeProfileId];
   const merged = {};
+  const diskPictures = {};
+  if (fs.existsSync(PICTURES_DIR)) {
+    for (const file of fs.readdirSync(PICTURES_DIR)) {
+      const ext = path.extname(file).toLowerCase();
+      if (!ALLOWED_EXTENSIONS.has(ext)) continue;
+      const base = path.parse(file).name;
+      if (base && !diskPictures[base]) {
+        diskPictures[base] = file;
+      }
+    }
+  }
   const allIds = new Set([
+    ...Object.keys(diskPictures),
     ...Object.keys(state.sharedPictures || {}),
     ...Object.keys(profile?.entries || {})
   ]);
@@ -208,7 +235,7 @@ function buildEffectiveEntries(state) {
       collected: Boolean(pe?.collected),
       note: pe?.note || '',
       tier: pe?.tier || '',
-      picture: state.sharedPictures?.[id] || '',
+      picture: state.sharedPictures?.[id] || diskPictures[id] || '',
       updatedAt: pe?.updatedAt
     };
   }
