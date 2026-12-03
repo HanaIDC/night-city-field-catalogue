@@ -5,6 +5,7 @@ import { CheckIcon, NoteIcon } from './Icons';
 interface ItemListProps {
   items: CatalogueItem[];
   entries: Record<string, UserEntry>;
+  blockedItemsById: Record<string, string>;
   selectedId: string | null;
   spoilersHidden: boolean;
   onSelect: (id: string) => void;
@@ -14,6 +15,7 @@ interface ItemListProps {
 export const ItemList: React.FC<ItemListProps> = ({
   items,
   entries,
+  blockedItemsById,
   selectedId,
   spoilersHidden,
   onSelect,
@@ -41,27 +43,38 @@ export const ItemList: React.FC<ItemListProps> = ({
           const collected = Boolean(entry?.collected);
           const hasNote = Boolean(entry?.note && entry.note.trim().length > 0);
           const isSelected = selectedId === item.id;
+          const blockReason = blockedItemsById[item.id] || '';
+          const isBlocked = Boolean(blockReason);
 
           return (
             <tr
               key={item.id}
               data-item-id={item.id}
               data-rarity={(item.rarity || 'Common').toLowerCase()}
-              className={`list-row${isSelected ? ' selected' : ''}${collected ? ' collected' : ''}`}
+              className={`list-row${isSelected ? ' selected' : ''}${collected ? ' collected' : ''}${
+                isBlocked ? ' blocked-row' : ''
+              }`}
+              title={blockReason || undefined}
               onClick={() => onSelect(item.id)}
             >
               <td>
-                <button
-                  type="button"
-                  className={`list-check${collected ? ' checked' : ''}`}
-                  title={collected ? 'Mark uncollected' : 'Mark collected'}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleCollected(item.id);
-                  }}
-                >
-                  <CheckIcon size={11} />
-                </button>
+                {isBlocked ? (
+                  <span className="list-blocked-x" title={blockReason}>
+                    ✕
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    className={`list-check${collected ? ' checked' : ''}`}
+                    title={collected ? 'Mark uncollected' : 'Mark collected'}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleCollected(item.id);
+                    }}
+                  >
+                    <CheckIcon size={11} />
+                  </button>
+                )}
               </td>
               <td className="list-name">{item.name}</td>
               <td className="list-muted">{item.subType || item.category}</td>

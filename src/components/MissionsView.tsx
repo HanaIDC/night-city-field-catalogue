@@ -1,12 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { CatalogueItem, MissionItem, MissionType, SortMode, UserEntry } from '../types';
 import { renderWithMonoCodes } from '../utils/formatText';
+import { MISSION_DECISIONS } from '../utils/branchRules';
+import { normalizeQuestTitle } from '../utils/missionLinks';
 import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
 
 interface MissionsViewProps {
   missions: MissionItem[];
   itemsById: Record<string, CatalogueItem>;
   itemsByMissionId: Record<string, CatalogueItem[]>;
+  blockedMissionsByNorm: Record<string, string>;
+  blockedItemsById: Record<string, string>;
+  decisions: Record<string, string>;
+  onSetDecision: (key: string, value: string) => void;
   entries: Record<string, UserEntry>;
   searchQuery: string;
   spoilersHidden: boolean;
@@ -23,6 +29,10 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
   missions,
   itemsById,
   itemsByMissionId,
+  blockedMissionsByNorm,
+  blockedItemsById,
+  decisions,
+  onSetDecision,
   entries,
   searchQuery,
   spoilersHidden,
@@ -115,8 +125,14 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
     }, 250);
   };
 
-  const totalCount = missions.length;
-  const totalDone = missions.filter((m) => entries[m.id]?.collected).length;
+  const isMissionBlocked = (m: MissionItem) =>
+    Boolean(blockedMissionsByNorm[normalizeQuestTitle(m.name)]);
+  const getMissionBlockReason = (m: MissionItem) =>
+    blockedMissionsByNorm[normalizeQuestTitle(m.name)] || '';
+
+  const obtainableMissions = missions.filter((m) => !isMissionBlocked(m));
+  const totalCount = obtainableMissions.length;
+  const totalDone = obtainableMissions.filter((m) => entries[m.id]?.collected).length;
   const pct = totalCount > 0 ? Math.round((totalDone / totalCount) * 100) : 0;
 
   const typeCounts = useMemo(() => {
@@ -129,7 +145,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
       'Cyberpsycho'
     ];
     return types.map((t) => {
-      const list = missions.filter((m) => m.type === t);
+      const list = missions.filter((m) => m.type === t && !blockedMissionsByNorm[normalizeQuestTitle(m.name)]);
       const done = list.filter((m) => entries[m.id]?.collected).length;
       const label =
         t === 'Tarot'
@@ -139,7 +155,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
             : `${t}s`;
       return { type: t, label, done, total: list.length };
     });
-  }, [entries, missions]);
+  }, [blockedMissionsByNorm, entries, missions]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -375,6 +391,8 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                         const done = Boolean(e?.collected);
                         const hasNote = Boolean(e?.note && e.note.trim().length > 0);
                         const isSelected = selectedId === m.id;
+                        const blockReason = getMissionBlockReason(m);
+                        const isBlocked = Boolean(blockReason);
                         const linkedItems = itemsByMissionId[m.id] || [];
                         const linkedDone = linkedItems.filter(
                           (it) => entries[it.id]?.collected
@@ -385,35 +403,52 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                           <div
                             key={m.id}
                             data-mission-id={m.id}
+                            title={blockReason || undefined}
                             className={`missable-item-row${isSelected ? ' selected' : ''}${
                               done ? ' collected' : ''
-                            }`}
+                            }${isBlocked ? ' blocked-mission-row' : ''}`}
                             onClick={() => setSelectedId(m.id)}
                           >
-                            <button
-                              type="button"
-                              className={`list-check${done ? ' checked' : ''}`}
-                              onClick={(ev) => {
-                                ev.stopPropagation();
-                                onToggleDone(m.id);
-                              }}
-                              aria-label={done ? `Mark ${m.name} incomplete` : `Mark ${m.name} complete`}
-                            >
-                              <CheckIcon size={11} />
-                            </button>
+                            {isBlocked ? (
+                              <span className="list-blocked-x" title={blockReason}>
+                                ✕
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                className={`list-check${done ? ' checked' : ''}`}
+                                onClick={(ev) => {
+                                  ev.stopPropagation();
+                                  onToggleDone(m.id);
+                                }}
+                                aria-label={done ? `Mark ${m.name} incomplete` : `Mark ${m.name} complete`}
+                              >
+                                <CheckIcon size={11} />
+                              </button>
+                            )}
 
                             <div className="missable-item-main">
                               <div className="missable-item-name">
                                 {spoilersHidden && !done ? 'Mission title hidden' : m.name}
                               </div>
-                              {(m.location || m.objective) && !spoilersHidden && (
-                                <div className="missable-item-sub">
-                                  {[m.location, m.objective].filter(Boolean).join(' · ')}
+                              {isBlocked ? (
+                                <div className="missable-item-sub" style={{ color: 'var(--danger)' }}>
+                                  {blockReason}
                                 </div>
+                              ) : (
+                                (m.location || m.objective) &&
+                                !spoilersHidden && (
+                                  <div className="missable-item-sub">
+                                    {[m.location, m.objective].filter(Boolean).join(' · ')}
+                                  </div>
+                                )
                               )}
                             </div>
 
                             <div className="list-flags">
+                              {isBlocked && (
+                                <span className="mini-tag blocked-tag">Blocked</span>
+                              )}
                               {m.choiceLocked && (
                                 <span
                                   className="mini-tag"
@@ -516,6 +551,54 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                 </tr>
               </tbody>
             </table>
+
+            {getMissionBlockReason(selectedMission) && (
+              <div className="blocked-callout">
+                <div className="blocked-callout-title">✕ Blocked on This Playthrough</div>
+                <div className="choice-callout-body">
+                  {getMissionBlockReason(selectedMission)}
+                </div>
+              </div>
+            )}
+
+            {MISSION_DECISIONS.filter(
+              (d) => d.missionNormName === normalizeQuestTitle(selectedMission.name)
+            ).map((def) => {
+              const currentVal = decisions[def.key] || '';
+              return (
+                <div key={def.key} className="decision-box">
+                  <div className="section-heading">
+                    <span>Your Choice (Auto-tracks lockouts)</span>
+                    {currentVal && (
+                      <button
+                        type="button"
+                        className="clear-filters-btn"
+                        onClick={() => onSetDecision(def.key, '')}
+                      >
+                        Reset
+                      </button>
+                    )}
+                  </div>
+                  <div className="decision-prompt">{def.prompt}</div>
+                  <div className="decision-options">
+                    {def.options.map((opt) => {
+                      const active = currentVal === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          className={`decision-btn${active ? ' active' : ''}`}
+                          onClick={() => onSetDecision(def.key, active ? '' : opt.value)}
+                        >
+                          <span className="decision-mark">{active ? '✓' : '○'}</span>
+                          <span>{opt.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
 
             {(selectedMission.unlockDetails || selectedMission.unlockCondition) &&
               !spoilersHidden && (
@@ -653,30 +736,42 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
                 <div className="linked-items-box">
                   {(itemsByMissionId[selectedMission.id] || []).map((it) => {
                     const got = Boolean(entries[it.id]?.collected);
-                    const tag = it.missable
-                      ? 'Missable'
-                      : it.acquisitionType === 'choice'
-                        ? 'Choice-locked'
-                        : it.acquisitionType === 'unlock-after'
-                          ? 'Unlocks after (not missable)'
-                          : '';
+                    const itemBlock = blockedItemsById[it.id] || '';
+                    const tag = itemBlock
+                      ? 'Blocked on playthrough'
+                      : it.missable
+                        ? 'Missable'
+                        : it.acquisitionType === 'choice'
+                          ? 'Choice-locked'
+                          : it.acquisitionType === 'unlock-after'
+                            ? 'Unlocks after (not missable)'
+                            : '';
                     return (
                       <div
                         key={it.id}
-                        className={`linked-item-row${got ? ' done' : ''}`}
+                        className={`linked-item-row${got ? ' done' : ''}${
+                          itemBlock ? ' blocked-linked-item' : ''
+                        }`}
+                        title={itemBlock || undefined}
                         onClick={() => onOpenCatalogueItem(it.id)}
                       >
-                        <button
-                          type="button"
-                          className={`list-check${got ? ' checked' : ''}`}
-                          onClick={(ev) => {
-                            ev.stopPropagation();
-                            onToggleDone(it.id);
-                          }}
-                          title={got ? 'Mark uncollected' : 'Mark collected'}
-                        >
-                          <CheckIcon size={11} />
-                        </button>
+                        {itemBlock ? (
+                          <span className="list-blocked-x" title={itemBlock}>
+                            ✕
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            className={`list-check${got ? ' checked' : ''}`}
+                            onClick={(ev) => {
+                              ev.stopPropagation();
+                              onToggleDone(it.id);
+                            }}
+                            title={got ? 'Mark uncollected' : 'Mark collected'}
+                          >
+                            <CheckIcon size={11} />
+                          </button>
+                        )}
                         <div className="linked-item-info">
                           <div className="linked-item-name">{it.name}</div>
                           <div className="linked-item-sub">

@@ -8,6 +8,7 @@ interface InspectorProps {
   item: CatalogueItem;
   entry: UserEntry;
   entries: Record<string, UserEntry>;
+  blockReason?: string;
   linkedMissions: MissionItem[];
   picVersion: number;
   spoilersHidden: boolean;
@@ -27,6 +28,7 @@ export const Inspector: React.FC<InspectorProps> = ({
   item,
   entry,
   entries,
+  blockReason,
   linkedMissions,
   picVersion,
   spoilersHidden,
@@ -287,6 +289,13 @@ export const Inspector: React.FC<InspectorProps> = ({
             )}
           </tbody>
         </table>
+
+        {blockReason && (
+          <div className="blocked-callout">
+            <div className="blocked-callout-title">✕ Blocked on This Playthrough</div>
+            <div className="choice-callout-body">{blockReason}</div>
+          </div>
+        )}
 
         {!hideSpoilers && item.choiceNote && (
           <div

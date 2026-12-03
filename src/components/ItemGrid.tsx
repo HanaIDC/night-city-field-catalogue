@@ -5,6 +5,7 @@ import { CategoryIcon, CheckIcon, NoteIcon } from './Icons';
 interface ItemGridProps {
   items: CatalogueItem[];
   entries: Record<string, UserEntry>;
+  blockedItemsById: Record<string, string>;
   selectedId: string | null;
   picVersions: Record<string, number>;
   onSelect: (id: string) => void;
@@ -14,6 +15,7 @@ interface ItemGridProps {
 export const ItemGrid: React.FC<ItemGridProps> = ({
   items,
   entries,
+  blockedItemsById,
   selectedId,
   picVersions,
   onSelect,
@@ -32,13 +34,18 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
         const picture = entry?.picture || '';
         const isSelected = selectedId === item.id;
         const v = picVersions[item.id] || 0;
+        const blockReason = blockedItemsById[item.id] || '';
+        const isBlocked = Boolean(blockReason);
 
         return (
           <div
             key={item.id}
             data-item-id={item.id}
             data-rarity={(item.rarity || 'Common').toLowerCase()}
-            className={`item-card${isSelected ? ' selected' : ''}${collected ? ' collected' : ''}`}
+            className={`item-card${isSelected ? ' selected' : ''}${collected ? ' collected' : ''}${
+              isBlocked ? ' blocked-card' : ''
+            }`}
+            title={blockReason || undefined}
             onClick={() => onSelect(item.id)}
             role="gridcell"
             aria-selected={isSelected}
@@ -58,18 +65,24 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
                 </div>
               )}
 
-              <button
-                type="button"
-                className={`card-check-btn${collected ? ' checked' : ''}`}
-                title={collected ? 'Mark uncollected (Space)' : 'Mark collected (Space)'}
-                aria-label={collected ? `Mark ${item.name} uncollected` : `Mark ${item.name} collected`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggleCollected(item.id);
-                }}
-              >
-                <CheckIcon size={12} />
-              </button>
+              {isBlocked ? (
+                <span className="card-blocked-badge" title={blockReason}>
+                  ✕
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  className={`card-check-btn${collected ? ' checked' : ''}`}
+                  title={collected ? 'Mark uncollected (Space)' : 'Mark collected (Space)'}
+                  aria-label={collected ? `Mark ${item.name} uncollected` : `Mark ${item.name} collected`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleCollected(item.id);
+                  }}
+                >
+                  <CheckIcon size={12} />
+                </button>
+              )}
 
               {(item.missable || item.phantomLiberty) && (
                 <div className="card-badges">

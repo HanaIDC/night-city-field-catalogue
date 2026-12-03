@@ -2372,3 +2372,144 @@ textarea:focus-visible {
   font-weight: 600;
   color: var(--text-muted);
 }
+
+/* Lifepath & Branching-Choice Blocked Red Outlines + Decision Picker */
+.item-card.blocked-card {
+  border-color: var(--danger) !important;
+  box-shadow: inset 0 0 0 1px var(--danger);
+  opacity: 0.72;
+}
+
+.card-blocked-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-blocked-x {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  border: 1px solid var(--danger);
+  background: rgba(201, 107, 99, 0.16);
+  color: var(--danger);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-row.blocked-row td:first-child {
+  border-left: 3px solid var(--danger) !important;
+}
+
+.list-row.blocked-row {
+  opacity: 0.74;
+}
+
+.missable-item-row.blocked-mission-row {
+  outline: 1px solid var(--danger);
+  outline-offset: -1px;
+  border-left: 3px solid var(--danger);
+  background: rgba(201, 107, 99, 0.06);
+}
+
+.missable-item-row.blocked-mission-row .missable-item-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.linked-item-row.blocked-linked-item {
+  border-left: 3px solid var(--danger);
+  background: rgba(201, 107, 99, 0.06);
+}
+
+.blocked-tag {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.blocked-callout {
+  border: 1px solid var(--danger);
+  border-left-width: 3px;
+  border-radius: 3px;
+  background: rgba(201, 107, 99, 0.1);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blocked-callout-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--danger);
+}
+
+.decision-box {
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg-recessed);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.decision-prompt {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.decision-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.decision-btn {
+  width: 100%;
+  text-align: left;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.decision-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.decision-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.decision-mark {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}

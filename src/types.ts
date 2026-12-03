@@ -208,6 +208,7 @@ export interface PlaythroughProfile {
   cyberwareCapacityMax: number;
   perkAmbidextrous?: boolean;
   perkLicenseToChrome?: boolean;
+  decisions?: Record<string, string>;
   entries: Record<string, { collected: boolean; note: string; tier?: CyberwareTier | ''; updatedAt?: string }>;
 }
 
@@ -246,7 +247,12 @@ export interface TrackerAPI {
     patch: Partial<
       Pick<
         PlaythroughProfile,
-        'name' | 'lifepath' | 'cyberwareCapacityMax' | 'perkAmbidextrous' | 'perkLicenseToChrome'
+        | 'name'
+        | 'lifepath'
+        | 'cyberwareCapacityMax'
+        | 'perkAmbidextrous'
+        | 'perkLicenseToChrome'
+        | 'decisions'
       >
     >
   ) => Promise<UserState>;

@@ -23,6 +23,7 @@ import { ProfilePicker } from './components/ProfilePicker';
 import { MapView } from './components/MapView';
 import { Inspector } from './components/Inspector';
 import { buildMissionLinkIndex } from './utils/missionLinks';
+import { computeBlockedState } from './utils/branchRules';
 import {
   ArchiveIcon,
   CloseIcon,
@@ -82,6 +83,7 @@ export const App: React.FC = () => {
   const [focusedPinId, setFocusedPinId] = useState<string | null>(null);
   const [focusedEggId, setFocusedEggId] = useState<string | null>(null);
   const [focusedMissionId, setFocusedMissionId] = useState<string | null>(null);
+  const [scrollToItemId, setScrollToItemId] = useState<string | null>(null);
   const [entries, setEntries] = useState<Record<string, UserEntry>>({});
   const [prefs, setPrefs] = useState<UserPreferences>({
     theme: 'dark',
@@ -172,6 +174,36 @@ export const App: React.FC = () => {
     () => buildMissionLinkIndex(catalogue?.items || [], missionsData.missions),
     [catalogue, missionsData]
   );
+
+  const activeProfile = profiles[activeProfileId];
+  const blockedState = useMemo(
+    () =>
+      computeBlockedState(
+        activeProfile?.lifepath || 'Streetkid',
+        activeProfile?.decisions || {}
+      ),
+    [activeProfile?.decisions, activeProfile?.lifepath]
+  );
+
+  const jumpToCatalogueItem = useCallback((itemId: string) => {
+    setFilters(DEFAULT_FILTERS);
+    setSearchQuery('');
+    setSelectedId(itemId);
+    setScrollToItemId(itemId);
+    setActiveTab('catalogue');
+  }, []);
+
+  // Automatically scroll to the jumped-to item in Catalogue grid/list
+  useEffect(() => {
+    if (activeTab !== 'catalogue' || !scrollToItemId) return;
+    const targetId = scrollToItemId;
+    const timer = window.setTimeout(() => {
+      const el = document.querySelector(`[data-item-id="${CSS.escape(targetId)}"]`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setScrollToItemId(null);
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [activeTab, scrollToItemId, prefs.viewMode]);
 
   const filteredItems = useMemo(() => {
     if (!catalogue) return [];
@@ -732,8 +764,7 @@ export const App: React.FC = () => {
               setFocusedEggId(targetId);
               setActiveTab('easter-eggs');
             } else {
-              setSelectedId(targetId);
-              setActiveTab('catalogue');
+              jumpToCatalogueItem(targetId);
             }
           }}
         />
@@ -742,18 +773,26 @@ export const App: React.FC = () => {
           missions={missionsData.missions}
           itemsById={itemsById}
           itemsByMissionId={missionLinks.itemsByMissionId}
+          blockedMissionsByNorm={blockedState.blockedMissionsByNorm}
+          blockedItemsById={blockedState.blockedItemsById}
+          decisions={activeProfile?.decisions || {}}
+          onSetDecision={async (key, value) => {
+            const nextDecisions = { ...(activeProfile?.decisions || {}) };
+            if (!value) delete nextDecisions[key];
+            else nextDecisions[key] = value;
+            const st = await window.trackerAPI.updateProfileMeta(activeProfileId, {
+              decisions: nextDecisions
+            });
+            setProfiles(st.profiles || {});
+            showToast(value ? 'Choice saved — blocked missions & items updated.' : 'Choice reset.');
+          }}
           entries={entries}
           searchQuery={searchQuery}
           spoilersHidden={prefs.spoilersHidden}
           initialSelectedId={focusedMissionId}
           onClearInitialSelected={() => setFocusedMissionId(null)}
           onToggleDone={handleToggleCollected}
-          onOpenCatalogueItem={(itemId) => {
-            setFilters(DEFAULT_FILTERS);
-            setSearchQuery('');
-            setSelectedId(itemId);
-            setActiveTab('catalogue');
-          }}
+          onOpenCatalogueItem={jumpToCatalogueItem}
           onSaveNote={handleSaveNote}
         />
       ) : activeTab === 'chrome' ? (
@@ -815,12 +854,7 @@ export const App: React.FC = () => {
             setFocusedPinId(pinId);
             setActiveTab('map');
           }}
-          onOpenCatalogueItem={(itemId) => {
-            setFilters(DEFAULT_FILTERS);
-            setSearchQuery('');
-            setSelectedId(itemId);
-            setActiveTab('catalogue');
-          }}
+          onOpenCatalogueItem={jumpToCatalogueItem}
           onToggleFound={handleToggleCollected}
           onSaveNote={handleSaveNote}
           onPickPicture={handlePickPicture}
@@ -833,6 +867,7 @@ export const App: React.FC = () => {
             <Sidebar
               items={catalogue.items}
               entries={entries}
+              blockedItemsById={blockedState.blockedItemsById}
               filters={filters}
               onChangeFilters={(patch) => setFilters((prev) => ({ ...prev, ...patch }))}
               onResetFilters={() => setFilters(DEFAULT_FILTERS)}
@@ -890,6 +925,7 @@ export const App: React.FC = () => {
                   <ItemGrid
                     items={sortedFilteredItems}
                     entries={entries}
+                    blockedItemsById={blockedState.blockedItemsById}
                     selectedId={selectedId}
                     picVersions={picVersions}
                     onSelect={setSelectedId}
@@ -899,6 +935,7 @@ export const App: React.FC = () => {
                   <ItemList
                     items={sortedFilteredItems}
                     entries={entries}
+                    blockedItemsById={blockedState.blockedItemsById}
                     selectedId={selectedId}
                     spoilersHidden={prefs.spoilersHidden}
                     onSelect={setSelectedId}
@@ -926,6 +963,7 @@ export const App: React.FC = () => {
               item={selectedItem}
               entry={entries[selectedItem.id] || EMPTY_ENTRY}
               entries={entries}
+              blockReason={blockedState.blockedItemsById[selectedItem.id]}
               linkedMissions={missionLinks.missionsByItemId[selectedItem.id] || []}
               picVersion={picVersions[selectedItem.id] || 0}
               spoilersHidden={prefs.spoilersHidden}

@@ -17,6 +17,7 @@ export interface FilterState {
 interface SidebarProps {
   items: CatalogueItem[];
   entries: Record<string, UserEntry>;
+  blockedItemsById?: Record<string, string>;
   filters: FilterState;
   onChangeFilters: (next: Partial<FilterState>) => void;
   onResetFilters: () => void;
@@ -27,6 +28,7 @@ const CATEGORIES: Category[] = ['Weapons', 'Vehicles', 'Pets', 'Clothes', 'Capac
 export const Sidebar: React.FC<SidebarProps> = ({
   items,
   entries,
+  blockedItemsById,
   filters,
   onChangeFilters,
   onResetFilters
@@ -37,13 +39,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
     Clothes: false
   });
 
-  const totalCount = items.length;
-  const totalCollected = items.filter((it) => entries[it.id]?.collected).length;
+  const obtainableItems = items.filter((it) => !blockedItemsById?.[it.id]);
+  const totalCount = obtainableItems.length;
+  const totalCollected = obtainableItems.filter((it) => entries[it.id]?.collected).length;
   const pct = totalCount > 0 ? Math.round((totalCollected / totalCount) * 100) : 0;
 
   const getCategoryStats = (cat: Category) => {
     const list = items.filter((i) => i.category === cat);
-    const done = list.filter((i) => entries[i.id]?.collected).length;
+    const availList = list.filter((i) => !blockedItemsById?.[i.id]);
+    const done = availList.filter((i) => entries[i.id]?.collected).length;
     const subTypeOrder: string[] = [];
     for (const it of list) {
       if (it.subType && !subTypeOrder.includes(it.subType)) {
@@ -51,11 +55,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       }
     }
     const subTypes = subTypeOrder.map((st) => {
-      const stList = list.filter((i) => i.subType === st);
-      const stDone = stList.filter((i) => entries[i.id]?.collected).length;
-      return { name: st, done: stDone, total: stList.length };
+      const stAvail = availList.filter((i) => i.subType === st);
+      const stDone = stAvail.filter((i) => entries[i.id]?.collected).length;
+      return { name: st, done: stDone, total: stAvail.length };
     });
-    return { done, total: list.length, subTypes };
+    return { done, total: availList.length, subTypes };
   };
 
   const hasActiveFilters =
