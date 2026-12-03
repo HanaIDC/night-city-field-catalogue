@@ -6,6 +6,15 @@ No cloud accounts, no telemetry, no neon clutter — all data lives in plain edi
 
 ---
 
+## Download (Windows)
+
+Grab the latest standalone Windows build from the [**Releases**](../../releases/latest) page:
+
+- **`Night-City-Field-Catalogue-Portable.exe`** — 1-click portable app (no install required; creates its editable `data/` folder right beside the `.exe`)
+- **`Night-City-Field-Catalogue-Setup-1.0.0.exe`** — Standard Windows installer
+
+---
+
 ## Preview
 
 > **Motion Graphics Demo (1.8 MB, 1280×720):** [Watch `docs/preview.webm`](docs/preview.webm)

@@ -1,14 +1,46 @@
 {
-  "name": "cyberpunk-collectibles-tracker",
+  "name": "night-city-field-catalogue",
   "version": "1.0.0",
-  "description": "Offline Windows desktop collectibles tracker for Cyberpunk 2077",
+  "description": "Offline Windows desktop field catalogue & 100% completion hub for Cyberpunk 2077 + Phantom Liberty",
   "main": "electron/main.cjs",
   "scripts": {
     "dev:renderer": "vite",
     "build:renderer": "vite build",
     "build": "vite build",
     "start": "electron .",
-    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\""
+    "dist:win": "vite build && electron-builder --win portable nsis"
+  },
+  "build": {
+    "appId": "com.local.nightcityfieldcatalogue",
+    "productName": "Night City Field Catalogue",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "data",
+        "to": "data"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "Night-City-Field-Catalogue-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "Night-City-Field-Catalogue-Setup-${version}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "dependencies": {
     "adm-zip": "^0.5.16",
@@ -22,6 +54,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
     "typescript": "^5.7.3",
     "vite": "^6.1.0"
   }

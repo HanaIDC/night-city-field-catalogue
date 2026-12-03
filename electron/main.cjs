@@ -5,7 +5,15 @@ const { pathToFileURL } = require('node:url');
 const AdmZip = require('adm-zip');
 
 const APP_ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(APP_ROOT, 'data');
+const BUNDLED_DATA_DIR = app.isPackaged
+  ? path.join(process.resourcesPath, 'data')
+  : path.join(APP_ROOT, 'data');
+const DATA_DIR = app.isPackaged
+  ? path.join(
+      process.env.PORTABLE_EXECUTABLE_DIR || path.dirname(app.getPath('exe')),
+      'data'
+    )
+  : path.join(APP_ROOT, 'data');
 const ITEMS_PATH = path.join(DATA_DIR, 'items.json');
 const MISSIONS_PATH = path.join(DATA_DIR, 'missions.json');
 const EASTER_EGGS_PATH = path.join(DATA_DIR, 'easter-eggs.json');
@@ -41,6 +49,14 @@ protocol.registerSchemesAsPrivileged([
 function ensureDataDirs() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.mkdirSync(PICTURES_DIR, { recursive: true });
+  fs.mkdirSync(MAPS_DIR, { recursive: true });
+
+  // When running as a packaged Windows .exe, seed the portable data/ folder once from bundled resources
+  if (app.isPackaged && BUNDLED_DATA_DIR !== DATA_DIR && fs.existsSync(BUNDLED_DATA_DIR)) {
+    if (!fs.existsSync(ITEMS_PATH)) {
+      fs.cpSync(BUNDLED_DATA_DIR, DATA_DIR, { recursive: true, force: false });
+    }
+  }
 }
 
 function defaultUserState() {
