@@ -47,6 +47,14 @@ export type MissionType =
 
 export type SortMode = 'order' | 'az' | 'za';
 
+export interface MissionUnlockDetails {
+  prereqMissionIds?: string[];
+  howToPrevent: string;
+  gainedItemIds?: string[];
+  lostItemIds?: string[];
+  lostMissionIds?: string[];
+}
+
 export interface MissionItem {
   id: string;
   name: string;
@@ -57,6 +65,7 @@ export interface MissionItem {
   choiceWarning?: string;
   choiceLocked?: boolean;
   unlockCondition?: string;
+  unlockDetails?: MissionUnlockDetails;
   phantomLiberty: boolean;
   order: number;
 }

@@ -2298,3 +2298,41 @@ textarea:focus-visible {
   line-height: 1.48;
   color: var(--text-primary);
 }
+
+/* Structured 2nd / Choice-Gated Unlock Links */
+.unlock-structured {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.unlock-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.unlock-sublabel {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.unlock-loss-label {
+  color: var(--danger);
+}
+
+.loss-chip {
+  border-color: rgba(201, 107, 99, 0.45);
+}
+
+.loss-chip:hover {
+  border-color: var(--danger);
+}
+
+.loss-meta {
+  color: var(--danger);
+}

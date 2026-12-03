@@ -740,6 +740,7 @@ export const App: React.FC = () => {
       ) : activeTab === 'missions' ? (
         <MissionsView
           missions={missionsData.missions}
+          itemsById={itemsById}
           itemsByMissionId={missionLinks.itemsByMissionId}
           entries={entries}
           searchQuery={searchQuery}

@@ -323,9 +323,9 @@
           "updatedAt": "2026-12-03T16:19:45.849Z"
         },
         "cw-ballistic-coprocessor": {
-          "collected": true,
+          "collected": false,
           "note": "",
-          "updatedAt": "2026-12-03T16:19:48.574Z"
+          "updatedAt": "2026-12-03T20:04:52.699Z"
         },
         "cw-handle-wrap": {
           "collected": false,
@@ -335,8 +335,8 @@
         "cw-electrifying-gorilla-arms": {
           "collected": false,
           "note": "",
-          "tier": "T2",
-          "updatedAt": "2026-12-03T16:36:51.499Z"
+          "tier": "T5++",
+          "updatedAt": "2026-12-03T20:04:46.659Z"
         },
         "guts": {
           "collected": true,
@@ -627,6 +627,11 @@
           "collected": true,
           "note": "",
           "updatedAt": "2026-12-03T19:46:30.971Z"
+        },
+        "ee-balatro-jokers": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T20:06:01.994Z"
         }
       },
       "perkAmbidextrous": false,

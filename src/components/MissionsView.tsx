@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { CatalogueItem, MissionItem, MissionType, SortMode, UserEntry } from '../types';
+import { renderWithMonoCodes } from '../utils/formatText';
 import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
 
 interface MissionsViewProps {
   missions: MissionItem[];
+  itemsById: Record<string, CatalogueItem>;
   itemsByMissionId: Record<string, CatalogueItem[]>;
   entries: Record<string, UserEntry>;
   searchQuery: string;
@@ -19,6 +21,7 @@ const EMPTY_ENTRY: UserEntry = { collected: false, note: '', picture: '' };
 
 export const MissionsView: React.FC<MissionsViewProps> = ({
   missions,
+  itemsById,
   itemsByMissionId,
   entries,
   searchQuery,
@@ -55,6 +58,27 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
     }, 40);
     onClearInitialSelected?.();
   }, [initialSelectedId]);
+
+  const missionsById = useMemo(() => {
+    const map: Record<string, MissionItem> = {};
+    for (const m of missions) map[m.id] = m;
+    return map;
+  }, [missions]);
+
+  const jumpToMission = (id: string) => {
+    setSelectedId(id);
+    setTypeFilter('All');
+    setStatusFilter('all');
+    setPlOnly(false);
+    setHasLootOnly(false);
+    setHasChoiceOnly(false);
+    setChoiceLockedOnly(false);
+    setHasNoteOnly(false);
+    window.setTimeout(() => {
+      const el = document.querySelector(`[data-mission-id="${CSS.escape(id)}"]`);
+      el?.scrollIntoView({ block: 'center' });
+    }, 40);
+  };
 
   // Side note state for selected mission
   const selectedMission = useMemo(
@@ -493,12 +517,120 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
               </tbody>
             </table>
 
-            {selectedMission.unlockCondition && !spoilersHidden && (
-              <div className="choice-callout unlock-after">
-                <div className="choice-callout-title">2nd / Choice-Gated Unlock</div>
-                <div className="choice-callout-body">{selectedMission.unlockCondition}</div>
-              </div>
-            )}
+            {(selectedMission.unlockDetails || selectedMission.unlockCondition) &&
+              !spoilersHidden && (
+                <div className="choice-callout unlock-after">
+                  <div className="choice-callout-title">2nd / Choice-Gated Unlock</div>
+
+                  {selectedMission.unlockDetails ? (
+                    <div className="unlock-structured">
+                      {selectedMission.unlockDetails.prereqMissionIds &&
+                        selectedMission.unlockDetails.prereqMissionIds.length > 0 && (
+                          <div className="unlock-row">
+                            <div className="unlock-sublabel">Triggered from mission</div>
+                            <div className="linked-list">
+                              {selectedMission.unlockDetails.prereqMissionIds.map((mid) => {
+                                const pm = missionsById[mid];
+                                if (!pm) return null;
+                                const pDone = Boolean(entries[pm.id]?.collected);
+                                return (
+                                  <button
+                                    key={pm.id}
+                                    type="button"
+                                    className={`link-chip${pDone ? ' done' : ''}`}
+                                    onClick={() => jumpToMission(pm.id)}
+                                  >
+                                    <span>{pm.name}</span>
+                                    <span className="link-chip-meta">
+                                      {pDone ? 'Done' : 'Open →'}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+
+                      <div className="unlock-row">
+                        <div className="unlock-sublabel">How to unlock / prevent missing it</div>
+                        <div className="choice-callout-body">
+                          {renderWithMonoCodes(selectedMission.unlockDetails.howToPrevent)}
+                        </div>
+                      </div>
+
+                      {selectedMission.unlockDetails.gainedItemIds &&
+                        selectedMission.unlockDetails.gainedItemIds.length > 0 && (
+                          <div className="unlock-row">
+                            <div className="unlock-sublabel">Connected loot (you gain)</div>
+                            <div className="linked-list">
+                              {selectedMission.unlockDetails.gainedItemIds.map((iid) => {
+                                const it = itemsById[iid];
+                                if (!it) return null;
+                                const got = Boolean(entries[it.id]?.collected);
+                                return (
+                                  <button
+                                    key={it.id}
+                                    type="button"
+                                    className={`link-chip${got ? ' done' : ''}`}
+                                    onClick={() => onOpenCatalogueItem(it.id)}
+                                  >
+                                    <span>{it.name}</span>
+                                    <span className="link-chip-meta">
+                                      {got ? 'Collected' : 'Item →'}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+
+                      {((selectedMission.unlockDetails.lostItemIds?.length || 0) > 0 ||
+                        (selectedMission.unlockDetails.lostMissionIds?.length || 0) > 0) && (
+                        <div className="unlock-row">
+                          <div className="unlock-sublabel unlock-loss-label">
+                            Locked out / lost if you choose this branch
+                          </div>
+                          <div className="linked-list">
+                            {(selectedMission.unlockDetails.lostItemIds || []).map((iid) => {
+                              const it = itemsById[iid];
+                              if (!it) return null;
+                              return (
+                                <button
+                                  key={it.id}
+                                  type="button"
+                                  className="link-chip loss-chip"
+                                  onClick={() => onOpenCatalogueItem(it.id)}
+                                >
+                                  <span>{it.name}</span>
+                                  <span className="link-chip-meta loss-meta">Lost item →</span>
+                                </button>
+                              );
+                            })}
+                            {(selectedMission.unlockDetails.lostMissionIds || []).map((mid) => {
+                              const lm = missionsById[mid];
+                              if (!lm) return null;
+                              return (
+                                <button
+                                  key={lm.id}
+                                  type="button"
+                                  className="link-chip loss-chip"
+                                  onClick={() => jumpToMission(lm.id)}
+                                >
+                                  <span>{lm.name}</span>
+                                  <span className="link-chip-meta loss-meta">Lost mission →</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="choice-callout-body">{selectedMission.unlockCondition}</div>
+                  )}
+                </div>
+              )}
 
             {selectedMission.choiceWarning && !spoilersHidden && (
               <div className="choice-callout">

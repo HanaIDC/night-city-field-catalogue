@@ -12,7 +12,16 @@
       "order": 1,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "Lifepath-locked: Corpo lifepath prologue only."
+      "unlockCondition": "Lifepath-locked: Corpo lifepath prologue only.",
+      "unlockDetails": {
+        "prereqMissionIds": [],
+        "howToPrevent": "Select the Corpo lifepath when starting a new game.",
+        "gainedItemIds": [
+          "apparition"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-the-nomad",
@@ -24,7 +33,16 @@
       "order": 2,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "Lifepath-locked: Nomad lifepath prologue only."
+      "unlockCondition": "Lifepath-locked: Nomad lifepath prologue only.",
+      "unlockDetails": {
+        "prereqMissionIds": [],
+        "howToPrevent": "Select the Nomad lifepath when starting a new game.",
+        "gainedItemIds": [
+          "galena-rattler"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-the-streetkid",
@@ -36,7 +54,14 @@
       "order": 3,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "Lifepath-locked: Streetkid lifepath prologue only."
+      "unlockCondition": "Lifepath-locked: Streetkid lifepath prologue only.",
+      "unlockDetails": {
+        "prereqMissionIds": [],
+        "howToPrevent": "Select the Streetkid lifepath when starting a new game.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-practice-makes-perfect-optional",
@@ -528,7 +553,26 @@
       "order": 44,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Reed route, PL): Requires siding with Solomon Reed in Firestarter (locks out Songbird route missions/loot)."
+      "unlockCondition": "2nd mission (Reed route, PL): Requires siding with Solomon Reed in Firestarter (locks out Songbird route missions/loot).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-firestarter"
+        ],
+        "howToPrevent": "Make a manual save before Firestarter! Choose \"Help Reed capture Songbird\" to unlock this route. Warning: Choosing this permanently locks out Songbird's route missions and loot.",
+        "gainedItemIds": [
+          "bald-eagle",
+          "fang",
+          "wild-dog"
+        ],
+        "lostItemIds": [
+          "pariah",
+          "murphys-law"
+        ],
+        "lostMissionIds": [
+          "main-job-the-killing-moon",
+          "main-job-from-her-to-eternity"
+        ]
+      }
     },
     {
       "id": "main-job-somewhat-damaged",
@@ -540,7 +584,22 @@
       "order": 45,
       "choiceWarning": "MUTUALLY EXCLUSIVE CRAFT (REED ROUTE): You only get ONE Behavioral Imprint component — choose between crafting Erebus (SMG) OR Militech Canto Mk.6 (Cyberdeck). Also grab Crowbar behind the Body 20 door.",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Reed route, PL): Continuation of Black Steel in the Hour of Chaos (Crowbar + Erebus OR Militech Canto Mk.6)."
+      "unlockCondition": "2nd mission (Reed route, PL): Continuation of Black Steel in the Hour of Chaos (Crowbar + Erebus OR Militech Canto Mk.6).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-black-steel-in-the-hour-of-chaos"
+        ],
+        "howToPrevent": "Inside the Cynosure facility: bring Body 20 (or Gorilla Arms) to open the Crowbar room, AND loot the Behavioral Imprint + Erebus/Canto spec before finishing (you can only craft Erebus OR Militech Canto Mk.6).",
+        "gainedItemIds": [
+          "crowbar",
+          "erebus"
+        ],
+        "lostItemIds": [
+          "pariah",
+          "murphys-law"
+        ],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-leave-in-silence",
@@ -552,7 +611,16 @@
       "order": 46,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Reed route, PL): Epilogue to Somewhat Damaged."
+      "unlockCondition": "2nd mission (Reed route, PL): Epilogue to Somewhat Damaged.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-somewhat-damaged"
+        ],
+        "howToPrevent": "Unlocks automatically after completing Somewhat Damaged on the Reed route.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-four-score-and-seven",
@@ -588,7 +656,28 @@
       "order": 49,
       "choiceWarning": "CHOICE-LOCKED LOOT (SONGBIRD ROUTE): Refuse to hand Songbird to Reed and defeat Reed at the launchpad to loot Pariah. Sending Songbird to the moon unlocks Quantum Tuner afterward.",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Songbird route, PL): Requires siding with Songbird in Firestarter (locks out Reed route missions/loot)."
+      "unlockCondition": "2nd mission (Songbird route, PL): Requires siding with Songbird in Firestarter (locks out Reed route missions/loot).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-firestarter"
+        ],
+        "howToPrevent": "Make a manual save before Firestarter! Choose \"Help Songbird escape\" to unlock this route. Warning: Choosing this permanently locks out Reed's route missions and loot.",
+        "gainedItemIds": [
+          "pariah",
+          "murphys-law"
+        ],
+        "lostItemIds": [
+          "bald-eagle",
+          "fang",
+          "wild-dog",
+          "crowbar",
+          "erebus"
+        ],
+        "lostMissionIds": [
+          "main-job-black-steel-in-the-hour-of-chaos",
+          "main-job-somewhat-damaged"
+        ]
+      }
     },
     {
       "id": "main-job-colspan-4-if-v-surrenders-songbird-to-reed",
@@ -648,7 +737,19 @@
       "order": 54,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Songbird route, PL): Unlocks after sending Songbird to the moon in The Killing Moon (rewards Quantum Tuner)."
+      "unlockCondition": "2nd mission (Songbird route, PL): Unlocks after sending Songbird to the moon in The Killing Moon (rewards Quantum Tuner).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-the-killing-moon"
+        ],
+        "howToPrevent": "At the end of The Killing Moon, refuse to hand Songbird to Reed and send her to the moon. Wait a few days for Songbird's message to claim the Iconic Quantum Tuner cyberware.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": [
+          "main-job-who-wants-to-live-forever",
+          "main-job-things-done-changed"
+        ]
+      }
     },
     {
       "id": "main-job-nocturne-op55n1",
@@ -672,7 +773,16 @@
       "order": 56,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Arasaka / Devil ending): Choose to trust Hanako Arasaka on Misty's rooftop."
+      "unlockCondition": "2nd mission (Arasaka / Devil ending): Choose to trust Hanako Arasaka on Misty's rooftop.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-nocturne-op55n1"
+        ],
+        "howToPrevent": "On Misty's rooftop during Nocturne Op55N1, choose to trust Hanako Arasaka (always available).",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-totalimmortal",
@@ -684,7 +794,16 @@
       "order": 57,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Arasaka / Devil ending): Continuation of Last Caress."
+      "unlockCondition": "2nd mission (Arasaka / Devil ending): Continuation of Last Caress.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-last-caress"
+        ],
+        "howToPrevent": "Continuation of the Arasaka / Devil ending route.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-we-gotta-live-together",
@@ -696,7 +815,20 @@
       "order": 58,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Aldecaldos ending): Requires completing Panam's questline (do NOT betray her to Saul) and calling Panam on Misty's rooftop (rewards Amnesty)."
+      "unlockCondition": "2nd mission (Aldecaldos ending): Requires completing Panam's questline (do NOT betray her to Saul) and calling Panam on Misty's rooftop (rewards Amnesty).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-queen-of-the-highway",
+          "main-job-nocturne-op55n1"
+        ],
+        "howToPrevent": "Complete Panam's entire questline (NEVER betray her to Saul in With a Little Help from My Friends!), then call Panam on Misty's rooftop. Win Cassidy's bottle challenge for Amnesty.",
+        "gainedItemIds": [
+          "amnesty",
+          "aldecaldos-rally-bolero"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-forward-to-death",
@@ -708,7 +840,16 @@
       "order": 59,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Aldecaldos ending): Continuation of We Gotta Live Together."
+      "unlockCondition": "2nd mission (Aldecaldos ending): Continuation of We Gotta Live Together.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-we-gotta-live-together"
+        ],
+        "howToPrevent": "Continuation of the Aldecaldos / Panam ending route.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-belly-of-the-beast",
@@ -720,7 +861,16 @@
       "order": 60,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Aldecaldos ending): Continuation of Forward to Death."
+      "unlockCondition": "2nd mission (Aldecaldos ending): Continuation of Forward to Death.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-forward-to-death"
+        ],
+        "howToPrevent": "Final Arasaka Tower assault on the Aldecaldos ending route.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-changes",
@@ -744,7 +894,20 @@
       "order": 62,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Rogue ending): Requires completing Blistering Love and choosing Rogue on Misty's rooftop."
+      "unlockCondition": "2nd mission (Rogue ending): Requires completing Blistering Love and choosing Rogue on Misty's rooftop.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-blistering-love",
+          "main-job-nocturne-op55n1"
+        ],
+        "howToPrevent": "Complete Chippin' In and Blistering Love, then on Misty's rooftop choose \"Think you and Rogue should go.\"",
+        "gainedItemIds": [
+          "pride",
+          "prejudice"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-knockin-on-heavens-door",
@@ -804,7 +967,16 @@
       "order": 67,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Arasaka / Devil ending): Epilogue of Totalimmortal."
+      "unlockCondition": "2nd mission (Arasaka / Devil ending): Epilogue of Totalimmortal.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-totalimmortal"
+        ],
+        "howToPrevent": "Final epilogue of the Arasaka / Devil ending route.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-all-along-the-watchtower",
@@ -852,7 +1024,17 @@
       "order": 71,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Tower ending, PL): Requires handing Songbird over alive to Reed/Myers."
+      "unlockCondition": "2nd mission (Tower ending, PL): Requires handing Songbird over alive to Reed/Myers.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-the-killing-moon",
+          "main-job-somewhat-damaged"
+        ],
+        "howToPrevent": "Hand Songbird over alive to Reed/Myers (either at the end of The Killing Moon OR by sparing her in Somewhat Damaged) to unlock the Tower ending.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-things-done-changed",
@@ -864,7 +1046,16 @@
       "order": 72,
       "choiceWarning": "",
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (Tower ending, PL): Final epilogue of Who Wants to Live Forever."
+      "unlockCondition": "2nd mission (Tower ending, PL): Final epilogue of Who Wants to Live Forever.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-who-wants-to-live-forever"
+        ],
+        "howToPrevent": "Accept Reed's NUSA surgery offer during Who Wants to Live Forever (Point of No Return — make a manual save first!).",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "main-job-never-fade-away-quest",
@@ -948,7 +1139,19 @@
       "choiceWarning": "",
       "order": 79,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (choice-locked): Requires completing Pisces WITHOUT accepting Maiko's payment."
+      "unlockCondition": "2nd mission (choice-locked): Requires completing Pisces WITHOUT accepting Maiko's payment.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-pisces"
+        ],
+        "howToPrevent": "During Pisces, refuse Maiko's money (either side with Judy's plan or take over without taking Maiko's eddies). Accepting Maiko's eddies locks out Pyramid Song, Mox, and MaxTac Armor.",
+        "gainedItemIds": [
+          "mox",
+          "maxtac-armor-set"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-riders-on-the-storm",
@@ -996,7 +1199,16 @@
       "choiceWarning": "",
       "order": 83,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after A Like Supreme."
+      "unlockCondition": "2nd mission: Unlocks after A Like Supreme.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-a-like-supreme"
+        ],
+        "howToPrevent": "Wait ~24h after A Like Supreme for Kerry's call to ambush the Us Cracks van.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-i-dont-wanna-hear-it",
@@ -1020,7 +1232,16 @@
       "choiceWarning": "",
       "order": 85,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after I Don't Wanna Hear It."
+      "unlockCondition": "2nd mission: Unlocks after I Don't Wanna Hear It.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-i-dont-wanna-hear-it"
+        ],
+        "howToPrevent": "Wait for Kerry's call after I Don't Wanna Hear It to meet at Dark Matter.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-boat-drinks",
@@ -1032,7 +1253,16 @@
       "choiceWarning": "",
       "order": 86,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Final Kerry Eurodyne job after Off the Leash."
+      "unlockCondition": "2nd mission: Final Kerry Eurodyne job after Off the Leash.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-off-the-leash"
+        ],
+        "howToPrevent": "Wait for Kerry's final call after Off the Leash to join him on the Seamurai yacht.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-the-hunt",
@@ -1056,7 +1286,18 @@
       "choiceWarning": "",
       "order": 88,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after completing River Ward's The Hunt (rewards Crash)."
+      "unlockCondition": "2nd mission: Unlocks after completing River Ward's The Hunt (rewards Crash).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-the-hunt"
+        ],
+        "howToPrevent": "Complete River Ward's The Hunt (save Randy at Edgewood Farm), then accept his dinner invitation to receive Crash.",
+        "gainedItemIds": [
+          "crash"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-chippin-in",
@@ -1092,7 +1333,16 @@
       "choiceWarning": "",
       "order": 91,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after completing Chippin' In and agreeing to take Rogue on a date."
+      "unlockCondition": "2nd mission: Unlocks after completing Chippin' In and agreeing to take Rogue on a date.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-chippin-in"
+        ],
+        "howToPrevent": "Finish Chippin' In and agree to take Rogue out on a date at the Silver Pixel Cloud drive-in.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-holdin-on",
@@ -1104,7 +1354,16 @@
       "choiceWarning": "",
       "order": 92,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after completing Blistering Love (starts Kerry Eurodyne's questline)."
+      "unlockCondition": "2nd mission: Unlocks after completing Blistering Love (starts Kerry Eurodyne's questline).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-blistering-love"
+        ],
+        "howToPrevent": "Complete Blistering Love and wait for Johnny to suggest visiting Kerry Eurodyne in North Oak.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-second-conflict",
@@ -1116,7 +1375,22 @@
       "choiceWarning": "",
       "order": 93,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after Holdin' On (Doom Doom available here ONLY if Dum Dum survived The Pickup)."
+      "unlockCondition": "2nd mission: Unlocks after Holdin' On (Doom Doom available here ONLY if Dum Dum survived The Pickup).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-holdin-on",
+          "main-job-the-pickup"
+        ],
+        "howToPrevent": "Grab Gold-Plated Baseball Bat from Denny's cement pool! Note: Doom Doom ONLY drops here if you kept Dum Dum alive during The Pickup.",
+        "gainedItemIds": [
+          "gold-plated-baseball-bat",
+          "doom-doom"
+        ],
+        "lostItemIds": [
+          "chaos"
+        ],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-a-like-supreme",
@@ -1128,7 +1402,18 @@
       "choiceWarning": "",
       "order": 94,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after Second Conflict (rewards Archangel)."
+      "unlockCondition": "2nd mission: Unlocks after Second Conflict (rewards Archangel).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-second-conflict"
+        ],
+        "howToPrevent": "Finish Second Conflict and play the Samurai reunion gig with Kerry to receive Archangel.",
+        "gainedItemIds": [
+          "archangel"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-heroes",
@@ -1140,7 +1425,19 @@
       "choiceWarning": "CHOICE-LOCKED LOOT: Send Jackie's body to his family (NOT Viktor) during The Heist so Heroes unlocks properly. Wait 24h after the funeral and return to the altar at El Coyote Cojo for La Chingona Dorada.",
       "order": 95,
       "choiceLocked": true,
-      "unlockCondition": "Choice-affected: Send Jackie's body to his family (NOT Viktor) in The Heist for the full funeral and La Chingona Dorada."
+      "unlockCondition": "Choice-affected: Send Jackie's body to his family (NOT Viktor) in The Heist for the full funeral and La Chingona Dorada.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-the-heist"
+        ],
+        "howToPrevent": "At the end of The Heist (inside Delamain), choose \"Send him to his family.\" Sending Jackie's body to Viktor skips the funeral and permanently locks out La Chingona Dorada.",
+        "gainedItemIds": [
+          "la-chingona-dorada",
+          "jackies-arch"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-i-fought-the-law",
@@ -1188,7 +1485,16 @@
       "choiceWarning": "",
       "order": 99,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (choice-locked): Requires agreeing to go with Joshua Stephenson in Sinnerman instead of killing him."
+      "unlockCondition": "2nd mission (choice-locked): Requires agreeing to go with Joshua Stephenson in Sinnerman instead of killing him.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-sinnerman"
+        ],
+        "howToPrevent": "During Sinnerman, do NOT shoot Joshua Stephenson at the police car — agree to get into the NCPD vehicle and hear him out.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-they-wont-go-when-i-go",
@@ -1404,7 +1710,16 @@
       "choiceWarning": "",
       "order": 117,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (PL): Unlocks after completing Gig: Waiting for Dodger (check Bill's hot dog stand)."
+      "unlockCondition": "2nd mission (PL): Unlocks after completing Gig: Waiting for Dodger (check Bill's hot dog stand).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "gig-waiting-for-dodger"
+        ],
+        "howToPrevent": "Complete Gig: Waiting for Dodger in Dogtown, then wait for Bill's text to visit his hot dog stand.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "side-job-the-gig",
@@ -1560,7 +1875,18 @@
       "choiceWarning": "",
       "order": 130,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (choice-locked): Requires siding with Meredith Stout (or paying Maelstrom with her credchip) in The Pickup. Rewards Sir John Phallustiff."
+      "unlockCondition": "2nd mission (choice-locked): Requires siding with Meredith Stout (or paying Maelstrom with her credchip) in The Pickup. Rewards Sir John Phallustiff.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-the-pickup"
+        ],
+        "howToPrevent": "In The Pickup, meet Meredith Stout beforehand and either pay Royce with her infected credchip OR fight Maelstrom so Militech storms All Foods and Meredith survives. Do NOT wipe the credchip and warn Royce.",
+        "gainedItemIds": [
+          "sir-john-phallustiff"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-ill-fly-away",
@@ -1620,7 +1946,16 @@
       "choiceWarning": "",
       "order": 135,
       "choiceLocked": true,
-      "unlockCondition": "Missable hidden job: Must be started by talking to the guys at the Pacifica rollercoaster BEFORE completing Double Life."
+      "unlockCondition": "Missable hidden job: Must be started by talking to the guys at the Pacifica rollercoaster BEFORE completing Double Life.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-double-life"
+        ],
+        "howToPrevent": "Visit the Pacifica rollercoaster and talk to the group repairing it BEFORE completing Double Life (if missed, you can still repair the fuse box yourself later, but the quest itself disappears).",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-machine-gun",
@@ -1716,7 +2051,16 @@
       "choiceWarning": "",
       "order": 143,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Second Zen Master meditation — unlocks after Imagine."
+      "unlockCondition": "2nd mission: Second Zen Master meditation — unlocks after Imagine.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "minor-job-imagine"
+        ],
+        "howToPrevent": "Complete the first Zen Master meditation (Imagine) in North Oak, then visit the Zen Master in Northside.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-poem-of-the-atoms",
@@ -1728,7 +2072,16 @@
       "choiceWarning": "",
       "order": 144,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Third Zen Master meditation — unlocks after Stairway to Heaven."
+      "unlockCondition": "2nd mission: Third Zen Master meditation — unlocks after Stairway to Heaven.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "minor-job-stairway-to-heaven"
+        ],
+        "howToPrevent": "Complete Stairway to Heaven, then find the Zen Master in Rancho Coronado.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-meetings-along-the-edge",
@@ -1740,7 +2093,16 @@
       "choiceWarning": "",
       "order": 145,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Final Zen Master meditation — unlocks after Poem of the Atoms."
+      "unlockCondition": "2nd mission: Final Zen Master meditation — unlocks after Poem of the Atoms.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "minor-job-poem-of-the-atoms"
+        ],
+        "howToPrevent": "Complete Poem of the Atoms, then meet the Zen Master one last time in Biotechnica Flats.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-spellbound",
@@ -1776,7 +2138,16 @@
       "choiceWarning": "",
       "order": 148,
       "choiceLocked": true,
-      "unlockCondition": "Lifepath-locked (2nd mission): Streetkid lifepath only — unlocks in Act 2 from Kirk Sawyer."
+      "unlockCondition": "Lifepath-locked (2nd mission): Streetkid lifepath only — unlocks in Act 2 from Kirk Sawyer.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-the-streetkid"
+        ],
+        "howToPrevent": "Requires Streetkid lifepath. Answer Kirk Sawyer's call in Act 2 at El Coyote Cojo.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-killing-in-the-name",
@@ -2052,7 +2423,16 @@
       "choiceWarning": "",
       "order": 171,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks after helping Brendan in I Can See Clearly Now."
+      "unlockCondition": "2nd mission: Unlocks after helping Brendan in I Can See Clearly Now.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "minor-job-i-can-see-clearly-now"
+        ],
+        "howToPrevent": "Move the dumpster blocking Brendan in I Can See Clearly Now (Body 4), then return later to stop the vandal.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-coin-operated-boy",
@@ -2064,7 +2444,16 @@
       "choiceWarning": "",
       "order": 172,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Final Brendan job — unlocks after Spray Paint."
+      "unlockCondition": "2nd mission: Final Brendan job — unlocks after Spray Paint.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "minor-job-spray-paint"
+        ],
+        "howToPrevent": "Return to Brendan after Spray Paint and talk to Theo to finish his storyline.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-big-in-japan",
@@ -2100,7 +2489,18 @@
       "choiceWarning": "",
       "order": 175,
       "choiceLocked": true,
-      "unlockCondition": "Lifepath-locked (2nd mission): Corpo lifepath only — unlocks in Act 2 (loot Apparition from Frank)."
+      "unlockCondition": "Lifepath-locked (2nd mission): Corpo lifepath only — unlocks in Act 2 (loot Apparition from Frank).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-the-corpo-rat"
+        ],
+        "howToPrevent": "Requires Corpo lifepath. In Act 2, answer Frank's call in Watson and defeat/loot him to get Apparition (non-Corpo V can still buy Apparition from Herold Lowe in Dogtown).",
+        "gainedItemIds": [
+          "apparition"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-these-boots-are-made-for-walkin",
@@ -2112,7 +2512,18 @@
       "choiceWarning": "",
       "order": 176,
       "choiceLocked": true,
-      "unlockCondition": "Lifepath-locked (2nd mission): Nomad lifepath only — unlocks in Act 2 (recover Galena \"Rattler\")."
+      "unlockCondition": "Lifepath-locked (2nd mission): Nomad lifepath only — unlocks in Act 2 (recover Galena \"Rattler\").",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-the-nomad"
+        ],
+        "howToPrevent": "Requires Nomad lifepath. In Act 2, follow the beacon in the Badlands landfill and pay Lana (or take the car) to recover Galena \"Rattler\".",
+        "gainedItemIds": [
+          "galena-rattler"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-psycho-killer",
@@ -2136,7 +2547,18 @@
       "choiceWarning": "",
       "order": 178,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission: Unlocks shortly after completing Gig: Life's Work (rewards free Quadra Turbo-R V-Tech)."
+      "unlockCondition": "2nd mission: Unlocks shortly after completing Gig: Life's Work (rewards free Quadra Turbo-R V-Tech).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "gig-life-s-work"
+        ],
+        "howToPrevent": "Complete Gig: Life's Work in Heywood, wait 1–2 in-game days for Jake Estevez's text, then collect the car from his garage.",
+        "gainedItemIds": [
+          "turbo-r-v-tech"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-paid-in-full",
@@ -2160,7 +2582,18 @@
       "choiceWarning": "",
       "order": 180,
       "choiceLocked": true,
-      "unlockCondition": "Unlocks after Ghost Town + Street Cred 40 (NOT missable — free Caliburn \"Murkmobile\")."
+      "unlockCondition": "Unlocks after Ghost Town + Street Cred 40 (NOT missable — free Caliburn \"Murkmobile\").",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-ghost-town"
+        ],
+        "howToPrevent": "NOT missable! Complete Ghost Town, reach Street Cred 40, wait a few days, then drive into the Badlands Raffen Shiv tunnel for the free Caliburn \"Murkmobile\".",
+        "gainedItemIds": [
+          "caliburn-murkmobile"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-dressed-to-kill",
@@ -2220,7 +2653,19 @@
       "choiceWarning": "",
       "order": 185,
       "choiceLocked": true,
-      "unlockCondition": "Repeatable romance hangout job — unlocks after completing a romance partner's questline."
+      "unlockCondition": "Repeatable romance hangout job — unlocks after completing a romance partner's questline.",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "side-job-pyramid-song",
+          "side-job-queen-of-the-highway",
+          "side-job-following-the-river",
+          "side-job-boat-drinks"
+        ],
+        "howToPrevent": "Complete any romance partner's questline (Judy, Panam, River, or Kerry) and accept their romance to unlock repeatable apartment dates.",
+        "gainedItemIds": [],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-the-distance",
@@ -2448,7 +2893,18 @@
       "choiceWarning": "",
       "order": 204,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (PL): Unlocks after Hansen's fate in Firestarter (rewards Mancinella)."
+      "unlockCondition": "2nd mission (PL): Unlocks after Hansen's fate in Firestarter (rewards Mancinella).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-firestarter"
+        ],
+        "howToPrevent": "Unlocks after Kurt Hansen's fate in Firestarter — meet Mr. Hands at Heavy Hearts to receive Mancinella.",
+        "gainedItemIds": [
+          "mancinella"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-shot-by-both-sides",
@@ -2484,7 +2940,18 @@
       "choiceWarning": "",
       "order": 207,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (PL): Unlocks after Firestarter (steal Sport R-7 \"Charon\")."
+      "unlockCondition": "2nd mission (PL): Unlocks after Firestarter (steal Sport R-7 \"Charon\").",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "main-job-firestarter"
+        ],
+        "howToPrevent": "Unlocks after Firestarter in Dogtown — steal the flaming Sport R-7 \"Charon\" from the garage.",
+        "gainedItemIds": [
+          "sport-r-7-charon"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-dirty-second-hands",
@@ -2556,7 +3023,18 @@
       "choiceWarning": "",
       "order": 213,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (choice-locked, PL): Requires SPARING Leon Rinder in Gig: The Man Who Killed Jason Foreman (code 1975 for Dezerter)."
+      "unlockCondition": "2nd mission (choice-locked, PL): Requires SPARING Leon Rinder in Gig: The Man Who Killed Jason Foreman (code 1975 for Dezerter).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "gig-the-man-who-killed-jason-foreman"
+        ],
+        "howToPrevent": "At the end of Gig: The Man Who Killed Jason Foreman (Dogtown), SPARE Leon Rinder so he gives you his stash location and code 1975 for Dezerter.",
+        "gainedItemIds": [
+          "dezerter"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-go-your-own-way",
@@ -2568,7 +3046,18 @@
       "choiceWarning": "",
       "order": 214,
       "choiceLocked": true,
-      "unlockCondition": "2nd mission (choice-locked, PL): Requires choosing to LET HASAN GO in Gig: Prototype in the Scraper (rewards Ambition)."
+      "unlockCondition": "2nd mission (choice-locked, PL): Requires choosing to LET HASAN GO in Gig: Prototype in the Scraper (rewards Ambition).",
+      "unlockDetails": {
+        "prereqMissionIds": [
+          "gig-prototype-in-the-scraper"
+        ],
+        "howToPrevent": "At the end of Gig: Prototype in the Scraper (Dogtown), choose to LET HASAN GO. Handing Hasan over to Zetatech permanently locks out this mission and Ambition.",
+        "gainedItemIds": [
+          "ambition"
+        ],
+        "lostItemIds": [],
+        "lostMissionIds": []
+      }
     },
     {
       "id": "minor-job-one-way-or-another",
