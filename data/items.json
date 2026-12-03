@@ -98,7 +98,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Must choose to LET HASAN GO in Prototype in the Scraper (PL) so he gifts it in Go Your Own Way."
+      "choiceNote": "Must choose to LET HASAN GO in Prototype in the Scraper (PL) so he gifts it in Go Your Own Way.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "apparition",
@@ -114,7 +116,9 @@
       "phantomLiberty": false,
       "order": 2,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "Yes — Sold by Herold Lowe (Dogtown Stadium) if you are NOT Corpo V (or if missed in War Pigs).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "catahoula",
@@ -130,7 +134,9 @@
       "phantomLiberty": true,
       "order": 3,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "chaos",
@@ -148,7 +154,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Mutually exclusive with Doom Doom: Royce MUST die in The Pickup so you can loot Chaos."
+      "choiceNote": "Mutually exclusive with Doom Doom: Royce MUST die in The Pickup so you can loot Chaos.",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "cheetah",
@@ -166,7 +174,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Must REFUSE Angelica Whelan's deal and defeat her in No Easy Way Out (PL)."
+      "choiceNote": "Must REFUSE Angelica Whelan's deal and defeat her in No Easy Way Out (PL).",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "crimestopper",
@@ -182,7 +192,9 @@
       "phantomLiberty": true,
       "order": 6,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "death-and-taxes",
@@ -199,7 +211,9 @@
       "order": 7,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "dying-night",
@@ -215,7 +229,9 @@
       "phantomLiberty": false,
       "order": 8,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "genjiroh",
@@ -231,7 +247,9 @@
       "phantomLiberty": false,
       "order": 9,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "her-majesty",
@@ -247,7 +265,9 @@
       "phantomLiberty": true,
       "order": 10,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "kappa-x-mod2",
@@ -263,7 +283,9 @@
       "phantomLiberty": true,
       "order": 11,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "kongou",
@@ -280,7 +302,9 @@
       "order": 12,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "la-chingona-dorada",
@@ -298,7 +322,9 @@
       "rarity": "Legendary",
       "stashWall": true,
       "acquisitionType": "choice",
-      "choiceNote": "Requires sending Jackie's body to his family (NOT Viktor) after The Heist to unlock Heroes."
+      "choiceNote": "Requires sending Jackie's body to his family (NOT Viktor) after The Heist to unlock Heroes.",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "lexington-x-mod2",
@@ -314,7 +340,9 @@
       "phantomLiberty": false,
       "order": 14,
       "rarity": "Epic",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "lizzie",
@@ -330,7 +358,9 @@
       "phantomLiberty": false,
       "order": 15,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "malorian-arms-3516",
@@ -346,7 +376,9 @@
       "phantomLiberty": false,
       "order": 16,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "ogou",
@@ -362,7 +394,9 @@
       "phantomLiberty": true,
       "order": 17,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "pariah",
@@ -380,7 +414,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Phantom Liberty Songbird route (The Killing Moon) only — defeat Solomon Reed at the launchpad."
+      "choiceNote": "Phantom Liberty Songbird route (The Killing Moon) only — defeat Solomon Reed at the launchpad.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "plan-b",
@@ -396,7 +432,9 @@
       "phantomLiberty": false,
       "order": 19,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "pride",
@@ -412,7 +450,9 @@
       "phantomLiberty": false,
       "order": 20,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "riskit",
@@ -430,7 +470,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Side with Dante in Shot by Both Sides, OR side with Bree and pick it up from the small table before leaving."
+      "choiceNote": "Side with Dante in Shot by Both Sides, OR side with Bree and pick it up from the small table before leaving.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "rook",
@@ -446,7 +488,9 @@
       "phantomLiberty": true,
       "order": 22,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "scorch",
@@ -462,7 +506,9 @@
       "phantomLiberty": false,
       "order": 23,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "seraph",
@@ -478,7 +524,9 @@
       "phantomLiberty": false,
       "order": 24,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "skippy",
@@ -494,7 +542,9 @@
       "phantomLiberty": false,
       "order": 25,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "amnesty",
@@ -510,7 +560,9 @@
       "phantomLiberty": false,
       "order": 26,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "archangel",
@@ -526,7 +578,9 @@
       "phantomLiberty": false,
       "order": 27,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "bald-eagle",
@@ -544,7 +598,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — locks out Songbird route items (Pariah, Murphy's Law, Quantum Tuner)."
+      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — locks out Songbird route items (Pariah, Murphy's Law, Quantum Tuner).",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "comrades-hammer",
@@ -560,7 +616,9 @@
       "phantomLiberty": false,
       "order": 29,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "coronation",
@@ -576,7 +634,9 @@
       "phantomLiberty": false,
       "order": 30,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "crash",
@@ -592,7 +652,9 @@
       "phantomLiberty": false,
       "order": 31,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "doom-doom",
@@ -610,7 +672,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Mutually exclusive with Chaos: Keep Dum Dum alive in The Pickup, then defeat and loot him in Second Conflict."
+      "choiceNote": "Mutually exclusive with Chaos: Keep Dum Dum alive in The Pickup, then defeat and loot him in Second Conflict.",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "gris-gris",
@@ -626,7 +690,9 @@
       "phantomLiberty": true,
       "order": 33,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "laika",
@@ -642,7 +708,9 @@
       "phantomLiberty": true,
       "order": 34,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "mancinella",
@@ -658,7 +726,9 @@
       "phantomLiberty": true,
       "order": 35,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "ol-reliable",
@@ -676,7 +746,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Side with Bree and kill Dante Caruso in Shot by Both Sides (PL). Siding with Dante locks this out."
+      "choiceNote": "Side with Bree and kill Dante Caruso in Shot by Both Sides (PL). Siding with Dante locks this out.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "rosco",
@@ -694,7 +766,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Fight and defeat Dodger in Waiting for Dodger (PL); peaceful resolution skips the drop."
+      "choiceNote": "Fight and defeat Dodger in Waiting for Dodger (PL); peaceful resolution skips the drop.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "taigan",
@@ -710,7 +784,9 @@
       "phantomLiberty": true,
       "order": 38,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "Yes — Can be bought directly from Herold Lowe (Dogtown Stadium) or found in Dogtown airdrops.",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "buzzsaw",
@@ -726,7 +802,9 @@
       "phantomLiberty": false,
       "order": 39,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "chesapeake",
@@ -742,7 +820,9 @@
       "phantomLiberty": true,
       "order": 40,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "erebus",
@@ -760,7 +840,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Phantom Liberty Reed route (Somewhat Damaged) — mutually exclusive with crafting Militech Canto Mk.6."
+      "choiceNote": "Phantom Liberty Reed route (Somewhat Damaged) — mutually exclusive with crafting Militech Canto Mk.6.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "fenrir",
@@ -776,7 +858,9 @@
       "phantomLiberty": false,
       "order": 42,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "guillotine-x-mod2",
@@ -792,7 +876,9 @@
       "phantomLiberty": true,
       "order": 43,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "pizdets",
@@ -808,7 +894,9 @@
       "phantomLiberty": true,
       "order": 44,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "problem-solver",
@@ -824,7 +912,9 @@
       "phantomLiberty": false,
       "order": 45,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "prototype-shingen-mark-v",
@@ -840,7 +930,9 @@
       "phantomLiberty": false,
       "order": 46,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "raiju",
@@ -856,7 +948,9 @@
       "phantomLiberty": true,
       "order": 47,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "yinglong",
@@ -872,7 +966,9 @@
       "phantomLiberty": false,
       "order": 48,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "achilles-x-mod2",
@@ -888,7 +984,9 @@
       "phantomLiberty": true,
       "order": 49,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "carmen",
@@ -904,7 +1002,9 @@
       "phantomLiberty": true,
       "order": 50,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "chinook",
@@ -920,7 +1020,9 @@
       "phantomLiberty": true,
       "order": 51,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "divided-we-stand",
@@ -936,7 +1038,9 @@
       "phantomLiberty": false,
       "order": 52,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "hawk",
@@ -952,7 +1056,9 @@
       "phantomLiberty": true,
       "order": 53,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "hercules-3ax",
@@ -968,7 +1074,9 @@
       "phantomLiberty": true,
       "order": 54,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "hypercritical",
@@ -985,7 +1093,9 @@
       "order": 55,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "kyubi-x-mod2",
@@ -1001,7 +1111,9 @@
       "phantomLiberty": true,
       "order": 56,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "moron-labe",
@@ -1017,7 +1129,9 @@
       "phantomLiberty": false,
       "order": 57,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "pit-bull",
@@ -1033,7 +1147,9 @@
       "phantomLiberty": true,
       "order": 58,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "prejudice",
@@ -1049,7 +1165,9 @@
       "phantomLiberty": false,
       "order": 59,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "psalm-11-6",
@@ -1065,7 +1183,9 @@
       "phantomLiberty": false,
       "order": 60,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "umbra-x-mod2",
@@ -1083,7 +1203,9 @@
       "rarity": "Epic",
       "stashWall": false,
       "acquisitionType": "unlock-after",
-      "choiceNote": "Unlocks ~24 in-game hours AFTER Lucretia My Reflection inside the Wild Blue hotel (Dogtown)."
+      "choiceNote": "Unlocks ~24 in-game hours AFTER Lucretia My Reflection inside the Wild Blue hotel (Dogtown).",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "widow-maker",
@@ -1099,7 +1221,9 @@
       "phantomLiberty": false,
       "order": 62,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "ma70-hb-x-mod2",
@@ -1115,7 +1239,9 @@
       "phantomLiberty": true,
       "order": 63,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "wild-dog",
@@ -1133,7 +1259,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — looted from Kurt Hansen."
+      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — looted from Kurt Hansen.",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "alabai",
@@ -1149,7 +1277,9 @@
       "phantomLiberty": true,
       "order": 65,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "Yes — Can be bought directly from Herold Lowe (Dogtown Stadium) or found in Dogtown airdrops.",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "amstaff",
@@ -1165,7 +1295,9 @@
       "phantomLiberty": true,
       "order": 66,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "ba-xing-chong",
@@ -1183,7 +1315,9 @@
       "rarity": "Legendary",
       "stashWall": true,
       "acquisitionType": "unlock-after",
-      "choiceNote": "NOT missable — unlocks AFTER completing any ending with an Adam Smasher fight (use his Access Token on the Ebunike)."
+      "choiceNote": "NOT missable — unlocks AFTER completing any ending with an Adam Smasher fight (use his Access Token on the Ebunike).",
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "bloody-maria",
@@ -1199,7 +1333,9 @@
       "phantomLiberty": false,
       "order": 68,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "dezerter",
@@ -1217,7 +1353,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Spare Leon Rinder in The Man Who Killed Jason Foreman (PL) to get garage code 1975."
+      "choiceNote": "Spare Leon Rinder in The Man Who Killed Jason Foreman (PL) to get garage code 1975.",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "guts",
@@ -1233,7 +1371,9 @@
       "phantomLiberty": false,
       "order": 70,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "mox",
@@ -1251,7 +1391,9 @@
       "rarity": "Legendary",
       "stashWall": true,
       "acquisitionType": "unlock-after",
-      "choiceNote": "Unlocks AFTER completing Judy's questline (Pyramid Song) — Judy texts you and leaves it on her kitchen table."
+      "choiceNote": "Unlocks AFTER completing Judy's questline (Pyramid Song) — Judy texts you and leaves it on her kitchen table.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "order",
@@ -1267,7 +1409,9 @@
       "phantomLiberty": true,
       "order": 72,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "Exclusive — Buy from Herold Lowe (EBM Petrochem Stadium, Dogtown) only.",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "pozhar-x-mod2",
@@ -1283,7 +1427,9 @@
       "phantomLiberty": true,
       "order": 73,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "sovereign",
@@ -1299,7 +1445,9 @@
       "phantomLiberty": false,
       "order": 74,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "the-headsman",
@@ -1315,7 +1463,9 @@
       "phantomLiberty": false,
       "order": 75,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "borzaya",
@@ -1333,7 +1483,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "unlock-after",
-      "choiceNote": "Unlocks AFTER Lucretia My Reflection at the airdrop near Brave Atlas (Dogtown)."
+      "choiceNote": "Unlocks AFTER Lucretia My Reflection at the airdrop near Brave Atlas (Dogtown).",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "breakthrough",
@@ -1349,7 +1501,9 @@
       "phantomLiberty": false,
       "order": 77,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "foxhound",
@@ -1365,7 +1519,9 @@
       "phantomLiberty": true,
       "order": 78,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "ndi-osprey",
@@ -1381,7 +1537,9 @@
       "phantomLiberty": true,
       "order": 79,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "ofive",
@@ -1399,7 +1557,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Use the Body dialogue option in Beat on the Brat: Arroyo so Buck bets O'Five before the fight."
+      "choiceNote": "Use the Body dialogue option in Beat on the Brat: Arroyo so Buck bets O'Five before the fight.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "overwatch",
@@ -1415,7 +1575,9 @@
       "phantomLiberty": false,
       "order": 81,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "rasetsu",
@@ -1431,7 +1593,9 @@
       "phantomLiberty": true,
       "order": 82,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "sparky",
@@ -1447,7 +1611,9 @@
       "phantomLiberty": true,
       "order": 83,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "yasha",
@@ -1463,7 +1629,9 @@
       "phantomLiberty": true,
       "order": 84,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "black-unicorn",
@@ -1479,7 +1647,9 @@
       "phantomLiberty": false,
       "order": 85,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "byakko",
@@ -1495,7 +1665,9 @@
       "phantomLiberty": false,
       "order": 86,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "cocktail-stick",
@@ -1512,7 +1684,9 @@
       "order": 87,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "cut-o-matic-x-mod2",
@@ -1528,7 +1702,9 @@
       "phantomLiberty": true,
       "order": 88,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "errata",
@@ -1544,7 +1720,9 @@
       "phantomLiberty": false,
       "order": 89,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "gwynbleidd",
@@ -1560,7 +1738,9 @@
       "phantomLiberty": false,
       "order": 90,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "jinchu-maru",
@@ -1576,7 +1756,9 @@
       "phantomLiberty": false,
       "order": 91,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "satori",
@@ -1593,7 +1775,9 @@
       "order": 92,
       "rarity": "Legendary",
       "stashWall": true,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "scalpel",
@@ -1609,7 +1793,9 @@
       "phantomLiberty": false,
       "order": 93,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "sihil",
@@ -1625,7 +1811,9 @@
       "phantomLiberty": false,
       "order": 94,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "tsumetogi",
@@ -1642,7 +1830,9 @@
       "order": 95,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "volkodav",
@@ -1658,7 +1848,9 @@
       "phantomLiberty": true,
       "order": 96,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "agaou",
@@ -1674,7 +1866,9 @@
       "phantomLiberty": true,
       "order": 97,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "blue-fang",
@@ -1690,7 +1884,9 @@
       "phantomLiberty": false,
       "order": 98,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "butchers-cleaver",
@@ -1707,7 +1903,9 @@
       "order": 99,
       "rarity": "Legendary",
       "stashWall": true,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "claw-x-mod2",
@@ -1723,7 +1921,9 @@
       "phantomLiberty": true,
       "order": 100,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "fang",
@@ -1741,7 +1941,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — looted from Kurt Hansen."
+      "choiceNote": "Phantom Liberty Reed route (Firestarter) only — looted from Kurt Hansen.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "headhunter",
@@ -1757,7 +1959,9 @@
       "phantomLiberty": false,
       "order": 102,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "nehan",
@@ -1774,7 +1978,9 @@
       "order": 103,
       "rarity": "Legendary",
       "stashWall": true,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "ozobs-nose",
@@ -1790,7 +1996,9 @@
       "phantomLiberty": false,
       "order": 104,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "stinger",
@@ -1807,7 +2015,9 @@
       "order": 105,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "baby-boomer",
@@ -1823,7 +2033,9 @@
       "phantomLiberty": true,
       "order": 106,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "baseball-bat-x-mod2",
@@ -1839,7 +2051,9 @@
       "phantomLiberty": true,
       "order": 107,
       "rarity": "Epic",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "bfc-9000",
@@ -1855,7 +2069,9 @@
       "phantomLiberty": false,
       "order": 108,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "caretakers-spade",
@@ -1871,7 +2087,9 @@
       "phantomLiberty": false,
       "order": 109,
       "rarity": "Legendary",
-      "stashWall": false
+      "stashWall": false,
+      "dogtownVendor": "No — Ending / account-link / promo weapon cannot be bought from Herold Lowe.",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "cottonmouth",
@@ -1888,7 +2106,9 @@
       "order": 110,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "crowbar",
@@ -1906,7 +2126,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Phantom Liberty Reed route (Somewhat Damaged) only — behind a Body 20 door."
+      "choiceNote": "Phantom Liberty Reed route (Somewhat Damaged) only — behind a Body 20 door.",
+      "dogtownVendor": "",
+      "dogtownVendorAvailable": false
     },
     {
       "id": "gold-plated-baseball-bat",
@@ -1923,7 +2145,9 @@
       "order": 112,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "murphys-law",
@@ -1941,7 +2165,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Phantom Liberty Songbird route only — loot Albert Murphy during the escape."
+      "choiceNote": "Phantom Liberty Songbird route only — loot Albert Murphy during the escape.",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "sasquatchs-hammer",
@@ -1957,7 +2183,9 @@
       "phantomLiberty": false,
       "order": 114,
       "rarity": "Legendary",
-      "stashWall": true
+      "stashWall": true,
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "sir-john-phallustiff",
@@ -1975,7 +2203,9 @@
       "rarity": "Legendary",
       "stashWall": false,
       "acquisitionType": "choice",
-      "choiceNote": "Requires siding with Meredith Stout (or paying with her credchip) in The Pickup to unlock Venus in Furs."
+      "choiceNote": "Requires siding with Meredith Stout (or paying with her credchip) in The Pickup to unlock Venus in Furs.",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "tinker-bell",
@@ -1992,7 +2222,9 @@
       "order": 116,
       "rarity": "Legendary",
       "stashWall": false,
-      "acquisitionType": "missable"
+      "acquisitionType": "missable",
+      "dogtownVendor": "If missed — Sold by Herold Lowe (Dogtown Black Market, Phantom Liberty) only after you had a chance to loot it and missed it (not sold if locked out by an opposite quest choice).",
+      "dogtownVendorAvailable": true
     },
     {
       "id": "archer-hella-vs-car",

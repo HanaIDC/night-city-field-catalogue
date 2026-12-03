@@ -10,6 +10,8 @@ export interface CatalogueItem {
   stashWall?: boolean;
   acquisitionType?: 'missable' | 'choice' | 'unlock-after' | 'standard';
   choiceNote?: string;
+  dogtownVendor?: string;
+  dogtownVendorAvailable?: boolean;
   howToGet: string;
   quest: string;
   requirement: string;

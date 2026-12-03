@@ -5,8 +5,8 @@
     "spoilersHidden": false,
     "viewMode": "grid",
     "windowBounds": {
-      "x": 544,
-      "y": 99,
+      "x": 92,
+      "y": 37,
       "width": 1380,
       "height": 880,
       "maximized": false
@@ -603,6 +603,26 @@
           "collected": true,
           "note": "",
           "updatedAt": "2026-12-03T19:43:51.300Z"
+        },
+        "psycho-cyberpsycho-sighting-lt-mower": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:46:10.477Z"
+        },
+        "psycho-cyberpsycho-sighting-letter-of-the-law": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:46:17.520Z"
+        },
+        "psycho-cyberpsycho-sighting-seaside-cafe": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:46:22.412Z"
+        },
+        "gig-on-a-tight-leash": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-03T19:46:30.971Z"
         }
       },
       "perkAmbidextrous": false,

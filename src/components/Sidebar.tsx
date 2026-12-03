@@ -9,6 +9,7 @@ export interface FilterState {
   missableOnly: boolean;
   phantomLibertyOnly: boolean;
   stashWallOnly: boolean;
+  dogtownVendorOnly: boolean;
   hasNoteOnly: boolean;
 }
 
@@ -63,6 +64,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     filters.missableOnly ||
     filters.phantomLibertyOnly ||
     filters.stashWallOnly ||
+    filters.dogtownVendorOnly ||
     filters.hasNoteOnly;
 
   const wallTotal = items.filter((i) => i.stashWall).length;
@@ -214,6 +216,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onChange={(e) => onChangeFilters({ stashWallOnly: e.target.checked })}
             />
             <span>Stash Wall ({wallDone}/{wallTotal})</span>
+          </label>
+
+          <label className="check-filter" title="Sold by Herold Lowe at EBM Petrochem Stadium (PL)">
+            <input
+              type="checkbox"
+              checked={filters.dogtownVendorOnly}
+              onChange={(e) => onChangeFilters({ dogtownVendorOnly: e.target.checked })}
+            />
+            <span>Dogtown Vendor (Herold)</span>
           </label>
 
           <label className="check-filter">

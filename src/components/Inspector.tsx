@@ -279,6 +279,12 @@ export const Inspector: React.FC<InspectorProps> = ({
                 <td>Mounts on V&apos;s Stash Wall</td>
               </tr>
             )}
+            {item.dogtownVendor && !hideSpoilers && (
+              <tr>
+                <th>Dogtown Vendor</th>
+                <td>{item.dogtownVendor}</td>
+              </tr>
+            )}
           </tbody>
         </table>
 

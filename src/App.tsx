@@ -42,6 +42,7 @@ const DEFAULT_FILTERS: FilterState = {
   missableOnly: false,
   phantomLibertyOnly: false,
   stashWallOnly: false,
+  dogtownVendorOnly: false,
   hasNoteOnly: false
 };
 
@@ -186,6 +187,7 @@ export const App: React.FC = () => {
       if (filters.missableOnly && !item.missable) return false;
       if (filters.phantomLibertyOnly && !item.phantomLiberty) return false;
       if (filters.stashWallOnly && !item.stashWall) return false;
+      if (filters.dogtownVendorOnly && !item.dogtownVendorAvailable) return false;
       if (filters.hasNoteOnly && note.trim().length === 0) return false;
 
       if (q) {
