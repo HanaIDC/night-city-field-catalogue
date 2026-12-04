@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import type { CatalogueItem, Category, UserEntry } from '../types';
 import { ChevronIcon } from './Icons';
+import { TriFilterButton, type TriFilterState } from './TriFilterButton';
 
 export interface FilterState {
   category: Category | 'All';
   subType: string;
   collectedStatus: 'all' | 'collected' | 'uncollected';
-  missableOnly: boolean;
-  choiceLockedOnly: boolean;
-  phantomLibertyOnly: boolean;
-  stashWallOnly: boolean;
-  dogtownVendorOnly: boolean;
-  hasNoteOnly: boolean;
+  missableOnly: TriFilterState;
+  choiceLockedOnly: TriFilterState;
+  phantomLibertyOnly: TriFilterState;
+  stashWallOnly: TriFilterState;
+  dogtownVendorOnly: TriFilterState;
+  blockedOnly: TriFilterState;
+  hasNoteOnly: TriFilterState;
 }
 
 interface SidebarProps {
@@ -66,12 +68,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
     filters.category !== 'All' ||
     filters.subType !== '' ||
     filters.collectedStatus !== 'all' ||
-    filters.missableOnly ||
-    filters.choiceLockedOnly ||
-    filters.phantomLibertyOnly ||
-    filters.stashWallOnly ||
-    filters.dogtownVendorOnly ||
-    filters.hasNoteOnly;
+    filters.missableOnly !== 'off' ||
+    filters.choiceLockedOnly !== 'off' ||
+    filters.phantomLibertyOnly !== 'off' ||
+    filters.stashWallOnly !== 'off' ||
+    filters.dogtownVendorOnly !== 'off' ||
+    filters.blockedOnly !== 'off' ||
+    filters.hasNoteOnly !== 'off';
 
   const wallTotal = items.filter((i) => i.stashWall).length;
   const wallDone = items.filter((i) => i.stashWall && entries[i.id]?.collected).length;
@@ -176,7 +179,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       <div>
-        <div className="sidebar-section-label">Filters</div>
+        <div className="sidebar-section-label">
+          <span>Filters</span>
+          <span className="filter-hint">✓ on · ✕ cut</span>
+        </div>
         <div className="filter-group">
           <div className="status-pills" role="group" aria-label="Collected filter">
             {(
@@ -197,59 +203,53 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ))}
           </div>
 
-          <label className="check-filter">
-            <input
-              type="checkbox"
-              checked={filters.missableOnly}
-              onChange={(e) => onChangeFilters({ missableOnly: e.target.checked })}
-            />
-            <span>Missable only</span>
-          </label>
+          <TriFilterButton
+            label="Missable"
+            state={filters.missableOnly}
+            onToggle={(missableOnly) => onChangeFilters({ missableOnly })}
+            title="Items that can be permanently missed"
+          />
 
-          <label className="check-filter" title="Items that depend on a specific quest choice or route">
-            <input
-              type="checkbox"
-              checked={filters.choiceLockedOnly}
-              onChange={(e) => onChangeFilters({ choiceLockedOnly: e.target.checked })}
-            />
-            <span>Choice-locked</span>
-          </label>
+          <TriFilterButton
+            label="Choice-locked"
+            state={filters.choiceLockedOnly}
+            onToggle={(choiceLockedOnly) => onChangeFilters({ choiceLockedOnly })}
+            title="Items that depend on a specific quest choice or route"
+          />
 
-          <label className="check-filter">
-            <input
-              type="checkbox"
-              checked={filters.phantomLibertyOnly}
-              onChange={(e) => onChangeFilters({ phantomLibertyOnly: e.target.checked })}
-            />
-            <span>Phantom Liberty</span>
-          </label>
+          <TriFilterButton
+            label="Phantom Liberty"
+            state={filters.phantomLibertyOnly}
+            onToggle={(phantomLibertyOnly) => onChangeFilters({ phantomLibertyOnly })}
+            title="Phantom Liberty / Dogtown items"
+          />
 
-          <label className="check-filter">
-            <input
-              type="checkbox"
-              checked={filters.stashWallOnly}
-              onChange={(e) => onChangeFilters({ stashWallOnly: e.target.checked })}
-            />
-            <span>Stash Wall ({wallDone}/{wallTotal})</span>
-          </label>
+          <TriFilterButton
+            label={`Stash Wall (${wallDone}/${wallTotal})`}
+            state={filters.stashWallOnly}
+            onToggle={(stashWallOnly) => onChangeFilters({ stashWallOnly })}
+            title="Weapons displayed on V's apartment Stash Wall"
+          />
 
-          <label className="check-filter" title="Sold by Herold Lowe at EBM Petrochem Stadium (PL)">
-            <input
-              type="checkbox"
-              checked={filters.dogtownVendorOnly}
-              onChange={(e) => onChangeFilters({ dogtownVendorOnly: e.target.checked })}
-            />
-            <span>Dogtown Vendor (Herold)</span>
-          </label>
+          <TriFilterButton
+            label="Dogtown Vendor (Herold)"
+            state={filters.dogtownVendorOnly}
+            onToggle={(dogtownVendorOnly) => onChangeFilters({ dogtownVendorOnly })}
+            title="Sold by Herold Lowe at EBM Petrochem Stadium (PL)"
+          />
 
-          <label className="check-filter">
-            <input
-              type="checkbox"
-              checked={filters.hasNoteOnly}
-              onChange={(e) => onChangeFilters({ hasNoteOnly: e.target.checked })}
-            />
-            <span>Has a side note</span>
-          </label>
+          <TriFilterButton
+            label="Blocked on playthrough"
+            state={filters.blockedOnly}
+            onToggle={(blockedOnly) => onChangeFilters({ blockedOnly })}
+            title="Items locked out by your lifepath or recorded mission choices"
+          />
+
+          <TriFilterButton
+            label="Has a side note"
+            state={filters.hasNoteOnly}
+            onToggle={(hasNoteOnly) => onChangeFilters({ hasNoteOnly })}
+          />
 
           {hasActiveFilters && (
             <button type="button" className="clear-filters-btn" onClick={onResetFilters}>

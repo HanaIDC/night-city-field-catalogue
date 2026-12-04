@@ -671,6 +671,31 @@
           "collected": false,
           "note": "Need to buy from black market",
           "updatedAt": "2026-12-04T00:58:02.306Z"
+        },
+        "minor-job-the-ballad-of-buck-ravers": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T01:06:28.232Z"
+        },
+        "minor-job-paid-in-full": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T01:07:40.182Z"
+        },
+        "minor-job-imagine": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T01:09:39.124Z"
+        },
+        "minor-job-i-can-see-clearly-now": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T01:10:05.850Z"
+        },
+        "minor-job-beat-on-the-brat-kabuki": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T01:11:26.418Z"
         }
       },
       "perkAmbidextrous": false,

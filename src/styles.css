@@ -2812,3 +2812,127 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Tri-State Filters (Off / Include ✓ / Cut Off ✕)
+   ========================================================================== */
+.sidebar-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.filter-hint {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.tri-filter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    transform 100ms ease;
+}
+
+.tri-filter:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.tri-filter:active {
+  transform: scale(0.985);
+}
+
+.tri-box {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-recessed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    background-color 130ms ease,
+    border-color 130ms ease,
+    color 130ms ease,
+    transform 130ms ease;
+}
+
+.tri-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tri-mode {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 1px 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tri-filter.tri-include {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.tri-filter.tri-include .tri-box {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  animation: checkPop 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tri-filter.tri-include .tri-mode {
+  color: var(--accent);
+}
+
+.tri-filter.tri-exclude {
+  background: rgba(201, 107, 99, 0.1);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.tri-filter.tri-exclude .tri-box {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+  animation: checkPop 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tri-filter.tri-exclude .tri-label {
+  text-decoration: line-through;
+}
+
+.tri-filter.tri-exclude .tri-mode {
+  color: var(--danger);
+}

@@ -4,6 +4,7 @@ import { renderWithMonoCodes } from '../utils/formatText';
 import { MISSION_DECISIONS } from '../utils/branchRules';
 import { normalizeQuestTitle } from '../utils/missionLinks';
 import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
+import { TriFilterButton, matchesTriFilter, type TriFilterState } from './TriFilterButton';
 
 interface MissionsViewProps {
   missions: MissionItem[];
@@ -45,23 +46,29 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
   const [typeFilter, setTypeFilter] = useState<MissionType | 'All'>('All');
   const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
   const [sortMode, setSortMode] = useState<SortMode>('order');
-  const [plOnly, setPlOnly] = useState(false);
-  const [hasLootOnly, setHasLootOnly] = useState(false);
-  const [hasChoiceOnly, setHasChoiceOnly] = useState(false);
-  const [choiceLockedOnly, setChoiceLockedOnly] = useState(false);
-  const [hasNoteOnly, setHasNoteOnly] = useState(false);
+  const [plFilter, setPlFilter] = useState<TriFilterState>('off');
+  const [hasLootFilter, setHasLootFilter] = useState<TriFilterState>('off');
+  const [hasChoiceFilter, setHasChoiceFilter] = useState<TriFilterState>('off');
+  const [choiceLockedFilter, setChoiceLockedFilter] = useState<TriFilterState>('off');
+  const [blockedFilter, setBlockedFilter] = useState<TriFilterState>('off');
+  const [hasNoteFilter, setHasNoteFilter] = useState<TriFilterState>('off');
   const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId || null);
+
+  const resetAllMissionFilters = () => {
+    setTypeFilter('All');
+    setStatusFilter('all');
+    setPlFilter('off');
+    setHasLootFilter('off');
+    setHasChoiceFilter('off');
+    setChoiceLockedFilter('off');
+    setBlockedFilter('off');
+    setHasNoteFilter('off');
+  };
 
   useEffect(() => {
     if (!initialSelectedId) return;
     setSelectedId(initialSelectedId);
-    setTypeFilter('All');
-    setStatusFilter('all');
-    setPlOnly(false);
-    setHasLootOnly(false);
-    setHasChoiceOnly(false);
-    setChoiceLockedOnly(false);
-    setHasNoteOnly(false);
+    resetAllMissionFilters();
     window.setTimeout(() => {
       const el = document.querySelector(`[data-mission-id="${CSS.escape(initialSelectedId)}"]`);
       el?.scrollIntoView({ block: 'center' });
@@ -77,13 +84,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
 
   const jumpToMission = (id: string) => {
     setSelectedId(id);
-    setTypeFilter('All');
-    setStatusFilter('all');
-    setPlOnly(false);
-    setHasLootOnly(false);
-    setHasChoiceOnly(false);
-    setChoiceLockedOnly(false);
-    setHasNoteOnly(false);
+    resetAllMissionFilters();
     window.setTimeout(() => {
       const el = document.querySelector(`[data-mission-id="${CSS.escape(id)}"]`);
       el?.scrollIntoView({ block: 'center' });
@@ -166,11 +167,12 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
       const note = e?.note || '';
       if (statusFilter === 'done' && !done) return false;
       if (statusFilter === 'left' && done) return false;
-      if (plOnly && !m.phantomLiberty) return false;
-      if (hasLootOnly && !(itemsByMissionId[m.id]?.length > 0)) return false;
-      if (hasChoiceOnly && !m.choiceWarning) return false;
-      if (choiceLockedOnly && !m.choiceLocked) return false;
-      if (hasNoteOnly && note.trim().length === 0) return false;
+      if (!matchesTriFilter(plFilter, Boolean(m.phantomLiberty))) return false;
+      if (!matchesTriFilter(hasLootFilter, (itemsByMissionId[m.id]?.length || 0) > 0)) return false;
+      if (!matchesTriFilter(hasChoiceFilter, Boolean(m.choiceWarning))) return false;
+      if (!matchesTriFilter(choiceLockedFilter, Boolean(m.choiceLocked))) return false;
+      if (!matchesTriFilter(blockedFilter, Boolean(blockedMissionsByNorm[normalizeQuestTitle(m.name)]))) return false;
+      if (!matchesTriFilter(hasNoteFilter, note.trim().length > 0)) return false;
       if (q) {
         const linkedNames = (itemsByMissionId[m.id] || []).map((i) => i.name.toLowerCase()).join(' ');
         const hit =
@@ -185,7 +187,17 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
       }
       return true;
     });
-  }, [choiceLockedOnly, entries, hasChoiceOnly, hasLootOnly, hasNoteOnly, itemsByMissionId, missions, plOnly, searchQuery, statusFilter, typeFilter]);
+  }, [blockedFilter, blockedMissionsByNorm, choiceLockedFilter, entries, hasChoiceFilter, hasLootFilter, hasNoteFilter, itemsByMissionId, missions, plFilter, searchQuery, statusFilter, typeFilter]);
+
+  const hasActiveMissionFilters =
+    typeFilter !== 'All' ||
+    statusFilter !== 'all' ||
+    plFilter !== 'off' ||
+    hasLootFilter !== 'off' ||
+    hasChoiceFilter !== 'off' ||
+    choiceLockedFilter !== 'off' ||
+    blockedFilter !== 'off' ||
+    hasNoteFilter !== 'off';
 
   const sortedFiltered = useMemo(() => {
     const arr = [...filtered];
@@ -264,7 +276,10 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
         </div>
 
         <div>
-          <div className="sidebar-section-label">Filters</div>
+          <div className="sidebar-section-label">
+            <span>Filters</span>
+            <span className="filter-hint">✓ on · ✕ cut</span>
+          </div>
           <div className="filter-group">
             <div className="status-pills" role="group" aria-label="Mission status filter">
               {(
@@ -285,53 +300,52 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
               ))}
             </div>
 
-            <label className="check-filter">
-              <input
-                type="checkbox"
-                checked={plOnly}
-                onChange={(e) => setPlOnly(e.target.checked)}
-              />
-              <span>Phantom Liberty</span>
-            </label>
+            <TriFilterButton
+              label="Phantom Liberty"
+              state={plFilter}
+              onToggle={setPlFilter}
+              title="Phantom Liberty / Dogtown missions"
+            />
 
-            <label className="check-filter">
-              <input
-                type="checkbox"
-                checked={hasLootOnly}
-                onChange={(e) => setHasLootOnly(e.target.checked)}
-              />
-              <span>Has collectibles</span>
-            </label>
+            <TriFilterButton
+              label="Has collectibles"
+              state={hasLootFilter}
+              onToggle={setHasLootFilter}
+              title="Missions with linked weapons, vehicles, or outfits"
+            />
 
-            <label className="check-filter">
-              <input
-                type="checkbox"
-                checked={hasChoiceOnly}
-                onChange={(e) => setHasChoiceOnly(e.target.checked)}
-              />
-              <span>Choice-locked loot</span>
-            </label>
+            <TriFilterButton
+              label="Choice-locked loot"
+              state={hasChoiceFilter}
+              onToggle={setHasChoiceFilter}
+              title="Missions where your choices can lock out loot"
+            />
 
-            <label
-              className="check-filter"
+            <TriFilterButton
+              label="2nd / Choice-gated"
+              state={choiceLockedFilter}
+              onToggle={setChoiceLockedFilter}
               title="2nd / follow-up missions unlocked only by a specific prior choice or lifepath"
-            >
-              <input
-                type="checkbox"
-                checked={choiceLockedOnly}
-                onChange={(e) => setChoiceLockedOnly(e.target.checked)}
-              />
-              <span>2nd / Choice-gated</span>
-            </label>
+            />
 
-            <label className="check-filter">
-              <input
-                type="checkbox"
-                checked={hasNoteOnly}
-                onChange={(e) => setHasNoteOnly(e.target.checked)}
-              />
-              <span>Has a side note</span>
-            </label>
+            <TriFilterButton
+              label="Blocked on playthrough"
+              state={blockedFilter}
+              onToggle={setBlockedFilter}
+              title="Missions blocked by your lifepath or recorded choices"
+            />
+
+            <TriFilterButton
+              label="Has a side note"
+              state={hasNoteFilter}
+              onToggle={setHasNoteFilter}
+            />
+
+            {hasActiveMissionFilters && (
+              <button type="button" className="clear-filters-btn" onClick={resetAllMissionFilters}>
+                Clear filters
+              </button>
+            )}
           </div>
         </div>
       </aside>

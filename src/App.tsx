@@ -24,6 +24,7 @@ import { MapView } from './components/MapView';
 import { Inspector } from './components/Inspector';
 import { buildMissionLinkIndex } from './utils/missionLinks';
 import { computeBlockedState } from './utils/branchRules';
+import { matchesTriFilter } from './components/TriFilterButton';
 import {
   ArchiveIcon,
   CloseIcon,
@@ -41,12 +42,21 @@ const DEFAULT_FILTERS: FilterState = {
   category: 'All',
   subType: '',
   collectedStatus: 'all',
-  missableOnly: false,
-  choiceLockedOnly: false,
-  phantomLibertyOnly: false,
-  stashWallOnly: false,
-  dogtownVendorOnly: false,
-  hasNoteOnly: false
+  missableOnly: 'off',
+  choiceLockedOnly: 'off',
+  phantomLibertyOnly: 'off',
+  stashWallOnly: 'off',
+  dogtownVendorOnly: 'off',
+  blockedOnly: 'off',
+  hasNoteOnly: 'off'
+};
+
+const RARITY_RANK: Record<string, number> = {
+  Legendary: 5,
+  Epic: 4,
+  Rare: 3,
+  Uncommon: 2,
+  Common: 1
 };
 
 const EMPTY_ENTRY: UserEntry = { collected: false, note: '', picture: '' };
@@ -225,12 +235,13 @@ export const App: React.FC = () => {
 
       if (filters.collectedStatus === 'collected' && !collected) return false;
       if (filters.collectedStatus === 'uncollected' && collected) return false;
-      if (filters.missableOnly && !item.missable) return false;
-      if (filters.choiceLockedOnly && item.acquisitionType !== 'choice') return false;
-      if (filters.phantomLibertyOnly && !item.phantomLiberty) return false;
-      if (filters.stashWallOnly && !item.stashWall) return false;
-      if (filters.dogtownVendorOnly && !item.dogtownVendorAvailable) return false;
-      if (filters.hasNoteOnly && note.trim().length === 0) return false;
+      if (!matchesTriFilter(filters.missableOnly, Boolean(item.missable))) return false;
+      if (!matchesTriFilter(filters.choiceLockedOnly, item.acquisitionType === 'choice')) return false;
+      if (!matchesTriFilter(filters.phantomLibertyOnly, Boolean(item.phantomLiberty))) return false;
+      if (!matchesTriFilter(filters.stashWallOnly, Boolean(item.stashWall))) return false;
+      if (!matchesTriFilter(filters.dogtownVendorOnly, Boolean(item.dogtownVendorAvailable))) return false;
+      if (!matchesTriFilter(filters.blockedOnly, Boolean(blockedState.blockedItemsById[item.id]))) return false;
+      if (!matchesTriFilter(filters.hasNoteOnly, note.trim().length > 0)) return false;
 
       if (q) {
         const matchName = item.name.toLowerCase().includes(q);
@@ -241,12 +252,17 @@ export const App: React.FC = () => {
 
       return true;
     });
-  }, [catalogue, entries, filters, searchQuery]);
+  }, [blockedState.blockedItemsById, catalogue, entries, filters, searchQuery]);
 
   const sortedFilteredItems = useMemo(() => {
     const arr = [...filteredItems];
-    if (catalogueSort === 'az') arr.sort((a, b) => a.name.localeCompare(b.name));
-    else if (catalogueSort === 'za') arr.sort((a, b) => b.name.localeCompare(a.name));
+    if (catalogueSort === 'order') {
+      arr.sort((a, b) => (RARITY_RANK[b.rarity || ''] || 0) - (RARITY_RANK[a.rarity || ''] || 0));
+    } else if (catalogueSort === 'az') {
+      arr.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (catalogueSort === 'za') {
+      arr.sort((a, b) => b.name.localeCompare(a.name));
+    }
     return arr;
   }, [catalogueSort, filteredItems]);
 
