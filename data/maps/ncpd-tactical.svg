@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600">
+  <defs>
+    <pattern id="gridMinor" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1b2c3f" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+    <pattern id="gridMajor" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#gridMinor)"/>
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#28425e" stroke-width="1.2" opacity="0.8"/>
+    </pattern>
+    <pattern id="dogtownHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#b96760" stroke-width="2" opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <!-- Ocean / Bay Background -->
+  <rect width="1600" height="1600" fill="#0c1520"/>
+  <rect width="1600" height="1600" fill="url(#gridMajor)"/>
+
+  <!-- Badlands Landmass (North, East, South) -->
+  <path d="M 420 40 L 1560 40 L 1560 1560 L 300 1560 L 340 1320 L 420 1240 L 560 1160 L 620 980 L 660 800 L 720 620 L 680 420 L 600 220 Z"
+        fill="#131e2b" stroke="#2d4763" stroke-width="2"/>
+
+  <!-- Watson Peninsula (North-West) -->
+  <path d="M 380 140 L 610 120 L 760 220 L 780 390 L 720 530 L 560 555 L 430 500 L 350 380 L 340 240 Z"
+        fill="#172738" stroke="#4f8bc9" stroke-width="2.2"/>
+  <!-- Watson Sub-district Dividers -->
+  <path d="M 355 320 L 770 305 M 560 308 L 575 552" fill="none" stroke="#365c85" stroke-width="1.2" stroke-dasharray="6 5"/>
+
+  <!-- Morro Rock (West Island) -->
+  <path d="M 110 560 L 245 535 L 295 620 L 250 720 L 135 700 L 95 630 Z"
+        fill="#152230" stroke="#355575" stroke-width="1.8"/>
+
+  <!-- City Center Island (Central) -->
+  <path d="M 465 595 L 675 580 L 725 680 L 685 805 L 520 820 L 440 735 L 435 645 Z"
+        fill="#1b2b3d" stroke="#5da0e0" stroke-width="2.4"/>
+  <!-- City Center Divider (Downtown vs Corpo Plaza) -->
+  <path d="M 450 695 L 718 690" fill="none" stroke="#3c6694" stroke-width="1.2" stroke-dasharray="6 5"/>
+
+  <!-- Westbrook (East of City Center & Watson) -->
+  <path d="M 760 395 L 980 355 L 1165 445 L 1150 650 L 975 760 L 745 765 L 710 615 Z"
+        fill="#172836" stroke="#4ea396" stroke-width="2.2"/>
+  <!-- Westbrook Sub-district Dividers (Japantown / Charter Hill / North Oak) -->
+  <path d="M 920 368 L 935 760 M 735 585 L 932 585" fill="none" stroke="#336e66" stroke-width="1.2" stroke-dasharray="6 5"/>
+
+  <!-- Heywood (South of City Center) -->
+  <path d="M 445 840 L 735 830 L 775 965 L 715 1075 L 485 1055 L 420 945 Z"
+        fill="#1b2734" stroke="#c99b44" stroke-width="2.2"/>
+  <!-- Heywood Sub-district Dividers (Wellsprings / The Glen / Vista del Rey) -->
+  <path d="M 555 835 L 545 1058 M 660 832 L 665 1070" fill="none" stroke="#806530" stroke-width="1.2" stroke-dasharray="6 5"/>
+
+  <!-- Santo Domingo (South-East) -->
+  <path d="M 760 795 L 1065 770 L 1165 925 L 1110 1145 L 820 1150 L 740 1030 Z"
+        fill="#1a2430" stroke="#d48448" stroke-width="2.2"/>
+  <!-- Santo Domingo Divider (Arroyo vs Rancho Coronado) -->
+  <path d="M 762 965 L 1148 955" fill="none" stroke="#8a5630" stroke-width="1.2" stroke-dasharray="6 5"/>
+
+  <!-- Pacifica (South-West Coast) -->
+  <path d="M 305 1020 L 470 1075 L 645 1095 L 675 1275 L 495 1335 L 330 1245 L 280 1125 Z"
+        fill="#1a2231" stroke="#8c74c9" stroke-width="2.2"/>
+
+  <!-- Dogtown (Walled Combat Zone inside Pacifica — Phantom Liberty) -->
+  <path d="M 455 1135 L 635 1120 L 655 1255 L 495 1295 L 445 1215 Z"
+        fill="url(#dogtownHatch)" stroke="#c96b63" stroke-width="2.6" stroke-dasharray="10 4"/>
+
+  <!-- Major Bridges & Highway Arteries -->
+  <g fill="none" stroke="#476c91" stroke-width="3" opacity="0.72" stroke-linecap="round">
+    <!-- Bridges -->
+    <path d="M 530 552 L 535 594"/>
+    <path d="M 650 540 L 645 585"/>
+    <path d="M 285 635 L 438 665"/>
+    <path d="M 705 640 L 755 645"/>
+    <path d="M 565 818 L 565 842"/>
+    <path d="M 675 805 L 690 835"/>
+    <!-- North-South & Badlands Highways -->
+    <path d="M 510 140 L 545 310 L 560 555"/>
+    <path d="M 755 260 L 965 390 L 1220 420 L 1460 320"/>
+    <path d="M 1065 770 L 1320 820 L 1520 960"/>
+    <path d="M 880 1150 L 930 1360 L 1180 1500"/>
+    <path d="M 675 1265 L 630 1450 L 460 1530"/>
+  </g>
+
+  <!-- NCPD Sector Grid Labels (A-H, 1-8) -->
+  <g font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#4f7aa6" opacity="0.85">
+    <text x="95" y="28">A</text><text x="295" y="28">B</text><text x="495" y="28">C</text><text x="695" y="28">D</text>
+    <text x="895" y="28">E</text><text x="1095" y="28">F</text><text x="1295" y="28">G</text><text x="1495" y="28">H</text>
+    <text x="14" y="108">1</text><text x="14" y="308">2</text><text x="14" y="508">3</text><text x="14" y="708">4</text>
+    <text x="14" y="908">5</text><text x="14" y="1108">6</text><text x="14" y="1308">7</text><text x="14" y="1508">8</text>
+  </g>
+
+  <!-- District & Sub-District Typography -->
+  <g font-family="Consolas, monospace" text-anchor="middle" pointer-events="none">
+    <!-- Watson -->
+    <text x="560" y="205" font-size="28" font-weight="700" fill="#7cb8f2" letter-spacing="4">WATSON</text>
+    <text x="520" y="255" font-size="15" fill="#6b96c2">NORTHSIDE</text>
+    <text x="460" y="420" font-size="15" fill="#6b96c2">LITTLE CHINA</text>
+    <text x="665" y="415" font-size="15" fill="#6b96c2">KABUKI</text>
+
+    <!-- Morro Rock -->
+    <text x="195" y="635" font-size="14" font-weight="700" fill="#5e81a3" letter-spacing="2">MORRO ROCK</text>
+
+    <!-- City Center -->
+    <text x="575" y="645" font-size="22" font-weight="700" fill="#8cc4fa" letter-spacing="3">CITY CENTER</text>
+    <text x="575" y="672" font-size="13" fill="#6d9ac7">DOWNTOWN</text>
+    <text x="580" y="758" font-size="13" fill="#6d9ac7">CORPO PLAZA</text>
+
+    <!-- Westbrook -->
+    <text x="955" y="425" font-size="26" font-weight="700" fill="#6cc4b7" letter-spacing="4">WESTBROOK</text>
+    <text x="830" y="510" font-size="15" fill="#5aa196">JAPANTOWN</text>
+    <text x="835" y="685" font-size="15" fill="#5aa196">CHARTER HILL</text>
+    <text x="1045" y="565" font-size="15" fill="#5aa196">NORTH OAK</text>
+
+    <!-- Heywood -->
+    <text x="595" y="905" font-size="24" font-weight="700" fill="#dfb35c" letter-spacing="4">HEYWOOD</text>
+    <text x="488" y="965" font-size="13" fill="#b39049">WELLSPRINGS</text>
+    <text x="605" y="985" font-size="13" fill="#b39049">THE GLEN</text>
+    <text x="712" y="965" font-size="13" fill="#b39049">VISTA DEL REY</text>
+
+    <!-- Santo Domingo -->
+    <text x="955" y="845" font-size="24" font-weight="700" fill="#e59c65" letter-spacing="3">SANTO DOMINGO</text>
+    <text x="935" y="905" font-size="15" fill="#b87d51">ARROYO</text>
+    <text x="950" y="1065" font-size="15" fill="#b87d51">RANCHO CORONADO</text>
+
+    <!-- Pacifica & Dogtown -->
+    <text x="382" y="1145" font-size="23" font-weight="700" fill="#ab96e0" letter-spacing="3">PACIFICA</text>
+    <text x="372" y="1215" font-size="13" fill="#8877b5">COASTVIEW</text>
+    <text x="550" y="1205" font-size="20" font-weight="700" fill="#e0847c" letter-spacing="3">DOGTOWN</text>
+    <text x="550" y="1230" font-size="12" fill="#c96b63">COMBAT ZONE (PL)</text>
+
+    <!-- Badlands -->
+    <text x="1340" y="210" font-size="26" font-weight="700" fill="#7c98b5" letter-spacing="5">BADLANDS</text>
+    <text x="1340" y="242" font-size="14" fill="#5e7994">NORTH BADLANDS / OIL FIELDS</text>
+    <text x="1365" y="610" font-size="15" fill="#5e7994">ROCKY RIDGE / RED PEAKS</text>
+    <text x="1310" y="1150" font-size="15" fill="#5e7994">JACKSON PLAINS</text>
+    <text x="740" y="1435" font-size="15" fill="#5e7994">BIOTECHNICA FLATS / SOUTH BADLANDS</text>
+  </g>
+
+  <!-- NCPD Terminal Watermark Header -->
+  <g font-family="Consolas, monospace" fill="#4f7aa6">
+    <rect x="42" y="1475" width="380" height="82" rx="3" fill="#0d1826" stroke="#2e4d6e" stroke-width="1.5"/>
+    <text x="60" y="1504" font-size="16" font-weight="700" fill="#7cb8f2" letter-spacing="2">NCPD DISPATCH // TACTICAL GRID</text>
+    <text x="60" y="1526" font-size="12" fill="#6b96c2">STANDALONE SCANNER HUSTLE SECTOR MAP</text>
+    <text x="60" y="1545" font-size="11" fill="#4f7aa6">DISTRICTS · SUB-DISTRICTS · ORGANIZED CRIME · ICA</text>
+  </g>
+</svg>

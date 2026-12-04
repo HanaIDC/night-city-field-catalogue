@@ -7,6 +7,7 @@ import type {
   Lifepath,
   MapData,
   MissionsData,
+  NcpdScansData,
   PlaythroughProfile,
   SortMode,
   UserEntry,
@@ -21,6 +22,7 @@ import { EasterEggsView } from './components/EasterEggsView';
 import { CyberwareView } from './components/CyberwareView';
 import { ProfilePicker } from './components/ProfilePicker';
 import { MapView } from './components/MapView';
+import { NcpdView } from './components/NcpdView';
 import { Inspector } from './components/Inspector';
 import { buildMissionLinkIndex } from './utils/missionLinks';
 import { computeBlockedState } from './utils/branchRules';
@@ -90,6 +92,14 @@ export const App: React.FC = () => {
     mapHeight: 3010,
     pins: []
   });
+  const [ncpdData, setNcpdData] = useState<NcpdScansData>({
+    schemaVersion: 1,
+    title: 'NCPD Scanner Hustles',
+    mapImage: 'ncpd-tactical.svg',
+    mapWidth: 1600,
+    mapHeight: 1600,
+    scans: []
+  });
   const [focusedPinId, setFocusedPinId] = useState<string | null>(null);
   const [focusedEggId, setFocusedEggId] = useState<string | null>(null);
   const [focusedMissionId, setFocusedMissionId] = useState<string | null>(null);
@@ -102,7 +112,7 @@ export const App: React.FC = () => {
   });
 
   const [activeTab, setActiveTab] = useState<
-    'catalogue' | 'missable' | 'missions' | 'easter-eggs' | 'chrome' | 'map'
+    'catalogue' | 'missable' | 'missions' | 'easter-eggs' | 'chrome' | 'map' | 'ncpd'
   >('catalogue');
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
@@ -129,6 +139,7 @@ export const App: React.FC = () => {
     if (data.easterEggs) setEasterEggsData(data.easterEggs);
     if (data.cyberware) setCyberwareData(data.cyberware);
     if (data.mapData) setMapData(data.mapData);
+    if (data.ncpdScans) setNcpdData(data.ncpdScans);
     setProfiles(data.userState.profiles || {});
     setActiveProfileId(data.userState.activeProfileId || 'playthrough-1');
     const ask = data.userState.askProfileOnStartup !== false;
@@ -433,7 +444,8 @@ export const App: React.FC = () => {
           '3': 'missions',
           '4': 'easter-eggs',
           '5': 'chrome',
-          '6': 'map'
+          '6': 'map',
+          '7': 'ncpd'
         };
         if (tabByKey[e.key]) {
           e.preventDefault();
@@ -626,6 +638,13 @@ export const App: React.FC = () => {
           >
             Map
           </button>
+          <button
+            type="button"
+            className={`nav-tab${activeTab === 'ncpd' ? ' active' : ''}`}
+            onClick={() => setActiveTab('ncpd')}
+          >
+            NCPD
+          </button>
         </nav>
 
         <div className="search-wrap">
@@ -764,7 +783,25 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {activeTab === 'map' ? (
+      {activeTab === 'ncpd' ? (
+        <NcpdView
+          ncpdData={ncpdData}
+          itemsById={itemsById}
+          entries={entries}
+          searchQuery={searchQuery}
+          onToggleDone={handleToggleCollected}
+          onSaveNote={handleSaveNote}
+          onUpdateScan={async (scanId, patch) => {
+            const updated = await window.trackerAPI.updateNcpdScan(scanId, patch);
+            setNcpdData((prev) => ({
+              ...prev,
+              scans: prev.scans.map((s) => (s.id === scanId ? updated : s))
+            }));
+            showToast('NCPD pin position saved.');
+          }}
+          onOpenCatalogueItem={jumpToCatalogueItem}
+        />
+      ) : activeTab === 'map' ? (
         <MapView
           mapData={mapData}
           entries={entries}

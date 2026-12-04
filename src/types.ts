@@ -222,12 +222,43 @@ export interface UserState {
   entries: Record<string, UserEntry>;
 }
 
+export type NcpdScanType =
+  | 'Organized Crime'
+  | 'Increased Criminal Activity'
+  | 'Reported Crime'
+  | 'Assault in Progress';
+
+export interface NcpdScanItem {
+  id: string;
+  name: string;
+  type: NcpdScanType;
+  district: string;
+  subDistrict: string;
+  location: string;
+  trophy: string;
+  phantomLiberty: boolean;
+  reward: string;
+  linkedItemId?: string;
+  x: number;
+  y: number;
+}
+
+export interface NcpdScansData {
+  schemaVersion: number;
+  title: string;
+  mapImage: string;
+  mapWidth: number;
+  mapHeight: number;
+  scans: NcpdScanItem[];
+}
+
 export interface TrackerAPI {
   load: () => Promise<{
     catalogue: Catalogue;
     missions: MissionsData;
     easterEggs: EasterEggsData;
     mapData: MapData;
+    ncpdScans: NcpdScansData;
     cyberware: CyberwareData;
     userState: UserState;
     dataDir: string;
@@ -282,6 +313,7 @@ export interface TrackerAPI {
     pinId: string,
     patch: Partial<Pick<MapPin, 'x' | 'y' | 'xInGame' | 'yInGame'>>
   ) => Promise<MapPin>;
+  updateNcpdScan: (scanId: string, patch: { x?: number; y?: number }) => Promise<NcpdScanItem>;
   getPathForFile: (file: File) => string;
 }
 

@@ -1,0 +1,669 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type { CatalogueItem, NcpdScanItem, NcpdScansData, NcpdScanType, UserEntry } from '../types';
+import { CheckIcon, CloseIcon } from './Icons';
+import { TriFilterButton, matchesTriFilter, type TriFilterState } from './TriFilterButton';
+
+interface NcpdViewProps {
+  ncpdData: NcpdScansData;
+  itemsById: Record<string, CatalogueItem>;
+  entries: Record<string, UserEntry>;
+  searchQuery: string;
+  onToggleDone: (id: string) => void;
+  onSaveNote: (id: string, note: string) => void;
+  onUpdateScan: (scanId: string, patch: { x: number; y: number }) => Promise<void>;
+  onOpenCatalogueItem: (itemId: string) => void;
+}
+
+const EMPTY_ENTRY: UserEntry = { collected: false, note: '', picture: '' };
+
+const DISTRICTS = [
+  'Watson',
+  'Westbrook',
+  'City Center',
+  'Heywood',
+  'Santo Domingo',
+  'Pacifica',
+  'Dogtown',
+  'Badlands'
+];
+
+const DISTRICT_FOCUS: Record<string, { x: number; y: number; zoom: number }> = {
+  Watson: { x: 35, y: 22, zoom: 2.3 },
+  Westbrook: { x: 58, y: 36, zoom: 2.3 },
+  'City Center': { x: 36, y: 44, zoom: 2.8 },
+  Heywood: { x: 37, y: 60, zoom: 2.6 },
+  'Santo Domingo': { x: 58, y: 60, zoom: 2.3 },
+  Pacifica: { x: 24, y: 74, zoom: 2.7 },
+  Dogtown: { x: 35, y: 75, zoom: 3.1 },
+  Badlands: { x: 78, y: 52, zoom: 1.6 }
+};
+
+function getScanBadge(type: NcpdScanType): string {
+  if (type === 'Organized Crime') return 'O';
+  if (type === 'Increased Criminal Activity') return 'I';
+  if (type === 'Reported Crime') return 'R';
+  return 'A';
+}
+
+function getScanPinClass(type: NcpdScanType): string {
+  if (type === 'Organized Crime') return 'ncpd-pin-org';
+  if (type === 'Increased Criminal Activity') return 'ncpd-pin-ica';
+  if (type === 'Reported Crime') return 'ncpd-pin-rep';
+  return 'ncpd-pin-assault';
+}
+
+export const NcpdView: React.FC<NcpdViewProps> = ({
+  ncpdData,
+  itemsById,
+  entries,
+  searchQuery,
+  onToggleDone,
+  onSaveNote,
+  onUpdateScan,
+  onOpenCatalogueItem
+}) => {
+  const [districtFilter, setDistrictFilter] = useState<string>('All');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
+  const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
+  const [orgFilter, setOrgFilter] = useState<TriFilterState>('off');
+  const [icaFilter, setIcaFilter] = useState<TriFilterState>('off');
+  const [repFilter, setRepFilter] = useState<TriFilterState>('off');
+  const [assaultFilter, setAssaultFilter] = useState<TriFilterState>('off');
+  const [iconicFilter, setIconicFilter] = useState<TriFilterState>('off');
+  const [plFilter, setPlFilter] = useState<TriFilterState>('off');
+
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [moveMode, setMoveMode] = useState(false);
+
+  const [scale, setScale] = useState(1.1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const dragStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const [noteDraft, setNoteDraft] = useState('');
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const timerRef = useRef<number | null>(null);
+
+  const scans = ncpdData.scans || [];
+  const totalCount = scans.length;
+  const totalDone = scans.filter((s) => entries[s.id]?.collected).length;
+  const pct = totalCount > 0 ? Math.round((totalDone / totalCount) * 100) : 0;
+
+  const districtCounts = useMemo(() => {
+    return DISTRICTS.map((d) => {
+      const list = scans.filter((s) => s.district === d);
+      const done = list.filter((s) => entries[s.id]?.collected).length;
+      const trophy = list[0]?.trophy || '';
+      return { district: d, done, total: list.length, trophy };
+    }).filter((x) => x.total > 0);
+  }, [entries, scans]);
+
+  const filteredScans = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return scans.filter((s) => {
+      if (districtFilter !== 'All' && s.district !== districtFilter) return false;
+      const done = Boolean(entries[s.id]?.collected);
+      if (statusFilter === 'done' && !done) return false;
+      if (statusFilter === 'left' && done) return false;
+
+      if (!matchesTriFilter(orgFilter, s.type === 'Organized Crime')) return false;
+      if (!matchesTriFilter(icaFilter, s.type === 'Increased Criminal Activity')) return false;
+      if (!matchesTriFilter(repFilter, s.type === 'Reported Crime')) return false;
+      if (!matchesTriFilter(assaultFilter, s.type === 'Assault in Progress')) return false;
+      if (!matchesTriFilter(iconicFilter, Boolean(s.linkedItemId))) return false;
+      if (!matchesTriFilter(plFilter, Boolean(s.phantomLiberty))) return false;
+
+      if (q) {
+        const linked = s.linkedItemId ? itemsById[s.linkedItemId]?.name || '' : '';
+        const hay = `${s.name} ${s.type} ${s.district} ${s.subDistrict} ${s.location} ${s.reward} ${s.trophy} ${linked}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [
+    assaultFilter,
+    districtFilter,
+    entries,
+    icaFilter,
+    iconicFilter,
+    itemsById,
+    orgFilter,
+    plFilter,
+    repFilter,
+    scans,
+    searchQuery,
+    statusFilter
+  ]);
+
+  const hasActiveFilters =
+    districtFilter !== 'All' ||
+    statusFilter !== 'all' ||
+    orgFilter !== 'off' ||
+    icaFilter !== 'off' ||
+    repFilter !== 'off' ||
+    assaultFilter !== 'off' ||
+    iconicFilter !== 'off' ||
+    plFilter !== 'off';
+
+  const resetFilters = () => {
+    setDistrictFilter('All');
+    setStatusFilter('all');
+    setOrgFilter('off');
+    setIcaFilter('off');
+    setRepFilter('off');
+    setAssaultFilter('off');
+    setIconicFilter('off');
+    setPlFilter('off');
+    setScale(1.1);
+    setPan({ x: 0, y: 0 });
+  };
+
+  const selectedScan = useMemo(
+    () => (selectedId ? scans.find((s) => s.id === selectedId) || null : null),
+    [scans, selectedId]
+  );
+  const selectedEntry = selectedScan ? entries[selectedScan.id] || EMPTY_ENTRY : EMPTY_ENTRY;
+
+  useEffect(() => {
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setNoteDraft(selectedEntry.note || '');
+    setSaveState('idle');
+  }, [selectedScan?.id, selectedEntry.note]);
+
+  const handleNoteChange = (val: string) => {
+    if (!selectedScan) return;
+    setNoteDraft(val);
+    setSaveState('saving');
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    const id = selectedScan.id;
+    timerRef.current = window.setTimeout(async () => {
+      timerRef.current = null;
+      await onSaveNote(id, val);
+      setSaveState('saved');
+    }, 250);
+  };
+
+  const centerOnCoords = (xPct: number, yPct: number, targetScale = 2.4) => {
+    const vp = viewportRef.current;
+    const st = stageRef.current;
+    if (!vp || !st) return;
+    const baseW = st.offsetWidth;
+    const baseH = st.offsetHeight;
+    const dx = (0.5 - xPct / 100) * baseW * targetScale;
+    const dy = (0.5 - yPct / 100) * baseH * targetScale;
+    setScale(targetScale);
+    setPan({ x: dx, y: dy });
+  };
+
+  const handleSelectDistrict = (d: string) => {
+    setDistrictFilter(d);
+    if (d === 'All') {
+      setScale(1.1);
+      setPan({ x: 0, y: 0 });
+    } else if (DISTRICT_FOCUS[d]) {
+      const f = DISTRICT_FOCUS[d];
+      centerOnCoords(f.x, f.y, f.zoom);
+    }
+  };
+
+  const handleWheel = (e: React.WheelEvent) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+    setScale((s) => Math.max(0.85, Math.min(5, s * factor)));
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0 || moveMode) return;
+    setDragging(true);
+    dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!dragging) return;
+    setPan({
+      x: dragStartRef.current.panX + (e.clientX - dragStartRef.current.x),
+      y: dragStartRef.current.panY + (e.clientY - dragStartRef.current.y)
+    });
+  };
+
+  const handleMouseUp = () => setDragging(false);
+
+  const groupedByDistrict = useMemo(() => {
+    const map = new Map<string, NcpdScanItem[]>();
+    for (const s of filteredScans) {
+      if (!map.has(s.district)) map.set(s.district, []);
+      map.get(s.district)!.push(s);
+    }
+    return Array.from(map.entries());
+  }, [filteredScans]);
+
+  return (
+    <div className="workspace" style={{ flex: 1 }}>
+      <aside className="sidebar" aria-label="NCPD scanner districts and filters">
+        <div>
+          <div className="sidebar-section-label">NCPD Dispatch</div>
+          <div className="progress-box">
+            <div className="progress-row">
+              <span className="progress-big">
+                {totalDone} / {totalCount}
+              </span>
+              <span className="progress-pct">{pct}%</span>
+            </div>
+            <div className="progress-track">
+              <div className="progress-fill" style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div className="sidebar-section-label">Districts</div>
+          <div className="cat-list">
+            <button
+              type="button"
+              className={`cat-btn${districtFilter === 'All' ? ' active' : ''}`}
+              onClick={() => handleSelectDistrict('All')}
+            >
+              <span>All Districts</span>
+              <span className="cat-count">
+                {totalDone}/{totalCount}
+              </span>
+            </button>
+            {districtCounts.map((dc) => (
+              <button
+                key={dc.district}
+                type="button"
+                className={`cat-btn${districtFilter === dc.district ? ' active' : ''}`}
+                onClick={() => handleSelectDistrict(dc.district)}
+                title={dc.trophy ? `Trophy: ${dc.trophy}` : dc.district}
+              >
+                <span>{dc.district}</span>
+                <span className="cat-count">
+                  {dc.done}/{dc.total}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="sidebar-section-label">
+            <span>Filters</span>
+            <span className="filter-hint">✓ on · ✕ cut</span>
+          </div>
+          <div className="filter-group">
+            <div className="status-pills" role="group" aria-label="NCPD completion filter">
+              {(
+                [
+                  ['all', 'All'],
+                  ['left', 'Left'],
+                  ['done', 'Done']
+                ] as const
+              ).map(([val, label]) => (
+                <button
+                  key={val}
+                  type="button"
+                  className={`status-pill${statusFilter === val ? ' active' : ''}`}
+                  onClick={() => setStatusFilter(val)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <TriFilterButton
+              label="Organized Crime (O)"
+              state={orgFilter}
+              onToggle={setOrgFilter}
+              title="Suspected Organized Crime Activity bosses (drop Iconic weapon crafting specs)"
+            />
+            <TriFilterButton
+              label="Increased Criminal (I)"
+              state={icaFilter}
+              onToggle={setIcaFilter}
+              title="Phantom Liberty Dogtown boss encounters"
+            />
+            <TriFilterButton
+              label="Reported Crime (R)"
+              state={repFilter}
+              onToggle={setRepFilter}
+              title="Multi-step NCPD stash hunts"
+            />
+            <TriFilterButton
+              label="Assault in Progress (A)"
+              state={assaultFilter}
+              onToggle={setAssaultFilter}
+              title="Street-level NCPD scanner hustles"
+            />
+            <TriFilterButton
+              label="Iconic Weapon Drop"
+              state={iconicFilter}
+              onToggle={setIconicFilter}
+              title="Encounters with guaranteed Iconic weapon rewards"
+            />
+            <TriFilterButton
+              label="Phantom Liberty"
+              state={plFilter}
+              onToggle={setPlFilter}
+              title="Dogtown / Phantom Liberty NCPD encounters"
+            />
+
+            {hasActiveFilters && (
+              <button type="button" className="clear-filters-btn" onClick={resetFilters}>
+                Clear filters
+              </button>
+            )}
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <div className="main-header">
+          <div className="main-title">
+            <span>
+              NCPD Tactical Dispatch
+              {districtFilter !== 'All' ? ` — ${districtFilter}` : ' — Standalone Sector Map'}
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            {viewMode === 'map' && (
+              <button
+                type="button"
+                className={`tool-btn${moveMode ? ' active' : ''}`}
+                onClick={() => setMoveMode((m) => !m)}
+                disabled={!selectedScan}
+                title="Select a pin, then click anywhere on the NCPD map to reposition it"
+              >
+                {moveMode ? 'Click map to place pin' : 'Move pin'}
+              </button>
+            )}
+            <div className="segmented" role="group" aria-label="NCPD view mode">
+              <button
+                type="button"
+                className={`seg-btn${viewMode === 'map' ? ' active' : ''}`}
+                onClick={() => setViewMode('map')}
+              >
+                Tactical Map
+              </button>
+              <button
+                type="button"
+                className={`seg-btn${viewMode === 'list' ? ' active' : ''}`}
+                onClick={() => setViewMode('list')}
+              >
+                Checklist
+              </button>
+            </div>
+            <div className="main-meta">
+              {filteredScans.length} {filteredScans.length === 1 ? 'scan' : 'scans'}
+            </div>
+          </div>
+        </div>
+
+        {viewMode === 'map' ? (
+          <div
+            ref={viewportRef}
+            className={`map-viewport ncpd-viewport${dragging ? ' dragging' : ''}`}
+            onWheel={handleWheel}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+          >
+            <div className="ncpd-legend">
+              <span className="ncpd-leg-item">
+                <i className="ncpd-dot ncpd-pin-org" /> Organized Crime
+              </span>
+              <span className="ncpd-leg-item">
+                <i className="ncpd-dot ncpd-pin-ica" /> Dogtown ICA
+              </span>
+              <span className="ncpd-leg-item">
+                <i className="ncpd-dot ncpd-pin-rep" /> Reported Crime
+              </span>
+              <span className="ncpd-leg-item">
+                <i className="ncpd-dot ncpd-pin-assault" /> Assault
+              </span>
+            </div>
+
+            <div
+              ref={stageRef}
+              className="map-stage"
+              style={{
+                aspectRatio: `${ncpdData.mapWidth} / ${ncpdData.mapHeight}`,
+                transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
+                cursor: moveMode ? 'crosshair' : undefined
+              }}
+              onClick={async (e) => {
+                if (!moveMode || !selectedId || !stageRef.current) return;
+                const rect = stageRef.current.getBoundingClientRect();
+                const nx = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(2));
+                const ny = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(2));
+                if (nx < 0 || nx > 100 || ny < 0 || ny > 100) return;
+                await onUpdateScan(selectedId, { x: nx, y: ny });
+                setMoveMode(false);
+              }}
+            >
+              <img
+                src={`cp-map://${encodeURIComponent(ncpdData.mapImage)}`}
+                alt="NCPD Standalone Tactical Dispatch Map"
+                className="map-img"
+                draggable={false}
+              />
+
+              {filteredScans.map((scan) => {
+                const done = Boolean(entries[scan.id]?.collected);
+                const isSel = selectedId === scan.id;
+                return (
+                  <button
+                    key={scan.id}
+                    type="button"
+                    className={`map-pin ncpd-pin ${getScanPinClass(scan.type)}${isSel ? ' selected' : ''}${done ? ' collected' : ''}`}
+                    style={{
+                      left: `${scan.x}%`,
+                      top: `${scan.y}%`,
+                      transform: `translate(-50%, -50%) scale(${1 / Math.sqrt(scale)})`
+                    }}
+                    title={`${scan.type}: ${scan.name} (${scan.subDistrict}, ${scan.district})`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedId(scan.id);
+                    }}
+                  >
+                    {getScanBadge(scan.type)}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="map-controls">
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={() => setScale((s) => Math.min(5, s * 1.25))}
+              >
+                +
+              </button>
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={() => setScale((s) => Math.max(0.85, s / 1.25))}
+              >
+                −
+              </button>
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={() => {
+                  setScale(1.1);
+                  setPan({ x: 0, y: 0 });
+                }}
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="main-scroll">
+            {groupedByDistrict.length === 0 ? (
+              <div className="empty-state">
+                <strong>No NCPD scanner hustles match these filters.</strong>
+                <span>Adjust your filters or search query.</span>
+              </div>
+            ) : (
+              <div className="missable-wrap">
+                {groupedByDistrict.map(([district, list]) => {
+                  const doneInGroup = list.filter((s) => entries[s.id]?.collected).length;
+                  const trophy = list[0]?.trophy;
+                  return (
+                    <section key={district} className="missable-group">
+                      <div className="missable-group-head">
+                        <span className="missable-quest-name">{district}</span>
+                        <span className="tag">{trophy || 'NCPD Sector'}</span>
+                        <span className="missable-group-count">
+                          {doneInGroup}/{list.length}
+                        </span>
+                      </div>
+                      <div className="missable-group-list">
+                        {list.map((scan) => {
+                          const done = Boolean(entries[scan.id]?.collected);
+                          const isSel = selectedId === scan.id;
+                          return (
+                            <div
+                              key={scan.id}
+                              className={`missable-item-row${isSel ? ' selected' : ''}${done ? ' collected' : ''}`}
+                              onClick={() => setSelectedId(scan.id)}
+                            >
+                              <button
+                                type="button"
+                                className={`check-btn${done ? ' checked' : ''}`}
+                                aria-label={done ? `Mark ${scan.name} incomplete` : `Mark ${scan.name} complete`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onToggleDone(scan.id);
+                                }}
+                              >
+                                {done && <CheckIcon size={11} />}
+                              </button>
+                              <div className="missable-item-main">
+                                <div className="missable-item-name">{scan.name}</div>
+                                <div className="missable-item-loc">
+                                  {scan.subDistrict} · {scan.location}
+                                </div>
+                              </div>
+                              <div className="list-badges">
+                                <span className={`tag ${getScanPinClass(scan.type)}`}>{scan.type}</span>
+                                {scan.linkedItemId && <span className="tag accent">Iconic</span>}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+
+      {selectedScan && (
+        <aside className="inspector" aria-label="NCPD scan details">
+          <div className="inspector-head">
+            <div className="inspector-head-info">
+              <div className="inspector-title">{selectedScan.name}</div>
+              <div className="inspector-sub">
+                {selectedScan.type} · {selectedScan.subDistrict}, {selectedScan.district}
+              </div>
+            </div>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setSelectedId(null)}
+              aria-label="Close inspector"
+            >
+              <CloseIcon size={15} />
+            </button>
+          </div>
+
+          <div className="inspector-body">
+            <div className="inspector-badges">
+              <span className={`tag ${getScanPinClass(selectedScan.type)}`}>{selectedScan.type}</span>
+              {selectedScan.trophy && <span className="tag">{selectedScan.trophy}</span>}
+              {selectedScan.phantomLiberty && <span className="tag pl">Phantom Liberty</span>}
+            </div>
+
+            <button
+              type="button"
+              className={`collect-toggle${selectedEntry.collected ? ' collected' : ''}`}
+              onClick={() => onToggleDone(selectedScan.id)}
+            >
+              <span className={`check-btn${selectedEntry.collected ? ' checked' : ''}`}>
+                {selectedEntry.collected && <CheckIcon size={11} />}
+              </span>
+              <span>{selectedEntry.collected ? 'Cleared (NCPD Completed)' : 'Mark NCPD Scan Cleared'}</span>
+            </button>
+
+            <div className="field">
+              <div className="field-label">Location &amp; Landmark</div>
+              <div className="field-value">{selectedScan.location}</div>
+            </div>
+
+            <div className="field">
+              <div className="field-label">Reward / Loot</div>
+              <div className="field-value">{selectedScan.reward}</div>
+            </div>
+
+            {selectedScan.linkedItemId && itemsById[selectedScan.linkedItemId] && (
+              <div className="field">
+                <div className="field-label">Linked Iconic Weapon</div>
+                <button
+                  type="button"
+                  className="linked-item-row"
+                  onClick={() => onOpenCatalogueItem(selectedScan.linkedItemId!)}
+                >
+                  <span className="linked-item-name">
+                    {itemsById[selectedScan.linkedItemId].name}
+                  </span>
+                  <span className="tag accent">Open in Catalogue →</span>
+                </button>
+              </div>
+            )}
+
+            {viewMode === 'list' && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setViewMode('map');
+                  window.setTimeout(() => centerOnCoords(selectedScan.x, selectedScan.y, 2.8), 60);
+                }}
+              >
+                Show on NCPD Tactical Map
+              </button>
+            )}
+
+            <div className="field">
+              <div className="note-header">
+                <div className="field-label">Side Notes</div>
+                <div className="note-status">
+                  {saveState === 'saving' ? 'Saving...' : saveState === 'saved' ? 'Saved' : ''}
+                </div>
+              </div>
+              <textarea
+                className="note-textarea"
+                rows={4}
+                placeholder="Add personal notes, spawn times, or route reminders..."
+                value={noteDraft}
+                onChange={(e) => handleNoteChange(e.target.value)}
+              />
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+};

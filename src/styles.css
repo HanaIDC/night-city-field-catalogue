@@ -2936,3 +2936,99 @@ textarea:focus-visible {
 .tri-filter.tri-exclude .tri-mode {
   color: var(--danger);
 }
+
+/* ==========================================================================
+   Standalone NCPD Scanner Hustles Tactical Map
+   ========================================================================== */
+.ncpd-viewport {
+  background: #0a121c;
+}
+
+.ncpd-legend {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 10px;
+  background: rgba(12, 21, 32, 0.9);
+  border: 1px solid #2b4766;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #cfe3f7;
+}
+
+.ncpd-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ncpd-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #0c1520;
+}
+
+.ncpd-pin-org,
+.tag.ncpd-pin-org {
+  border-color: #d97a4a;
+  color: #f3a67c;
+}
+
+.ncpd-pin.ncpd-pin-org,
+.ncpd-dot.ncpd-pin-org {
+  background: #3a1d14;
+  border-color: #e68a5c;
+  color: #ffd7c2;
+}
+
+.ncpd-pin-ica,
+.tag.ncpd-pin-ica {
+  border-color: #c96b63;
+  color: #eb938c;
+}
+
+.ncpd-pin.ncpd-pin-ica,
+.ncpd-dot.ncpd-pin-ica {
+  background: #3d181a;
+  border-color: #e0766e;
+  color: #ffd6d3;
+}
+
+.ncpd-pin-rep,
+.tag.ncpd-pin-rep {
+  border-color: #5ea3e6;
+  color: #93c4f5;
+}
+
+.ncpd-pin.ncpd-pin-rep,
+.ncpd-dot.ncpd-pin-rep {
+  background: #142840;
+  border-color: #6bb2f5;
+  color: #d6ebff;
+}
+
+.ncpd-pin-assault,
+.tag.ncpd-pin-assault {
+  border-color: #59b3a6;
+  color: #8fd4ca;
+}
+
+.ncpd-pin.ncpd-pin-assault,
+.ncpd-dot.ncpd-pin-assault {
+  background: #132d2b;
+  border-color: #67c4b6;
+  color: #d4f5f0;
+}
+
+.ncpd-pin.selected {
+  background: var(--accent) !important;
+  border-color: #0c1520 !important;
+  color: var(--accent-text) !important;
+}

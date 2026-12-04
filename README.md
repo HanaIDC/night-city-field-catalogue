@@ -11,7 +11,7 @@ No cloud accounts, no telemetry, no neon clutter — all data lives in plain edi
 Grab the latest standalone Windows build from the [**Releases**](../../releases/latest) page:
 
 - **`Night-City-Field-Catalogue-Portable.exe`** — 1-click portable app (no install required; creates its editable `data/` folder right beside the `.exe`)
-- **`Night-City-Field-Catalogue-Setup-1.4.0.exe`** — Standard Windows installer
+- **`Night-City-Field-Catalogue-Setup-1.5.0.exe`** — Standard Windows installer
 
 ---
 

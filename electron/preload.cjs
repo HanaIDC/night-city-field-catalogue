@@ -21,5 +21,6 @@ contextBridge.exposeInMainWorld('trackerAPI', {
   importBackup: () => ipcRenderer.invoke('tracker:importBackup'),
   openDataFolder: () => ipcRenderer.invoke('tracker:openDataFolder'),
   updatePin: (pinId, patch) => ipcRenderer.invoke('tracker:updatePin', { pinId, patch }),
+  updateNcpdScan: (scanId, patch) => ipcRenderer.invoke('tracker:updateNcpdScan', { scanId, patch }),
   getPathForFile: (file) => webUtils.getPathForFile(file)
 });

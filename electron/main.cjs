@@ -19,6 +19,7 @@ const MISSIONS_PATH = path.join(DATA_DIR, 'missions.json');
 const EASTER_EGGS_PATH = path.join(DATA_DIR, 'easter-eggs.json');
 const CYBERWARE_PATH = path.join(DATA_DIR, 'cyberware.json');
 const MAP_PINS_PATH = path.join(DATA_DIR, 'map-pins.json');
+const NCPD_SCANS_PATH = path.join(DATA_DIR, 'ncpd-scans.json');
 const MAPS_DIR = path.join(DATA_DIR, 'maps');
 const USER_STATE_PATH = path.join(DATA_DIR, 'user-state.json');
 const PICTURES_DIR = path.join(DATA_DIR, 'pictures');
@@ -68,11 +69,21 @@ function ensureDataDirs() {
       try { fs.writeFileSync(versionStampPath, currentVer, 'utf8'); } catch {}
     } else if (prevVer !== currentVer) {
       // Refresh read-only catalogue JSON files on app upgrade while preserving user-state.json
-      for (const file of ['items.json', 'missions.json', 'easter-eggs.json', 'cyberware.json']) {
+      for (const file of ['items.json', 'missions.json', 'easter-eggs.json', 'cyberware.json', 'ncpd-scans.json']) {
         const src = path.join(BUNDLED_DATA_DIR, file);
         const dest = path.join(DATA_DIR, file);
         if (fs.existsSync(src)) {
           try { fs.copyFileSync(src, dest); } catch {}
+        }
+      }
+      // Refresh bundled map assets (e.g. standalone ncpd-tactical.svg)
+      const bundledMaps = path.join(BUNDLED_DATA_DIR, 'maps');
+      if (fs.existsSync(bundledMaps)) {
+        for (const file of fs.readdirSync(bundledMaps)) {
+          const dest = path.join(MAPS_DIR, file);
+          if (!fs.existsSync(dest) || file.endsWith('.svg')) {
+            try { fs.copyFileSync(path.join(bundledMaps, file), dest); } catch {}
+          }
         }
       }
       // Backfill any newly bundled pictures without overwriting user screenshots
@@ -165,6 +176,17 @@ function loadMapData() {
     mapWidth: 3157,
     mapHeight: 3010,
     pins: []
+  });
+}
+
+function loadNcpdScans() {
+  return readJsonSafe(NCPD_SCANS_PATH, {
+    schemaVersion: 1,
+    title: 'NCPD Scanner Hustles — Standalone Tactical Dispatch',
+    mapImage: 'ncpd-tactical.svg',
+    mapWidth: 1600,
+    mapHeight: 1600,
+    scans: []
   });
 }
 
@@ -478,6 +500,7 @@ ipcMain.handle('tracker:load', () => {
     missions: loadMissions(),
     easterEggs: loadEasterEggs(),
     mapData: loadMapData(),
+    ncpdScans: loadNcpdScans(),
     cyberware: loadCyberware(),
     userState: {
       ...userState,
@@ -773,4 +796,13 @@ ipcMain.handle('tracker:updatePin', (_event, { pinId, patch }) => {
   mapData.pins[idx] = { ...mapData.pins[idx], ...patch };
   writeJsonAtomic(MAP_PINS_PATH, mapData);
   return mapData.pins[idx];
+});
+
+ipcMain.handle('tracker:updateNcpdScan', (_event, { scanId, patch }) => {
+  const data = loadNcpdScans();
+  const idx = data.scans.findIndex((s) => s.id === scanId);
+  if (idx === -1) throw new Error('NCPD scan not found');
+  data.scans[idx] = { ...data.scans[idx], ...patch };
+  writeJsonAtomic(NCPD_SCANS_PATH, data);
+  return data.scans[idx];
 });
