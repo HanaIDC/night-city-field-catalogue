@@ -1,6 +1,6 @@
 {
   "name": "night-city-field-catalogue",
-  "version": "1.7.4",
+  "version": "1.8.0",
   "description": "Offline Windows desktop field catalogue & 100% completion hub for Cyberpunk 2077 + Phantom Liberty",
   "main": "electron/main.cjs",
   "scripts": {

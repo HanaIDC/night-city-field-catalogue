@@ -137,7 +137,7 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
 
       if (q) {
         const linked = s.linkedItemId ? itemsById[s.linkedItemId]?.name || '' : '';
-        const hay = `${s.name} ${s.type} ${s.district} ${s.subDistrict} ${s.location} ${s.reward} ${s.trophy} ${linked}`.toLowerCase();
+        const hay = `${s.name} ${s.type} ${s.district} ${s.subDistrict} ${s.fastTravel || ''} ${s.location} ${s.objective || ''} ${s.reward} ${s.trophy} ${linked}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -455,7 +455,7 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                       left: `${scan.x}%`,
                       top: `${scan.y}%`
                     }}
-                    title={`${scan.type}: ${scan.name} (${scan.subDistrict}, ${scan.district})`}
+                    title={`${scan.name}\nTarget: ${scan.objective || scan.reward}\n${scan.fastTravel || scan.location}`}
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedId(scan.id);
@@ -525,7 +525,10 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                               </button>
                               <div className="missable-item-main">
                                 <div className="missable-item-name">{scan.name}</div>
-                                <div className="missable-item-sub">{scan.location}</div>
+                                <div className="missable-item-sub">
+                                  {scan.objective ? `${scan.objective} · ` : ''}
+                                  {scan.fastTravel || scan.location}
+                                </div>
                               </div>
                               <div className="list-flags">
                                 <span className={`mini-tag ${getScanPinClass(scan.type)}`}>
@@ -593,6 +596,12 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                     </span>
                   </td>
                 </tr>
+                {selectedScan.inGameIcon && (
+                  <tr>
+                    <th>In-Game Icon</th>
+                    <td>{selectedScan.inGameIcon}</td>
+                  </tr>
+                )}
                 <tr>
                   <th>District</th>
                   <td>
@@ -601,6 +610,12 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                       : selectedScan.district}
                   </td>
                 </tr>
+                {selectedScan.fastTravel && (
+                  <tr>
+                    <th>Fast Travel</th>
+                    <td>{selectedScan.fastTravel}</td>
+                  </tr>
+                )}
                 {selectedScan.trophy && (
                   <tr>
                     <th>Trophy</th>
@@ -632,16 +647,34 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
               </tbody>
             </table>
 
-            <div className="section-block">
-              <div className="section-heading">
-                <span>Location &amp; Landmark</span>
+            {selectedScan.objective && (
+              <div className="section-block">
+                <div className="section-heading">
+                  <span>Clearing Target (How to Confirm)</span>
+                </div>
+                <div className="directions-box">{selectedScan.objective}</div>
               </div>
-              <div className="directions-box">{selectedScan.location}</div>
-            </div>
+            )}
+
+            {selectedScan.steps && selectedScan.steps.length > 0 && (
+              <div className="section-block">
+                <div className="section-heading">
+                  <span>Step-by-Step Guide</span>
+                </div>
+                <div className="step-list">
+                  {selectedScan.steps.map((step, idx) => (
+                    <div key={idx} className="step-item">
+                      <span className="step-num">{idx + 1}</span>
+                      <span className="step-text">{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="section-block">
               <div className="section-heading">
-                <span>Objective / Reward</span>
+                <span>Reward / Loot</span>
               </div>
               <div className="directions-box">{selectedScan.reward}</div>
             </div>

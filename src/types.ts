@@ -232,9 +232,13 @@ export interface NcpdScanItem {
   id: string;
   name: string;
   type: NcpdScanType;
+  inGameIcon?: string;
   district: string;
   subDistrict: string;
+  fastTravel?: string;
   location: string;
+  objective?: string;
+  steps?: string[];
   trophy: string;
   phantomLiberty: boolean;
   reward: string;

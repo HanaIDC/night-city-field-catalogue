@@ -777,6 +777,41 @@
           "collected": true,
           "note": "",
           "updatedAt": "2026-12-04T11:59:44.967Z"
+        },
+        "ncpd-100981": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T12:10:47.659Z"
+        },
+        "ncpd-100980": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T12:13:35.941Z"
+        },
+        "ncpd-100977": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T12:20:55.072Z"
+        },
+        "ncpd-100978": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T12:24:26.077Z"
+        },
+        "ncpd-100996": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T12:27:02.869Z"
+        },
+        "ncpd-100988": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T12:28:44.558Z"
+        },
+        "psalm-11-6": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T12:31:26.104Z"
         }
       },
       "perkAmbidextrous": false,
