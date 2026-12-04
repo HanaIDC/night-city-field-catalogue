@@ -3040,66 +3040,90 @@ textarea:focus-visible {
   border: 1px solid #141413;
 }
 
-.ncpd-pin-org,
-.mini-tag.ncpd-pin-org {
-  border-color: #d97a4a;
-  color: #f3a67c;
+/* NCPD Badge Mask Pins — Blue (Assault), Orange (Reported), Darker Red (Organized) + Yellow Star (Iconic) */
+.ncpd-badge-mask {
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  flex-shrink: 0;
 }
 
-.ncpd-pin.ncpd-pin-org,
-.ncpd-dot.ncpd-pin-org {
-  background: #2b1912;
-  border-color: #e68a5c;
-  color: #ffd7c2;
+.ncpd-pin {
+  width: 28px;
+  height: 19px;
+  border-radius: 3px;
+  padding: 0;
+  background: rgba(12, 18, 26, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.ncpd-pin-ica,
-.mini-tag.ncpd-pin-ica {
-  border-color: #c96b63;
-  color: #eb938c;
+.ncpd-iconic-star {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  line-height: 1;
+  color: #f5c52b;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+  pointer-events: none;
 }
 
-.ncpd-pin.ncpd-pin-ica,
-.ncpd-dot.ncpd-pin-ica {
-  background: #2e1516;
-  border-color: #e0766e;
-  color: #ffd6d3;
+.ncpd-star-inline {
+  color: #f5c52b;
+  font-size: 12px;
+  line-height: 1;
 }
 
-.ncpd-pin-rep,
+.ncpd-leg-assault { color: #38b6ff; }
+.ncpd-leg-rep { color: #ff8c24; }
+.ncpd-leg-org { color: #c82828; }
+.ncpd-leg-ica { color: #a81e3b; }
+.ncpd-leg-star { color: #f5c52b; }
+
+/* Assault in Progress — Blue */
+.ncpd-pin.ncpd-pin-assault {
+  border-color: rgba(56, 182, 255, 0.55);
+  color: #38b6ff;
+}
+.mini-tag.ncpd-pin-assault {
+  border-color: #38b6ff;
+  color: #5cc4ff;
+}
+
+/* Reported Crime — Orange */
+.ncpd-pin.ncpd-pin-rep {
+  border-color: rgba(255, 140, 36, 0.6);
+  color: #ff8c24;
+}
 .mini-tag.ncpd-pin-rep {
-  border-color: #5ea3e6;
-  color: #93c4f5;
+  border-color: #ff8c24;
+  color: #ffa652;
 }
 
-.ncpd-pin.ncpd-pin-rep,
-.ncpd-dot.ncpd-pin-rep {
-  background: #142233;
-  border-color: #6bb2f5;
-  color: #d6ebff;
+/* Organized Crime — Darker Red */
+.ncpd-pin.ncpd-pin-org {
+  border-color: rgba(200, 40, 40, 0.7);
+  color: #c82828;
+}
+.mini-tag.ncpd-pin-org {
+  border-color: #c82828;
+  color: #e05252;
 }
 
-.ncpd-pin-assault,
-.mini-tag.ncpd-pin-assault {
-  border-color: #d4a72c;
-  color: #e8c766;
+/* Dogtown Increased Criminal Activity — Deep Red */
+.ncpd-pin.ncpd-pin-ica {
+  border-color: rgba(176, 30, 56, 0.75);
+  color: #b01e38;
 }
-
-.ncpd-leg-org { color: #f3a67c; }
-.ncpd-leg-ica { color: #eb938c; }
-.ncpd-leg-rep { color: #7cc4ff; }
-.ncpd-leg-assault { color: #4fd1ff; }
-
-.ncpd-pin.ncpd-pin-assault,
-.ncpd-dot.ncpd-pin-assault {
-  background: #102433;
-  border-color: #4fd1ff;
-  color: #4fd1ff;
-}
-
-.mini-tag.ncpd-pin-assault {
-  border-color: #4fd1ff;
-  color: #7ee0ff;
+.mini-tag.ncpd-pin-ica {
+  border-color: #b01e38;
+  color: #e0526c;
 }
 
 .ncpd-pin.selected {

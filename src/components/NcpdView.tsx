@@ -4,6 +4,7 @@ import { CheckIcon, CloseIcon } from './Icons';
 import { TriFilterButton, matchesTriFilter, type TriFilterState } from './TriFilterButton';
 import { usePersistedState } from '../utils/usePersistedState';
 import { useSmoothMapViewport } from '../utils/useSmoothMapViewport';
+import ncpdBadgeUrl from '../assets/ncpd-badge.png';
 
 interface NcpdViewProps {
   ncpdData: NcpdScansData;
@@ -54,29 +55,18 @@ const DISTRICT_FOCUS: Record<string, { x: number; y: number; zoom: number }> = {
   Badlands: { x: 64, y: 48, zoom: 1.5 }
 };
 
-function NcpdTypeIcon({ type, size = 13 }: { type: NcpdScanType; size?: number }) {
-  if (type === 'Organized Crime' || type === 'Increased Criminal Activity') {
-    // Authentic in-game NCPD Skull icon
-    return (
-      <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d="M8 1.5C4.6 1.5 2.3 3.8 2.3 6.9c0 1.8.8 3.2 2 4.1v2.2c0 .5.4.8.8.8h5.8c.4 0 .8-.3.8-.8V11c1.2-.9 2-2.3 2-4.1 0-3.1-2.3-5.4-5.7-5.4zm-2.3 7c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3zm4.6 0c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3zM6.4 13v-1.4h.9V13h-.9zm2.3 0v-1.4h.9V13h-.9z" />
-      </svg>
-    );
-  }
-  if (type === 'Reported Crime') {
-    // Authentic in-game NCPD Question Mark / Reported Crime icon
-    return (
-      <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M5.6 5.4a2.5 2.5 0 0 1 4.9.7c0 1.6-2.5 2-2.5 3.4" />
-        <circle cx="8" cy="12.7" r="0.9" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-  // Authentic in-game NCPD Baseball Bat (Assault in Progress) icon
+function NcpdBadgeIcon({ width = 20, height = 12 }: { width?: number; height?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M12.9 2.1c-.6-.6-1.6-.5-2.3.1L5.8 7.5 3.4 10.6l-.8-.5-.9.9 2.4 2.4.9-.9-.5-.8 3.1-2.4 5.3-4.8c.6-.7.7-1.7.1-2.4z" />
-    </svg>
+    <span
+      className="ncpd-badge-mask"
+      aria-hidden="true"
+      style={{
+        width,
+        height,
+        WebkitMaskImage: `url(${ncpdBadgeUrl})`,
+        maskImage: `url(${ncpdBadgeUrl})`
+      }}
+    />
   );
 }
 
@@ -105,7 +95,6 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
   const [repFilter, setRepFilter] = usePersistedState<TriFilterState>('ncpd_rep', 'off');
   const [assaultFilter, setAssaultFilter] = usePersistedState<TriFilterState>('ncpd_assault', 'off');
   const [iconicFilter, setIconicFilter] = usePersistedState<TriFilterState>('ncpd_iconic', 'off');
-  const [plFilter, setPlFilter] = usePersistedState<TriFilterState>('ncpd_pl', 'off');
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [moveMode, setMoveMode] = useState(false);
@@ -155,18 +144,26 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
 
   const filteredScans = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const typeState: Record<NcpdScanType, TriFilterState> = {
+      'Organized Crime': orgFilter,
+      'Increased Criminal Activity': icaFilter,
+      'Reported Crime': repFilter,
+      'Assault in Progress': assaultFilter
+    };
+    const anyTypeIncluded = Object.values(typeState).some((st) => st === 'include');
+
     return scans.filter((s) => {
       if (districtFilter !== 'All' && s.district !== districtFilter) return false;
       const done = Boolean(entries[s.id]?.collected);
       if (statusFilter === 'done' && !done) return false;
       if (statusFilter === 'left' && done) return false;
 
-      if (!matchesTriFilter(orgFilter, s.type === 'Organized Crime')) return false;
-      if (!matchesTriFilter(icaFilter, s.type === 'Increased Criminal Activity')) return false;
-      if (!matchesTriFilter(repFilter, s.type === 'Reported Crime')) return false;
-      if (!matchesTriFilter(assaultFilter, s.type === 'Assault in Progress')) return false;
+      // Multi-select OR logic for included types, exclude logic for cut-off types
+      const st = typeState[s.type];
+      if (st === 'exclude') return false;
+      if (anyTypeIncluded && st !== 'include') return false;
+
       if (!matchesTriFilter(iconicFilter, Boolean(s.linkedItemId))) return false;
-      if (!matchesTriFilter(plFilter, Boolean(s.phantomLiberty))) return false;
 
       if (q) {
         const linked = s.linkedItemId ? itemsById[s.linkedItemId]?.name || '' : '';
@@ -183,7 +180,6 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
     iconicFilter,
     itemsById,
     orgFilter,
-    plFilter,
     repFilter,
     scans,
     searchQuery,
@@ -197,8 +193,7 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
     icaFilter !== 'off' ||
     repFilter !== 'off' ||
     assaultFilter !== 'off' ||
-    iconicFilter !== 'off' ||
-    plFilter !== 'off';
+    iconicFilter !== 'off';
 
   const resetFilters = () => {
     setDistrictFilter('All');
@@ -208,7 +203,6 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
     setRepFilter('off');
     setAssaultFilter('off');
     setIconicFilter('off');
-    setPlFilter('off');
     resetView();
   };
 
@@ -339,40 +333,34 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
             </div>
 
             <TriFilterButton
-              label="Organized Crime (Skull)"
-              state={orgFilter}
-              onToggle={setOrgFilter}
-              title="Suspected Organized Crime Activity bosses (drop Iconic weapon crafting specs)"
+              label="Assault in Progress"
+              state={assaultFilter}
+              onToggle={setAssaultFilter}
+              title="Blue NCPD badge — street-level scanner hustles"
             />
             <TriFilterButton
-              label="Dogtown ICA (PL Skull)"
+              label="Reported Crime"
+              state={repFilter}
+              onToggle={setRepFilter}
+              title="Orange NCPD badge — multi-step stash hunts"
+            />
+            <TriFilterButton
+              label="Organized Crime"
+              state={orgFilter}
+              onToggle={setOrgFilter}
+              title="Dark Red NCPD badge — gang bosses (drop Iconic weapon crafting specs)"
+            />
+            <TriFilterButton
+              label="Dogtown ICA (PL)"
               state={icaFilter}
               onToggle={setIcaFilter}
               title="Phantom Liberty Dogtown boss encounters"
             />
             <TriFilterButton
-              label="Reported Crime (?)"
-              state={repFilter}
-              onToggle={setRepFilter}
-              title="Multi-step NCPD stash hunts"
-            />
-            <TriFilterButton
-              label="Assault in Progress (Bat)"
-              state={assaultFilter}
-              onToggle={setAssaultFilter}
-              title="Street-level NCPD scanner hustles"
-            />
-            <TriFilterButton
-              label="Iconic Weapon Drop"
+              label="Iconic Drop (★)"
               state={iconicFilter}
               onToggle={setIconicFilter}
-              title="Encounters with guaranteed Iconic weapon rewards"
-            />
-            <TriFilterButton
-              label="Phantom Liberty"
-              state={plFilter}
-              onToggle={setPlFilter}
-              title="Dogtown / Phantom Liberty NCPD encounters"
+              title="Encounters with guaranteed Iconic weapon rewards (yellow star)"
             />
 
             {hasActiveFilters && (
@@ -436,17 +424,17 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
             onMouseLeave={handleMouseUp}
           >
             <div className="ncpd-legend">
-              <span className="ncpd-leg-item ncpd-leg-org">
-                <NcpdTypeIcon type="Organized Crime" size={12} /> Organized Crime
-              </span>
-              <span className="ncpd-leg-item ncpd-leg-ica">
-                <NcpdTypeIcon type="Increased Criminal Activity" size={12} /> Dogtown ICA
+              <span className="ncpd-leg-item ncpd-leg-assault">
+                <NcpdBadgeIcon width={18} height={11} /> Assault
               </span>
               <span className="ncpd-leg-item ncpd-leg-rep">
-                <NcpdTypeIcon type="Reported Crime" size={12} /> Reported Crime
+                <NcpdBadgeIcon width={18} height={11} /> Reported Crime
               </span>
-              <span className="ncpd-leg-item ncpd-leg-assault">
-                <NcpdTypeIcon type="Assault in Progress" size={12} /> Assault
+              <span className="ncpd-leg-item ncpd-leg-org">
+                <NcpdBadgeIcon width={18} height={11} /> Organized Crime
+              </span>
+              <span className="ncpd-leg-item ncpd-leg-star">
+                <span className="ncpd-star-inline">★</span> Iconic Drop
               </span>
             </div>
 
@@ -504,7 +492,12 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                       setSelectedId(scan.id);
                     }}
                   >
-                    <NcpdTypeIcon type={scan.type} size={12} />
+                    {scan.linkedItemId && (
+                      <span className="ncpd-iconic-star" aria-label="Iconic drop">
+                        ★
+                      </span>
+                    )}
+                    <NcpdBadgeIcon width={22} height={13} />
                   </button>
                 );
               })}
