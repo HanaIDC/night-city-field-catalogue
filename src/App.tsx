@@ -96,9 +96,9 @@ export const App: React.FC = () => {
   const [ncpdData, setNcpdData] = useState<NcpdScansData>({
     schemaVersion: 1,
     title: 'NCPD Scanner Hustles',
-    mapImage: 'night-city-vector.jpg',
-    mapWidth: 3944,
-    mapHeight: 5175,
+    mapImage: 'ncpd-ingame-4k.webp',
+    mapWidth: 3072,
+    mapHeight: 3584,
     scans: []
   });
   const [focusedPinId, setFocusedPinId] = useState<string | null>(null);

@@ -32,26 +32,15 @@ const DISTRICTS = [
   'Badlands'
 ];
 
-const DISTRICT_FOCUS_SAT: Record<string, { x: number; y: number; zoom: number }> = {
-  Watson: { x: 54, y: 26, zoom: 2.2 },
-  Westbrook: { x: 66, y: 46, zoom: 2.2 },
-  'City Center': { x: 48, y: 54, zoom: 2.6 },
-  Heywood: { x: 50, y: 65, zoom: 2.5 },
-  'Santo Domingo': { x: 69, y: 74, zoom: 2.2 },
-  Pacifica: { x: 41, y: 86, zoom: 2.5 },
-  Dogtown: { x: 46, y: 86, zoom: 2.8 },
-  Badlands: { x: 84, y: 55, zoom: 1.5 }
-};
-
 const DISTRICT_FOCUS: Record<string, { x: number; y: number; zoom: number }> = {
-  Watson: { x: 46, y: 28, zoom: 2.0 },
-  Westbrook: { x: 66, y: 46, zoom: 2.1 },
-  'City Center': { x: 38, y: 52, zoom: 2.5 },
-  Heywood: { x: 42, y: 62, zoom: 2.3 },
-  'Santo Domingo': { x: 68, y: 71, zoom: 2.1 },
-  Pacifica: { x: 32, y: 80, zoom: 2.4 },
-  Dogtown: { x: 40, y: 85, zoom: 2.6 },
-  Badlands: { x: 86, y: 58, zoom: 1.5 }
+  Watson: { x: 22, y: 20, zoom: 2.5 },
+  Westbrook: { x: 33, y: 31, zoom: 2.5 },
+  'City Center': { x: 20, y: 38, zoom: 3.0 },
+  Heywood: { x: 22, y: 46, zoom: 2.8 },
+  'Santo Domingo': { x: 37, y: 50, zoom: 2.5 },
+  Pacifica: { x: 16, y: 61, zoom: 2.8 },
+  Dogtown: { x: 20, y: 60, zoom: 3.2 },
+  Badlands: { x: 64, y: 48, zoom: 1.5 }
 };
 
 function getScanBadge(type: NcpdScanType): string {
@@ -81,7 +70,6 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
   const [districtFilter, setDistrictFilter] = usePersistedState<string>('ncpd_district', 'All');
   const [statusFilter, setStatusFilter] = usePersistedState<'all' | 'left' | 'done'>('ncpd_status', 'all');
   const [viewMode, setViewMode] = usePersistedState<'map' | 'list'>('ncpd_view', 'map');
-  const [mapLayer, setMapLayer] = usePersistedState<'satellite' | 'road'>('ncpd_layer', 'satellite');
   const [orgFilter, setOrgFilter] = usePersistedState<TriFilterState>('ncpd_org', 'off');
   const [icaFilter, setIcaFilter] = usePersistedState<TriFilterState>('ncpd_ica', 'off');
   const [repFilter, setRepFilter] = usePersistedState<TriFilterState>('ncpd_rep', 'off');
@@ -226,26 +214,13 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
     centerOnPct(xPct, yPct, targetScale);
   };
 
-  const getScanCoords = (scan: NcpdScanItem) =>
-    mapLayer === 'satellite' && scan.xSat !== undefined && scan.ySat !== undefined
-      ? { x: scan.xSat, y: scan.ySat }
-      : { x: scan.x, y: scan.y };
-
-  const activeMap =
-    mapLayer === 'satellite'
-      ? { image: 'night-city-2077.jpg', width: 3157, height: 3010 }
-      : { image: ncpdData.mapImage, width: ncpdData.mapWidth, height: ncpdData.mapHeight };
-
   const handleSelectDistrict = (d: string) => {
     setDistrictFilter(d);
     if (d === 'All') {
       resetView();
-    } else {
-      const focusTable = mapLayer === 'satellite' ? DISTRICT_FOCUS_SAT : DISTRICT_FOCUS;
-      if (focusTable[d]) {
-        const f = focusTable[d];
-        centerOnCoords(f.x, f.y, f.zoom);
-      }
+    } else if (DISTRICT_FOCUS[d]) {
+      const f = DISTRICT_FOCUS[d];
+      centerOnCoords(f.x, f.y, f.zoom);
     }
   };
 
@@ -389,35 +364,15 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             {viewMode === 'map' && (
-              <>
-                <button
-                  type="button"
-                  className={`tool-btn${moveMode ? ' active' : ''}`}
-                  onClick={() => setMoveMode((m) => !m)}
-                  disabled={!selectedScan}
-                  title="Select a pin, then click anywhere on the NCPD map to reposition it"
-                >
-                  {moveMode ? 'Click map to place pin' : 'Move pin'}
-                </button>
-                <div className="segmented" role="group" aria-label="NCPD map layer">
-                  <button
-                    type="button"
-                    className={`seg-btn${mapLayer === 'satellite' ? ' active' : ''}`}
-                    onClick={() => setMapLayer('satellite')}
-                    title="1:1 true orthographic Night City + full Badlands geometry"
-                  >
-                    Satellite (1:1)
-                  </button>
-                  <button
-                    type="button"
-                    className={`seg-btn${mapLayer === 'road' ? ' active' : ''}`}
-                    onClick={() => setMapLayer('road')}
-                    title="5K Night City road & transit diagram"
-                  >
-                    Roads (5K)
-                  </button>
-                </div>
-              </>
+              <button
+                type="button"
+                className={`tool-btn${moveMode ? ' active' : ''}`}
+                onClick={() => setMoveMode((m) => !m)}
+                disabled={!selectedScan}
+                title="Select a pin, then click anywhere on the NCPD map to reposition it"
+              >
+                {moveMode ? 'Click map to place pin' : 'Move pin'}
+              </button>
             )}
             <div className="segmented" role="group" aria-label="NCPD view mode">
               <button
@@ -467,9 +422,9 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
 
             <div
               ref={stageRef}
-              className={`map-stage${mapLayer === 'road' ? ' ncpd-stage' : ''}`}
+              className="map-stage ncpd-stage"
               style={{
-                aspectRatio: `${activeMap.width} / ${activeMap.height}`,
+                aspectRatio: `${ncpdData.mapWidth} / ${ncpdData.mapHeight}`,
                 cursor: moveMode ? 'crosshair' : undefined
               }}
               onClick={async (e) => {
@@ -478,14 +433,13 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                 const nx = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(2));
                 const ny = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(2));
                 if (nx < 0 || nx > 100 || ny < 0 || ny > 100) return;
-                const patch = mapLayer === 'satellite' ? { xSat: nx, ySat: ny } : { x: nx, y: ny };
-                await onUpdateScan(selectedId, patch);
+                await onUpdateScan(selectedId, { x: nx, y: ny });
                 setMoveMode(false);
               }}
             >
               <img
-                src={`cp-map://${encodeURIComponent(activeMap.image)}`}
-                alt="NCPD Night City Map"
+                src={`cp-map://${encodeURIComponent(ncpdData.mapImage)}`}
+                alt="NCPD Official In-Game Night City Map"
                 className="map-img"
                 draggable={false}
               />
@@ -495,15 +449,14 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                 .map((scan) => {
                   const done = Boolean(entries[scan.id]?.collected);
                   const isSel = selectedId === scan.id;
-                  const coords = getScanCoords(scan);
                   return (
                   <button
                     key={scan.id}
                     type="button"
                     className={`map-pin ncpd-pin ${getScanPinClass(scan.type)}${isSel ? ' selected' : ''}${done ? ' collected' : ''}`}
                     style={{
-                      left: `${coords.x}%`,
-                      top: `${coords.y}%`
+                      left: `${scan.x}%`,
+                      top: `${scan.y}%`
                     }}
                     title={`${scan.name}\nTarget: ${scan.objective || scan.reward}\n${scan.fastTravel || scan.location}`}
                     onClick={(e) => {
@@ -739,9 +692,8 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                 type="button"
                 className="btn-small"
                 onClick={() => {
-                  const coords = getScanCoords(selectedScan);
                   setViewMode('map');
-                  window.setTimeout(() => centerOnCoords(coords.x, coords.y, 2.5), 60);
+                  window.setTimeout(() => centerOnCoords(selectedScan.x, selectedScan.y, 2.8), 60);
                 }}
               >
                 Show on NCPD Map →

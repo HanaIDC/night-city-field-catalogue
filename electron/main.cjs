@@ -182,10 +182,10 @@ function loadMapData() {
 function loadNcpdScans() {
   return readJsonSafe(NCPD_SCANS_PATH, {
     schemaVersion: 1,
-    title: 'NCPD Scanner Hustles — Night City Transit & Sector Map',
-    mapImage: 'night-city-vector.jpg',
-    mapWidth: 3944,
-    mapHeight: 5175,
+    title: 'NCPD Scanner Hustles — Official In-Game Night City Map',
+    mapImage: 'ncpd-ingame-4k.webp',
+    mapWidth: 3072,
+    mapHeight: 3584,
     scans: []
   });
 }
