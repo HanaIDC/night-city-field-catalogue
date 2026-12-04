@@ -1058,30 +1058,6 @@
       }
     },
     {
-      "id": "main-job-never-fade-away-quest",
-      "name": "Never Fade Away (quest)",
-      "type": "Main Job",
-      "group": "Night City — Main Jobs",
-      "location": "The HammerAtlantisArasaka Tower",
-      "objective": "",
-      "phantomLiberty": false,
-      "order": 73,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "main-job-practice-makes-perfect",
-      "name": "Practice Makes Perfect",
-      "type": "Main Job",
-      "group": "Night City — Main Jobs",
-      "location": "Japantown, Westbrook",
-      "objective": "",
-      "phantomLiberty": false,
-      "order": 74,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
       "id": "side-job-both-sides-now",
       "name": "Both Sides, Now",
       "type": "Side Job",
@@ -1758,30 +1734,6 @@
       "unlockCondition": ""
     },
     {
-      "id": "side-job-a-like-supreme-quest",
-      "name": "A Like Supreme (quest)",
-      "type": "Side Job",
-      "group": "Night City — Side Jobs",
-      "location": "Arroyo, Santo Domingo",
-      "objective": "",
-      "phantomLiberty": false,
-      "order": 121,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "side-job-chippin-in-quest",
-      "name": "Chippin' In (quest)",
-      "type": "Side Job",
-      "group": "Night City — Side Jobs",
-      "location": "Little ChinaNorthsideNorthern Oil Fields, Watson",
-      "objective": "|district = Watson",
-      "phantomLiberty": false,
-      "order": 122,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
       "id": "side-job-houses-in-motion-makeovers",
       "name": "Houses In Motion: Makeovers",
       "type": "Side Job",
@@ -1790,30 +1742,6 @@
       "objective": "",
       "phantomLiberty": false,
       "order": 123,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "side-job-off-the-leash-quest",
-      "name": "Off the Leash (quest)",
-      "type": "Side Job",
-      "group": "Night City — Side Jobs",
-      "location": "Charter Hill, Westbrook",
-      "objective": "",
-      "phantomLiberty": false,
-      "order": 124,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "side-job-second-conflict-quest",
-      "name": "Second Conflict (quest)",
-      "type": "Side Job",
-      "group": "Night City — Side Jobs",
-      "location": "Northside, Watson",
-      "objective": "",
-      "phantomLiberty": false,
-      "order": 125,
       "choiceLocked": false,
       "unlockCondition": ""
     },
@@ -3129,54 +3057,6 @@
       "phantomLiberty": false,
       "choiceWarning": "",
       "order": 220,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "minor-job-burning-desire",
-      "name": "Burning Desire",
-      "type": "Minor Job",
-      "group": "Night City — Minor Jobs",
-      "location": "Little ChinaNorthside, Watson",
-      "objective": "",
-      "phantomLiberty": false,
-      "order": 221,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "minor-job-i-really-want-to-stay-at-your-house-quest",
-      "name": "I Really Want to Stay at Your House (quest)",
-      "type": "Minor Job",
-      "group": "Night City — Minor Jobs",
-      "location": "|location =, |sub_district =",
-      "objective": "|district =",
-      "phantomLiberty": false,
-      "order": 222,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "minor-job-sacrum-profanum",
-      "name": "Sacrum Profanum",
-      "type": "Minor Job",
-      "group": "Night City — Minor Jobs",
-      "location": "Northside, Watson",
-      "objective": "",
-      "phantomLiberty": false,
-      "order": 223,
-      "choiceLocked": false,
-      "unlockCondition": ""
-    },
-    {
-      "id": "minor-job-the-ballad-of-buck-ravers-quest",
-      "name": "The Ballad of Buck Ravers (quest)",
-      "type": "Minor Job",
-      "group": "Night City — Minor Jobs",
-      "location": "Japantown, Westbrook",
-      "objective": "|district = Westbrook",
-      "phantomLiberty": false,
-      "order": 224,
       "choiceLocked": false,
       "unlockCondition": ""
     },

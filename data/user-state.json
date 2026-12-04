@@ -636,10 +636,49 @@
           "collected": true,
           "note": "",
           "updatedAt": "2026-12-03T20:06:01.994Z"
+        },
+        "minor-job-sacrum-profanum-losing-my-religion": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T00:55:06.969Z"
+        },
+        "minor-job-sacrum-profanum": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T00:55:39.015Z"
+        },
+        "minor-job-im-in-love-with-my-car": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T00:56:05.179Z"
+        },
+        "minor-job-dressed-to-kill": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T00:56:28.856Z"
+        },
+        "minor-job-happy-together": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T00:56:41.081Z"
+        },
+        "side-job-ex-factor": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T00:57:36.372Z"
+        },
+        "death-and-taxes": {
+          "collected": false,
+          "note": "Need to buy from black market",
+          "updatedAt": "2026-12-04T00:58:02.306Z"
         }
       },
       "perkAmbidextrous": false,
-      "perkLicenseToChrome": false
+      "perkLicenseToChrome": false,
+      "decisions": {
+        "pickup_royce": "killed_royce",
+        "pickup_meredith": "meredith_yes"
+      }
     }
   }
 }

@@ -51,25 +51,41 @@ function ensureDataDirs() {
   fs.mkdirSync(PICTURES_DIR, { recursive: true });
   fs.mkdirSync(MAPS_DIR, { recursive: true });
 
-  // When running as a packaged Windows .exe, seed the portable data/ folder once from bundled resources
+  // When running as a packaged Windows .exe, seed or refresh bundled catalogue data on version upgrade
+  // (never touches user-state.json or overwrites user screenshots)
   if (app.isPackaged && BUNDLED_DATA_DIR !== DATA_DIR && fs.existsSync(BUNDLED_DATA_DIR)) {
+    const versionStampPath = path.join(DATA_DIR, '.catalogue-version');
+    const currentVer = app.getVersion();
+    let prevVer = '';
+    try {
+      if (fs.existsSync(versionStampPath)) prevVer = fs.readFileSync(versionStampPath, 'utf8').trim();
+    } catch {
+      // ignore
+    }
+
     if (!fs.existsSync(ITEMS_PATH)) {
       fs.cpSync(BUNDLED_DATA_DIR, DATA_DIR, { recursive: true, force: false });
-    } else {
-      // Also backfill any newly bundled pictures into existing portable installs without overwriting user files
+      try { fs.writeFileSync(versionStampPath, currentVer, 'utf8'); } catch {}
+    } else if (prevVer !== currentVer) {
+      // Refresh read-only catalogue JSON files on app upgrade while preserving user-state.json
+      for (const file of ['items.json', 'missions.json', 'easter-eggs.json', 'cyberware.json']) {
+        const src = path.join(BUNDLED_DATA_DIR, file);
+        const dest = path.join(DATA_DIR, file);
+        if (fs.existsSync(src)) {
+          try { fs.copyFileSync(src, dest); } catch {}
+        }
+      }
+      // Backfill any newly bundled pictures without overwriting user screenshots
       const bundledPics = path.join(BUNDLED_DATA_DIR, 'pictures');
       if (fs.existsSync(bundledPics)) {
         for (const file of fs.readdirSync(bundledPics)) {
           const dest = path.join(PICTURES_DIR, file);
           if (!fs.existsSync(dest)) {
-            try {
-              fs.copyFileSync(path.join(bundledPics, file), dest);
-            } catch {
-              // ignore
-            }
+            try { fs.copyFileSync(path.join(bundledPics, file), dest); } catch {}
           }
         }
       }
+      try { fs.writeFileSync(versionStampPath, currentVer, 'utf8'); } catch {}
     }
   }
 }

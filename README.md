@@ -11,7 +11,7 @@ No cloud accounts, no telemetry, no neon clutter — all data lives in plain edi
 Grab the latest standalone Windows build from the [**Releases**](../../releases/latest) page:
 
 - **`Night-City-Field-Catalogue-Portable.exe`** — 1-click portable app (no install required; creates its editable `data/` folder right beside the `.exe`)
-- **`Night-City-Field-Catalogue-Setup-1.3.2.exe`** — Standard Windows installer
+- **`Night-City-Field-Catalogue-Setup-1.3.3.exe`** — Standard Windows installer
 
 ---
 
@@ -35,7 +35,7 @@ Grab the latest standalone Windows build from the [**Releases**](../../releases/
   - Rarity-coded flat borders (`Common` → `Legendary`), **V's Apartment Stash Wall (30)**, **Dogtown Black Market (Herold Lowe)**, and **Choice-locked** filters, `In Order` / `A–Z` / `Z–A` sorting, Grid & Compact List views, and click-to-copy door codes (`2906`, `941229`, `0214`, `1975`, `605185`).
   - Drag-and-drop, file picker, or `Ctrl+V` screenshot paste into `data/pictures/`.
 - **Missable Tracker:** Dedicated quest-ordered checklist (`The Heist` through `Concrete Cage Trap`) with manual-save reminders and Herold Lowe black market fallback notes.
-- **100% Missions Hub (346 entries):** Main Jobs (74 incl. secret ending *(Don't Fear) The Reaper*), Side Jobs (55), **Minor & Hidden Jobs (95 — *Imagine*, *I Can See Clearly Now*, *Beat on the Brat*, *The Highwayman*, *Love Rollercoaster*, *Over the Edge*, etc.)**, Fixer Gigs (81), **Tarot Cards (24)**, and **Cyberpsycho Sightings (17)** — with **46 Choice-Gated / 2nd Mission** unlock rules, **Choice-Locked Loot Warnings**, `In Order` / `A–Z` / `Z–A` sorting, and two-way links with the Catalogue.
+- **100% Missions Hub (336 entries):** Main Jobs (72 incl. secret ending *(Don't Fear) The Reaper*), Side Jobs (51), **Minor & Hidden Jobs (91 — *Imagine*, *I Can See Clearly Now*, *Beat on the Brat*, *The Highwayman*, *Love Rollercoaster*, *Over the Edge*, etc.)**, Fixer Gigs (81), **Tarot Cards (24)**, and **Cyberpsycho Sightings (17)** — with **46 Choice-Gated / 2nd Mission** unlock rules, **Choice-Locked Loot Warnings**, `In Order` / `A–Z` / `Z–A` sorting, and two-way links with the Catalogue.
 - **Easter Eggs & Secrets (20 walkthroughs):** Step-by-step offline guides including the **Update 2.2 Balatro 10-Joker Hunt** (in sequential order), **FF:06:B5**, **CDPR Dev Room (`605185`)**, **Edgerunners**, **Blade Runner**, **Death Stranding**, and more.
 - **Cyberware Ripperdoc Schematic (122 implants):** Interactive 10-slot body diagram with exact per-slot limits (`Arms 1`, `Frontal Cortex 3`, `Hands 1→2` via **Ambidextrous**, `Skeleton 2→3` via **License to Chrome**), live Capacity & Net RAM meters, and per-tier effect scaling across all 11 in-game tiers (`T1`–`T5++`).
 - **Offline Interactive Map:** Switchable **4K Road & Districts** and **Satellite** maps with 44 unmarked free-roam & Balatro Joker pins, zoom/pan, Inspector mini-map previews, and a persistent **Move pin** editor.
