@@ -769,9 +769,14 @@
           "updatedAt": "2026-12-04T11:56:49.073Z"
         },
         "ncpd-100983": {
+          "collected": false,
+          "note": "",
+          "updatedAt": "2026-12-04T11:59:39.928Z"
+        },
+        "ncpd-100974": {
           "collected": true,
           "note": "",
-          "updatedAt": "2026-12-04T11:59:27.022Z"
+          "updatedAt": "2026-12-04T11:59:44.967Z"
         }
       },
       "perkAmbidextrous": false,
