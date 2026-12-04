@@ -115,47 +115,85 @@ textarea:focus-visible {
   background: var(--bg-canvas);
 }
 
-/* Top Utility Bar */
+/* Top Utility Bar — Clean, Stable Motion Graphics Retouch */
 .topbar {
   height: 46px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 0 14px;
+  gap: 12px;
+  padding: 0 12px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
 }
 
 .nav-tabs {
-  display: flex;
-  align-items: stretch;
-  height: 100%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
   gap: 2px;
   flex-shrink: 0;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.nav-slider {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: calc(100% - 4px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-slider::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
 }
 
 .nav-tab {
+  position: relative;
+  z-index: 1;
   height: 100%;
-  padding: 0 11px;
-  font-size: 13px;
+  padding: 0 10px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   border: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  border-radius: 3px;
+  background: transparent;
   white-space: nowrap;
+  transition: color 160ms ease, transform 110ms ease;
 }
 
 .nav-tab:hover {
   color: var(--text-primary);
 }
 
+.nav-tab:active {
+  transform: scale(0.97);
+}
+
 .nav-tab.active {
   color: var(--text-primary);
-  border-bottom-color: var(--accent);
 }
 
 .search-wrap {
@@ -2938,10 +2976,16 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Standalone NCPD Scanner Hustles Tactical Map
+   Standalone NCPD Scanner Hustles Map (Clean Charcoal / Transit Aesthetic)
    ========================================================================== */
 .ncpd-viewport {
-  background: #0a121c;
+  background: #1b1b1a;
+}
+
+.ncpd-stage {
+  width: auto;
+  height: min(86vh, 92%);
+  max-width: 92%;
 }
 
 .ncpd-legend {
@@ -2953,12 +2997,12 @@ textarea:focus-visible {
   flex-wrap: wrap;
   gap: 10px;
   padding: 6px 10px;
-  background: rgba(12, 21, 32, 0.9);
-  border: 1px solid #2b4766;
+  background: rgba(20, 20, 19, 0.9);
+  border: 1px solid var(--border-strong);
   border-radius: 3px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #cfe3f7;
+  color: #e6e4de;
 }
 
 .ncpd-leg-item {
@@ -2972,76 +3016,93 @@ textarea:focus-visible {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  border: 1px solid #0c1520;
+  border: 1px solid #141413;
 }
 
 .ncpd-pin-org,
-.tag.ncpd-pin-org {
+.mini-tag.ncpd-pin-org {
   border-color: #d97a4a;
   color: #f3a67c;
 }
 
 .ncpd-pin.ncpd-pin-org,
 .ncpd-dot.ncpd-pin-org {
-  background: #3a1d14;
+  background: #2b1912;
   border-color: #e68a5c;
   color: #ffd7c2;
 }
 
 .ncpd-pin-ica,
-.tag.ncpd-pin-ica {
+.mini-tag.ncpd-pin-ica {
   border-color: #c96b63;
   color: #eb938c;
 }
 
 .ncpd-pin.ncpd-pin-ica,
 .ncpd-dot.ncpd-pin-ica {
-  background: #3d181a;
+  background: #2e1516;
   border-color: #e0766e;
   color: #ffd6d3;
 }
 
 .ncpd-pin-rep,
-.tag.ncpd-pin-rep {
+.mini-tag.ncpd-pin-rep {
   border-color: #5ea3e6;
   color: #93c4f5;
 }
 
 .ncpd-pin.ncpd-pin-rep,
 .ncpd-dot.ncpd-pin-rep {
-  background: #142840;
+  background: #142233;
   border-color: #6bb2f5;
   color: #d6ebff;
 }
 
 .ncpd-pin-assault,
-.tag.ncpd-pin-assault {
-  border-color: #59b3a6;
-  color: #8fd4ca;
+.mini-tag.ncpd-pin-assault {
+  border-color: #d4a72c;
+  color: #e8c766;
 }
 
 .ncpd-pin.ncpd-pin-assault,
 .ncpd-dot.ncpd-pin-assault {
-  background: #132d2b;
-  border-color: #67c4b6;
-  color: #d4f5f0;
+  background: #262112;
+  border-color: #d4a72c;
+  color: #f5df9c;
 }
 
 .ncpd-pin.selected {
   background: var(--accent) !important;
-  border-color: #0c1520 !important;
+  border-color: #141413 !important;
   color: var(--accent-text) !important;
 }
 
 /* ==========================================================================
-   Motion-Graphics Choreography Engine (v1.6.0)
-   Crisp kinetic entrances, staggered cascades, accent sweeps & radar pings
+   Motion-Graphics Choreography Engine (Stable, Crisp, Not Overdone)
    ========================================================================== */
 
-@keyframes topbarDrop {
+@keyframes tickDraw {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes crossDraw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes subcatExpand {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
@@ -3052,37 +3113,15 @@ textarea:focus-visible {
 @keyframes stageReveal {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.992);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes sidebarSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes cardCascadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.968);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes rowGlideIn {
   from {
     opacity: 0;
     transform: translateX(-10px);
@@ -3093,86 +3132,130 @@ textarea:focus-visible {
   }
 }
 
-@keyframes navSweep {
+@keyframes cardCascadeIn {
   from {
-    transform: scaleX(0);
-    opacity: 0.4;
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
   }
   to {
-    transform: scaleX(1);
     opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rowGlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
 @keyframes progressSheen {
   0% {
-    transform: translateX(-120%) skewX(-22deg);
+    transform: translateX(-120%) skewX(-20deg);
   }
   100% {
-    transform: translateX(260%) skewX(-22deg);
+    transform: translateX(280%) skewX(-20deg);
   }
 }
 
 @keyframes pinDropIn {
   0% {
     opacity: 0;
-    margin-top: -16px;
+    translate: 0 -16px;
   }
-  65% {
+  70% {
     opacity: 1;
-    margin-top: 2px;
+    translate: 0 2px;
   }
   100% {
     opacity: 1;
-    margin-top: 0;
+    translate: 0 0;
   }
 }
 
-@keyframes ncpdScanSweep {
+@keyframes tickerFlip {
   0% {
-    transform: translateY(-10%);
     opacity: 0;
-  }
-  8% {
-    opacity: 0.55;
-  }
-  92% {
-    opacity: 0.55;
+    transform: translateY(-6px);
   }
   100% {
-    transform: translateY(1100%);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imgReveal {
+  0% {
     opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stepBadgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 @keyframes checkRing {
   0% {
-    box-shadow: 0 0 0 0 rgba(212, 167, 44, 0.65);
+    box-shadow: 0 0 0 0 rgba(212, 167, 44, 0.55);
   }
   100% {
-    box-shadow: 0 0 0 9px rgba(212, 167, 44, 0);
+    box-shadow: 0 0 0 8px rgba(212, 167, 44, 0);
   }
 }
 
 @keyframes schematicNodePulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(212, 167, 44, 0.45);
+    box-shadow: 0 0 0 0 rgba(212, 167, 44, 0.4);
   }
   55% {
-    box-shadow: 0 0 0 6px rgba(212, 167, 44, 0);
+    box-shadow: 0 0 0 5px rgba(212, 167, 44, 0);
   }
 }
 
-@keyframes inspectorBodyIn {
+@keyframes inspectorFieldIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Motion Graphics SVG Tick & Cross Draw-On */
+.tick-path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 0;
+  animation: tickDraw 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cross-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: crossDraw 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Stage wrapper for keyed tab choreography */
@@ -3181,45 +3264,34 @@ textarea:focus-visible {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  animation: stageReveal 260ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.topbar {
-  animation: topbarDrop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: stageReveal 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sidebar {
-  animation: sidebarSlideIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sidebarSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.inspector-body {
-  animation: inspectorBodyIn 240ms cubic-bezier(0.16, 1, 0.3, 1);
+.subcat-list {
+  animation: subcatExpand 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Kinetic underline sweep on active topbar nav tab */
-.nav-tab {
-  position: relative;
+.inspector-scroll > * {
+  animation: inspectorFieldIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.inspector-scroll > *:nth-child(1) { animation-delay: 20ms; }
+.inspector-scroll > *:nth-child(2) { animation-delay: 45ms; }
+.inspector-scroll > *:nth-child(3) { animation-delay: 70ms; }
+.inspector-scroll > *:nth-child(4) { animation-delay: 95ms; }
+.inspector-scroll > *:nth-child(5) { animation-delay: 120ms; }
+.inspector-scroll > *:nth-child(n + 6) { animation-delay: 140ms; }
 
-.nav-tab.active::after {
-  content: '';
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: -1px;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  animation: navSweep 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Staggered motion-graphics card cascades */
+/* Staggered card cascades + sleek ochre top-edge accent sweep */
 .item-card,
 .egg-visual-card,
 .profile-card {
   position: relative;
   overflow: hidden;
-  animation: cardCascadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardCascadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .item-card::before,
@@ -3233,7 +3305,7 @@ textarea:focus-visible {
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 4;
   pointer-events: none;
 }
@@ -3248,49 +3320,43 @@ textarea:focus-visible {
 .item-card:hover,
 .egg-visual-card:hover,
 .profile-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 .item-card:hover .card-thumb img,
 .egg-visual-card:hover .egg-visual-thumb img {
-  transform: scale(1.055);
+  transform: scale(1.045);
 }
 
-.item-card:nth-child(1), .egg-visual-card:nth-child(1), .profile-card:nth-child(1) { animation-delay: 15ms; }
-.item-card:nth-child(2), .egg-visual-card:nth-child(2), .profile-card:nth-child(2) { animation-delay: 35ms; }
-.item-card:nth-child(3), .egg-visual-card:nth-child(3), .profile-card:nth-child(3) { animation-delay: 55ms; }
-.item-card:nth-child(4), .egg-visual-card:nth-child(4), .profile-card:nth-child(4) { animation-delay: 75ms; }
-.item-card:nth-child(5), .egg-visual-card:nth-child(5) { animation-delay: 95ms; }
-.item-card:nth-child(6), .egg-visual-card:nth-child(6) { animation-delay: 115ms; }
-.item-card:nth-child(7), .egg-visual-card:nth-child(7) { animation-delay: 135ms; }
-.item-card:nth-child(8), .egg-visual-card:nth-child(8) { animation-delay: 155ms; }
-.item-card:nth-child(9), .egg-visual-card:nth-child(9) { animation-delay: 175ms; }
-.item-card:nth-child(10), .egg-visual-card:nth-child(10) { animation-delay: 195ms; }
-.item-card:nth-child(11), .egg-visual-card:nth-child(11) { animation-delay: 215ms; }
-.item-card:nth-child(12), .egg-visual-card:nth-child(12) { animation-delay: 235ms; }
-.item-card:nth-child(n + 13), .egg-visual-card:nth-child(n + 13) { animation-delay: 245ms; }
+.item-card:nth-child(1), .egg-visual-card:nth-child(1), .profile-card:nth-child(1) { animation-delay: 10ms; }
+.item-card:nth-child(2), .egg-visual-card:nth-child(2), .profile-card:nth-child(2) { animation-delay: 25ms; }
+.item-card:nth-child(3), .egg-visual-card:nth-child(3), .profile-card:nth-child(3) { animation-delay: 40ms; }
+.item-card:nth-child(4), .egg-visual-card:nth-child(4), .profile-card:nth-child(4) { animation-delay: 55ms; }
+.item-card:nth-child(5), .egg-visual-card:nth-child(5) { animation-delay: 70ms; }
+.item-card:nth-child(6), .egg-visual-card:nth-child(6) { animation-delay: 85ms; }
+.item-card:nth-child(7), .egg-visual-card:nth-child(7) { animation-delay: 100ms; }
+.item-card:nth-child(8), .egg-visual-card:nth-child(8) { animation-delay: 115ms; }
+.item-card:nth-child(n + 9), .egg-visual-card:nth-child(n + 9) { animation-delay: 130ms; }
 
 /* Staggered list & mission group glides */
-.missable-group,
+.missable-quest-card,
 .list-row {
-  animation: rowGlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rowGlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.missable-group:nth-child(1), .list-row:nth-child(1) { animation-delay: 15ms; }
-.missable-group:nth-child(2), .list-row:nth-child(2) { animation-delay: 35ms; }
-.missable-group:nth-child(3), .list-row:nth-child(3) { animation-delay: 55ms; }
-.missable-group:nth-child(4), .list-row:nth-child(4) { animation-delay: 75ms; }
-.missable-group:nth-child(5), .list-row:nth-child(5) { animation-delay: 95ms; }
-.missable-group:nth-child(6), .list-row:nth-child(6) { animation-delay: 115ms; }
-.missable-group:nth-child(n + 7), .list-row:nth-child(n + 7) { animation-delay: 135ms; }
+.missable-quest-card:nth-child(1), .list-row:nth-child(1) { animation-delay: 10ms; }
+.missable-quest-card:nth-child(2), .list-row:nth-child(2) { animation-delay: 25ms; }
+.missable-quest-card:nth-child(3), .list-row:nth-child(3) { animation-delay: 40ms; }
+.missable-quest-card:nth-child(4), .list-row:nth-child(4) { animation-delay: 55ms; }
+.missable-quest-card:nth-child(n + 5), .list-row:nth-child(n + 5) { animation-delay: 70ms; }
 
-/* Progress bar kinetic sheen sweep */
+/* Progress bar kinetic easing + subtle sheen */
 .progress-fill,
 .chrome-meter-fill {
   position: relative;
   overflow: hidden;
-  transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+  transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
 }
 
 .progress-fill::after,
@@ -3298,56 +3364,374 @@ textarea:focus-visible {
   content: '';
   position: absolute;
   inset: 0;
-  width: 45%;
+  width: 40%;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.22) 50%,
     transparent 100%
   );
-  animation: progressSheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: progressSheen 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
 /* Checkbox spring + kinetic confirmation ring */
 .check-btn.checked,
+.list-check.checked,
 .item-check.checked,
-.mission-check.checked {
+.mission-check.checked,
+.card-check.checked,
+.collected-toggle.checked {
   animation:
-    checkPop 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    checkRing 460ms ease-out;
+    checkPop 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    checkRing 420ms ease-out;
 }
 
-/* Map & NCPD pin drop-in cascade + tactical radar sweep */
+/* Collect toggle bar tactile transition */
+.collect-toggle {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 110ms ease;
+}
+
+.collect-toggle:active {
+  transform: scale(0.985);
+}
+
+/* Map & NCPD pin drop-in + clean selected pulse */
 .map-pin,
 .ncpd-pin {
-  animation: pinDropIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pinDropIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .map-pin.selected,
 .ncpd-pin.selected {
-  animation: pinPulse 1.6s ease-out infinite;
-}
-
-.ncpd-viewport::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(107, 178, 245, 0.45) 50%,
-    transparent 100%
-  );
-  animation: ncpdScanSweep 7.5s linear infinite;
-  pointer-events: none;
-  z-index: 4;
+  animation: pinPulse 1.8s ease-out infinite;
 }
 
 /* Cyberware schematic active slot pulse */
 .schematic-node.active {
-  animation: schematicNodePulse 2s ease-out infinite;
+  animation: schematicNodePulse 2.2s ease-out infinite;
+}
+
+/* Search input subtle focus motion */
+.search-input {
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 180ms ease;
+}
+
+.search-input:focus {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* ==========================================================================
+   Extended Studio Motion-Graphics Pack (Kinetic Polish Across Every View)
+   ========================================================================== */
+
+@keyframes pillSnap {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes metaRowIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes subcatItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes schematicPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes triStateFlip {
+  0% {
+    transform: scale(0.96);
+  }
+  55% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Kinetic snap on segmented controls, status pills & tier pills */
+.seg-btn.active,
+.status-pill.active,
+.tier-pill.active {
+  animation: pillSnap 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tactile micro-springs on icon & tool buttons */
+.icon-btn,
+.tool-btn,
+.btn-small,
+.status-pill,
+.clear-filters-btn,
+.link-chip {
+  transition:
+    background-color 130ms ease,
+    border-color 130ms ease,
+    color 130ms ease,
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-btn:active,
+.tool-btn:active,
+.btn-small:active,
+.status-pill:active,
+.clear-filters-btn:active,
+.link-chip:active {
+  transform: scale(0.95);
+}
+
+/* Sidebar category & tri-filter left-edge accent sweep */
+.cat-btn,
+.subcat-btn,
+.tri-filter {
+  position: relative;
+}
+
+.cat-btn::before,
+.subcat-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-btn:hover::before,
+.cat-btn.active::before,
+.subcat-btn:hover::before,
+.subcat-btn.active::before {
+  transform: scaleY(1);
+}
+
+.cat-btn:hover > span:first-child,
+.subcat-btn:hover > span:first-child {
+  transform: translateX(3px);
+}
+
+.cat-btn > span:first-child,
+.subcat-btn > span:first-child {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Odometer vertical ticker flip on live progress numbers */
+.ticker-flip {
+  display: inline-block;
+  animation: tickerFlip 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth cinematic zoom-settle reveal for Inspector images */
+.inspector-pic-img {
+  animation: imgReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Easter Egg & Directions numbered step badges pop-in */
+.step-num,
+.egg-step-num {
+  animation: stepBadgePop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Profile Switcher cards ochre top-edge sweep */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.profile-card:hover::before,
+.profile-card.active::before {
+  transform: scaleX(1);
+}
+
+/* Staggered subcategory accordion cascade */
+.subcat-list > button {
+  animation: subcatItemIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.subcat-list > button:nth-child(1) { animation-delay: 15ms; }
+.subcat-list > button:nth-child(2) { animation-delay: 35ms; }
+.subcat-list > button:nth-child(3) { animation-delay: 55ms; }
+.subcat-list > button:nth-child(4) { animation-delay: 75ms; }
+.subcat-list > button:nth-child(5) { animation-delay: 95ms; }
+.subcat-list > button:nth-child(n + 6) { animation-delay: 115ms; }
+
+/* Tri-state filter kinetic flip on state change */
+.tri-filter.tri-include,
+.tri-filter.tri-exclude {
+  animation: triStateFlip 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Catalogue & Easter Egg cards: bottom-right corner reticle draw-in */
+.item-card::after,
+.egg-visual-card::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  opacity: 0;
+  transform: translate(3px, 3px);
+  transition:
+    opacity 180ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.item-card:hover::after,
+.item-card.selected::after,
+.egg-visual-card:hover::after,
+.egg-visual-card.selected::after {
+  opacity: 0.9;
+  transform: translate(0, 0);
+}
+
+/* Mission & NCPD quest-card hover accent sweep */
+.missable-quest-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.missable-quest-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.missable-quest-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Row hover glide & smooth completion dim */
+.missable-item-row,
+.list-row {
+  border-left: 2px solid transparent;
+}
+
+.missable-item-row:hover,
+.list-row:hover {
+  border-left-color: var(--accent);
+}
+
+.missable-item-row.selected,
+.list-row.selected {
+  border-left-color: var(--accent);
+}
+
+/* Inspector metadata rows sequential glide */
+.meta-table tr {
+  animation: metaRowIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.meta-table tr:nth-child(1) { animation-delay: 25ms; }
+.meta-table tr:nth-child(2) { animation-delay: 50ms; }
+.meta-table tr:nth-child(3) { animation-delay: 75ms; }
+.meta-table tr:nth-child(4) { animation-delay: 100ms; }
+.meta-table tr:nth-child(5) { animation-delay: 125ms; }
+.meta-table tr:nth-child(n + 6) { animation-delay: 150ms; }
+
+/* Link chip kinetic arrow glide */
+.link-chip:hover {
+  transform: translateX(2px);
+  border-color: var(--accent);
+}
+
+.link-chip-meta {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-chip:hover .link-chip-meta {
+  transform: translateX(3px);
+}
+
+/* Smooth zoom/pan stage easing when clicking District focus or +/- */
+.map-stage {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered pin drop-in rain wave across Map & NCPD */
+.map-pin:nth-child(5n + 1), .ncpd-pin:nth-child(5n + 1) { animation-delay: 20ms; }
+.map-pin:nth-child(5n + 2), .ncpd-pin:nth-child(5n + 2) { animation-delay: 60ms; }
+.map-pin:nth-child(5n + 3), .ncpd-pin:nth-child(5n + 3) { animation-delay: 100ms; }
+.map-pin:nth-child(5n + 4), .ncpd-pin:nth-child(5n + 4) { animation-delay: 140ms; }
+.map-pin:nth-child(5n), .ncpd-pin:nth-child(5n) { animation-delay: 180ms; }
+
+.map-pin:hover,
+.ncpd-pin:hover {
+  scale: 1.24;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Cyberware schematic nodes staggered cascade */
+.schematic-node {
+  animation: schematicPopIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.schematic-node:nth-child(1) { animation-delay: 20ms; }
+.schematic-node:nth-child(2) { animation-delay: 45ms; }
+.schematic-node:nth-child(3) { animation-delay: 70ms; }
+.schematic-node:nth-child(4) { animation-delay: 95ms; }
+.schematic-node:nth-child(5) { animation-delay: 120ms; }
+.schematic-node:nth-child(6) { animation-delay: 145ms; }
+.schematic-node:nth-child(n + 7) { animation-delay: 170ms; }
+
+/* Toast kinetic left ochre accent */
+.toast {
+  border-left: 3px solid var(--accent);
 }

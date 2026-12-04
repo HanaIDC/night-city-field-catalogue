@@ -70,8 +70,11 @@ export const MoonIcon: React.FC<IconProps> = ({ size = 14, className }) => (
 );
 
 export const CheckIcon: React.FC<IconProps> = ({ size = 13, className }) => (
-  <svg {...baseProps(size, className)} strokeWidth={1.8}>
-    <path d="M3 8.2l3.2 3.2L13 4.6" />
+  <svg
+    {...baseProps(size, className ? `tick-svg ${className}` : 'tick-svg')}
+    strokeWidth={2}
+  >
+    <path className="tick-path" d="M3 8.2l3.2 3.2L13 4.6" />
   </svg>
 );
 

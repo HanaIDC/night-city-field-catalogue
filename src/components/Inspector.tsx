@@ -146,7 +146,7 @@ export const Inspector: React.FC<InspectorProps> = ({
         </button>
       </div>
 
-      <div className="inspector-scroll">
+      <div key={item.id} className="inspector-scroll">
         <div>
           <div
             className={`inspector-pic-zone${dragOver ? ' drag-over' : ''}`}

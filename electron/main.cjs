@@ -76,12 +76,12 @@ function ensureDataDirs() {
           try { fs.copyFileSync(src, dest); } catch {}
         }
       }
-      // Refresh bundled map assets (e.g. standalone ncpd-tactical.svg)
+      // Refresh bundled map assets
       const bundledMaps = path.join(BUNDLED_DATA_DIR, 'maps');
       if (fs.existsSync(bundledMaps)) {
         for (const file of fs.readdirSync(bundledMaps)) {
           const dest = path.join(MAPS_DIR, file);
-          if (!fs.existsSync(dest) || file.endsWith('.svg')) {
+          if (!fs.existsSync(dest)) {
             try { fs.copyFileSync(path.join(bundledMaps, file), dest); } catch {}
           }
         }
@@ -182,10 +182,10 @@ function loadMapData() {
 function loadNcpdScans() {
   return readJsonSafe(NCPD_SCANS_PATH, {
     schemaVersion: 1,
-    title: 'NCPD Scanner Hustles — Standalone Tactical Dispatch',
-    mapImage: 'ncpd-tactical.svg',
-    mapWidth: 1600,
-    mapHeight: 1600,
+    title: 'NCPD Scanner Hustles — Night City Transit & Sector Map',
+    mapImage: 'night-city-vector.jpg',
+    mapWidth: 3944,
+    mapHeight: 5175,
     scans: []
   });
 }

@@ -255,19 +255,20 @@
         "cw-ram-upgrade": {
           "collected": false,
           "note": "",
-          "updatedAt": "2026-12-03T16:51:47.873Z",
-          "tier": "T5++"
+          "updatedAt": "2026-12-04T01:42:57.406Z",
+          "tier": "T5"
         },
         "cw-cox-2-cybersomatic": {
           "collected": false,
           "note": "",
-          "updatedAt": "2026-12-03T16:19:31.582Z"
+          "updatedAt": "2026-12-04T01:42:50.703Z",
+          "tier": "T5"
         },
         "cw-axolotl": {
           "collected": false,
           "note": "",
-          "updatedAt": "2026-12-03T16:51:36.491Z",
-          "tier": "T4"
+          "updatedAt": "2026-12-04T01:42:52.820Z",
+          "tier": "T5"
         },
         "cw-quantum-tuner": {
           "collected": false,
@@ -308,13 +309,13 @@
         "cw-ram-reallocator": {
           "collected": false,
           "note": "",
-          "updatedAt": "2026-12-03T15:57:40.160Z",
-          "tier": "T5+"
+          "updatedAt": "2026-12-04T01:42:54.531Z",
+          "tier": "T5"
         },
         "cw-bioconductor": {
           "collected": false,
           "note": "",
-          "updatedAt": "2026-12-03T15:57:28.895Z"
+          "updatedAt": "2026-12-04T01:42:37.776Z"
         },
         "cw-camillo-ram-manager": {
           "collected": false,
@@ -370,7 +371,7 @@
         "satori": {
           "collected": true,
           "note": "",
-          "updatedAt": "2026-12-03T18:31:16.385Z"
+          "updatedAt": "2026-12-04T01:44:27.749Z"
         },
         "errata": {
           "collected": true,
@@ -450,7 +451,7 @@
         "main-job-practice-makes-perfect-optional": {
           "collected": true,
           "note": "",
-          "updatedAt": "2026-12-03T18:38:18.486Z"
+          "updatedAt": "2026-12-04T02:07:32.261Z"
         },
         "main-job-the-rescue": {
           "collected": true,

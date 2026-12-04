@@ -28,14 +28,14 @@ const DISTRICTS = [
 ];
 
 const DISTRICT_FOCUS: Record<string, { x: number; y: number; zoom: number }> = {
-  Watson: { x: 35, y: 22, zoom: 2.3 },
-  Westbrook: { x: 58, y: 36, zoom: 2.3 },
-  'City Center': { x: 36, y: 44, zoom: 2.8 },
-  Heywood: { x: 37, y: 60, zoom: 2.6 },
-  'Santo Domingo': { x: 58, y: 60, zoom: 2.3 },
-  Pacifica: { x: 24, y: 74, zoom: 2.7 },
-  Dogtown: { x: 35, y: 75, zoom: 3.1 },
-  Badlands: { x: 78, y: 52, zoom: 1.6 }
+  Watson: { x: 46, y: 28, zoom: 2.0 },
+  Westbrook: { x: 66, y: 46, zoom: 2.1 },
+  'City Center': { x: 38, y: 52, zoom: 2.5 },
+  Heywood: { x: 42, y: 62, zoom: 2.3 },
+  'Santo Domingo': { x: 68, y: 71, zoom: 2.1 },
+  Pacifica: { x: 32, y: 80, zoom: 2.4 },
+  Dogtown: { x: 40, y: 85, zoom: 2.6 },
+  Badlands: { x: 86, y: 58, zoom: 1.5 }
 };
 
 function getScanBadge(type: NcpdScanType): string {
@@ -249,10 +249,12 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
           <div className="sidebar-section-label">NCPD Dispatch</div>
           <div className="progress-box">
             <div className="progress-row">
-              <span className="progress-big">
+              <span key={totalDone} className="progress-big ticker-flip">
                 {totalDone} / {totalCount}
               </span>
-              <span className="progress-pct">{pct}%</span>
+              <span key={`p-${pct}`} className="progress-pct ticker-flip">
+                {pct}%
+              </span>
             </div>
             <div className="progress-track">
               <div className="progress-fill" style={{ width: `${pct}%` }} />
@@ -430,7 +432,7 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
 
             <div
               ref={stageRef}
-              className="map-stage"
+              className="map-stage ncpd-stage"
               style={{
                 aspectRatio: `${ncpdData.mapWidth} / ${ncpdData.mapHeight}`,
                 transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
@@ -518,15 +520,17 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                   const doneInGroup = list.filter((s) => entries[s.id]?.collected).length;
                   const trophy = list[0]?.trophy;
                   return (
-                    <section key={district} className="missable-group">
-                      <div className="missable-group-head">
-                        <span className="missable-quest-name">{district}</span>
-                        <span className="tag">{trophy || 'NCPD Sector'}</span>
-                        <span className="missable-group-count">
+                    <section key={district} className="missable-quest-card">
+                      <div className="missable-quest-header">
+                        <div className="missable-quest-left">
+                          <span className="mini-tag">{trophy || 'NCPD Sector'}</span>
+                          <span className="missable-quest-name">{district}</span>
+                        </div>
+                        <span className="cat-count">
                           {doneInGroup}/{list.length}
                         </span>
                       </div>
-                      <div className="missable-group-list">
+                      <div>
                         {list.map((scan) => {
                           const done = Boolean(entries[scan.id]?.collected);
                           const isSel = selectedId === scan.id;
@@ -538,24 +542,28 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                             >
                               <button
                                 type="button"
-                                className={`check-btn${done ? ' checked' : ''}`}
+                                className={`list-check${done ? ' checked' : ''}`}
                                 aria-label={done ? `Mark ${scan.name} incomplete` : `Mark ${scan.name} complete`}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   onToggleDone(scan.id);
                                 }}
                               >
-                                {done && <CheckIcon size={11} />}
+                                <CheckIcon size={11} />
                               </button>
                               <div className="missable-item-main">
                                 <div className="missable-item-name">{scan.name}</div>
-                                <div className="missable-item-loc">
-                                  {scan.subDistrict} · {scan.location}
-                                </div>
+                                <div className="missable-item-sub">{scan.location}</div>
                               </div>
-                              <div className="list-badges">
-                                <span className={`tag ${getScanPinClass(scan.type)}`}>{scan.type}</span>
-                                {scan.linkedItemId && <span className="tag accent">Iconic</span>}
+                              <div className="list-flags">
+                                <span className={`mini-tag ${getScanPinClass(scan.type)}`}>
+                                  {scan.type}
+                                </span>
+                                {scan.linkedItemId && (
+                                  <span className="mini-tag" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
+                                    Iconic
+                                  </span>
+                                )}
                               </div>
                             </div>
                           );
@@ -572,91 +580,127 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
 
       {selectedScan && (
         <aside className="inspector" aria-label="NCPD scan details">
-          <div className="inspector-head">
-            <div className="inspector-head-info">
-              <div className="inspector-title">{selectedScan.name}</div>
-              <div className="inspector-sub">
-                {selectedScan.type} · {selectedScan.subDistrict}, {selectedScan.district}
-              </div>
-            </div>
+          <div className="inspector-top">
+            <span className="inspector-breadcrumb">
+              NCPD / {selectedScan.district}
+              {selectedScan.subDistrict && selectedScan.subDistrict !== selectedScan.district
+                ? ` / ${selectedScan.subDistrict}`
+                : ''}
+            </span>
             <button
               type="button"
-              className="icon-btn"
+              className="inspector-close"
               onClick={() => setSelectedId(null)}
+              title="Close panel (Esc)"
               aria-label="Close inspector"
             >
-              <CloseIcon size={15} />
+              <CloseIcon size={14} />
             </button>
           </div>
 
-          <div className="inspector-body">
-            <div className="inspector-badges">
-              <span className={`tag ${getScanPinClass(selectedScan.type)}`}>{selectedScan.type}</span>
-              {selectedScan.trophy && <span className="tag">{selectedScan.trophy}</span>}
-              {selectedScan.phantomLiberty && <span className="tag pl">Phantom Liberty</span>}
+          <div key={selectedScan.id} className="inspector-scroll">
+            <div className="inspector-title-row">
+              <h2 className="inspector-name">{selectedScan.name}</h2>
+              <button
+                type="button"
+                className={`collected-toggle${selectedEntry.collected ? ' checked' : ''}`}
+                onClick={() => onToggleDone(selectedScan.id)}
+              >
+                <CheckIcon size={13} />
+                {selectedEntry.collected ? 'Cleared' : 'Clear'}
+              </button>
             </div>
 
-            <button
-              type="button"
-              className={`collect-toggle${selectedEntry.collected ? ' collected' : ''}`}
-              onClick={() => onToggleDone(selectedScan.id)}
-            >
-              <span className={`check-btn${selectedEntry.collected ? ' checked' : ''}`}>
-                {selectedEntry.collected && <CheckIcon size={11} />}
-              </span>
-              <span>{selectedEntry.collected ? 'Cleared (NCPD Completed)' : 'Mark NCPD Scan Cleared'}</span>
-            </button>
+            <table className="meta-table">
+              <tbody>
+                <tr>
+                  <th>Type</th>
+                  <td>
+                    <span className={`mini-tag ${getScanPinClass(selectedScan.type)}`}>
+                      {selectedScan.type}
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>District</th>
+                  <td>
+                    {selectedScan.subDistrict && selectedScan.subDistrict !== selectedScan.district
+                      ? `${selectedScan.subDistrict}, ${selectedScan.district}`
+                      : selectedScan.district}
+                  </td>
+                </tr>
+                {selectedScan.trophy && (
+                  <tr>
+                    <th>Trophy</th>
+                    <td>{selectedScan.trophy}</td>
+                  </tr>
+                )}
+                <tr>
+                  <th>Phantom Liberty</th>
+                  <td>{selectedScan.phantomLiberty ? 'Yes (Dogtown)' : 'No'}</td>
+                </tr>
+                {selectedScan.linkedItemId && itemsById[selectedScan.linkedItemId] && (
+                  <tr>
+                    <th>Iconic Drop</th>
+                    <td>
+                      <button
+                        type="button"
+                        className={`link-chip${entries[selectedScan.linkedItemId]?.collected ? ' done' : ''}`}
+                        onClick={() => onOpenCatalogueItem(selectedScan.linkedItemId!)}
+                        title="Open in Catalogue"
+                      >
+                        <span>{itemsById[selectedScan.linkedItemId].name}</span>
+                        <span className="link-chip-meta">
+                          {entries[selectedScan.linkedItemId]?.collected ? 'Done' : 'Catalogue →'}
+                        </span>
+                      </button>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
 
-            <div className="field">
-              <div className="field-label">Location &amp; Landmark</div>
-              <div className="field-value">{selectedScan.location}</div>
-            </div>
-
-            <div className="field">
-              <div className="field-label">Reward / Loot</div>
-              <div className="field-value">{selectedScan.reward}</div>
-            </div>
-
-            {selectedScan.linkedItemId && itemsById[selectedScan.linkedItemId] && (
-              <div className="field">
-                <div className="field-label">Linked Iconic Weapon</div>
-                <button
-                  type="button"
-                  className="linked-item-row"
-                  onClick={() => onOpenCatalogueItem(selectedScan.linkedItemId!)}
-                >
-                  <span className="linked-item-name">
-                    {itemsById[selectedScan.linkedItemId].name}
-                  </span>
-                  <span className="tag accent">Open in Catalogue →</span>
-                </button>
+            <div className="section-block">
+              <div className="section-heading">
+                <span>Location &amp; Landmark</span>
               </div>
-            )}
+              <div className="directions-box">{selectedScan.location}</div>
+            </div>
+
+            <div className="section-block">
+              <div className="section-heading">
+                <span>Objective / Reward</span>
+              </div>
+              <div className="directions-box">{selectedScan.reward}</div>
+            </div>
 
             {viewMode === 'list' && (
               <button
                 type="button"
-                className="btn"
+                className="btn-small"
                 onClick={() => {
                   setViewMode('map');
-                  window.setTimeout(() => centerOnCoords(selectedScan.x, selectedScan.y, 2.8), 60);
+                  window.setTimeout(() => centerOnCoords(selectedScan.x, selectedScan.y, 2.5), 60);
                 }}
               >
-                Show on NCPD Tactical Map
+                Show on NCPD Map →
               </button>
             )}
 
-            <div className="field">
-              <div className="note-header">
-                <div className="field-label">Side Notes</div>
-                <div className="note-status">
-                  {saveState === 'saving' ? 'Saving...' : saveState === 'saved' ? 'Saved' : ''}
-                </div>
+            <div className="section-block">
+              <div className="section-heading">
+                <span>My side note</span>
+                <span className="save-status">
+                  {saveState === 'saving'
+                    ? 'Saving...'
+                    : saveState === 'saved'
+                      ? 'Saved'
+                      : 'Autosaves'}
+                </span>
               </div>
               <textarea
                 className="note-textarea"
-                rows={4}
-                placeholder="Add personal notes, spawn times, or route reminders..."
+                placeholder="Write your own reminder, enemy tip, or route note..."
                 value={noteDraft}
                 onChange={(e) => handleNoteChange(e.target.value)}
               />

@@ -85,10 +85,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="sidebar-section-label">Progress</div>
         <div className="progress-box">
           <div className="progress-row">
-            <span className="progress-big">
+            <span key={totalCollected} className="progress-big ticker-flip">
               {totalCollected} / {totalCount}
             </span>
-            <span className="progress-pct">{pct}%</span>
+            <span key={`p-${pct}`} className="progress-pct ticker-flip">
+              {pct}%
+            </span>
           </div>
           <div className="progress-track">
             <div className="progress-fill" style={{ width: `${pct}%` }} />

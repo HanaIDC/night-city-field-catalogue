@@ -235,10 +235,12 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
           <div className="sidebar-section-label">100% Completion</div>
           <div className="progress-box">
             <div className="progress-row">
-              <span className="progress-big">
+              <span key={totalDone} className="progress-big ticker-flip">
                 {totalDone} / {totalCount}
               </span>
-              <span className="progress-pct">{pct}%</span>
+              <span key={`p-${pct}`} className="progress-pct ticker-flip">
+                {pct}%
+              </span>
             </div>
             <div className="progress-track">
               <div className="progress-fill" style={{ width: `${pct}%` }} />
@@ -522,7 +524,7 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
             </button>
           </div>
 
-          <div className="inspector-scroll">
+          <div key={selectedMission.id} className="inspector-scroll">
             <div className="inspector-title-row">
               <h2 className="inspector-name">{selectedMission.name}</h2>
               <button

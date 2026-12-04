@@ -95,9 +95,9 @@ export const App: React.FC = () => {
   const [ncpdData, setNcpdData] = useState<NcpdScansData>({
     schemaVersion: 1,
     title: 'NCPD Scanner Hustles',
-    mapImage: 'ncpd-tactical.svg',
-    mapWidth: 1600,
-    mapHeight: 1600,
+    mapImage: 'night-city-vector.jpg',
+    mapWidth: 3944,
+    mapHeight: 5175,
     scans: []
   });
   const [focusedPinId, setFocusedPinId] = useState<string | null>(null);
@@ -124,7 +124,35 @@ export const App: React.FC = () => {
 
   const searchRef = useRef<HTMLInputElement>(null);
   const backupRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const [navIndicator, setNavIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false
+  });
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      const activeBtn = nav.querySelector('.nav-tab.active') as HTMLElement | null;
+      if (!activeBtn) return;
+      setNavIndicator({
+        left: activeBtn.offsetLeft,
+        width: activeBtn.offsetWidth,
+        ready: true
+      });
+    };
+    updateIndicator();
+    const ro = navRef.current ? new ResizeObserver(updateIndicator) : null;
+    if (ro && navRef.current) ro.observe(navRef.current);
+    window.addEventListener('resize', updateIndicator);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [activeTab, catalogue]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -595,7 +623,17 @@ export const App: React.FC = () => {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <nav className="nav-tabs" aria-label="Primary views">
+        <nav ref={navRef} className="nav-tabs" aria-label="Primary views">
+          {navIndicator.ready && (
+            <span
+              className="nav-slider"
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${navIndicator.left}px)`,
+                width: `${navIndicator.width}px`
+              }}
+            />
+          )}
           <button
             type="button"
             className={`nav-tab${activeTab === 'catalogue' ? ' active' : ''}`}
@@ -983,6 +1021,7 @@ export const App: React.FC = () => {
               {activeTab === 'catalogue' ? (
                 prefs.viewMode === 'grid' ? (
                   <ItemGrid
+                    key={`grid-${filters.category}-${filters.subType}-${catalogueSort}`}
                     items={sortedFilteredItems}
                     entries={entries}
                     blockedItemsById={blockedState.blockedItemsById}
@@ -993,6 +1032,7 @@ export const App: React.FC = () => {
                   />
                 ) : (
                   <ItemList
+                    key={`list-${filters.category}-${filters.subType}-${catalogueSort}`}
                     items={sortedFilteredItems}
                     entries={entries}
                     blockedItemsById={blockedState.blockedItemsById}

@@ -43,7 +43,15 @@ export const TriFilterButton: React.FC<TriFilterButtonProps> = ({
       aria-pressed={state !== 'off'}
     >
       <span className="tri-box" aria-hidden="true">
-        {state === 'include' ? '✓' : state === 'exclude' ? '✕' : ''}
+        {state === 'include' ? (
+          <svg className="tick-svg" width={10} height={10} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+            <path className="tick-path" d="M3 8.2l3.2 3.2L13 4.6" />
+          </svg>
+        ) : state === 'exclude' ? (
+          <svg className="cross-svg" width={10} height={10} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.3} strokeLinecap="round">
+            <path className="cross-path" d="M4 4l8 8M12 4l-8 8" />
+          </svg>
+        ) : null}
       </span>
       <span className="tri-label">{label}</span>
       {state !== 'off' && (
