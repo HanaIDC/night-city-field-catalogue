@@ -2983,9 +2983,30 @@ textarea:focus-visible {
 }
 
 .ncpd-stage {
-  width: auto;
-  height: min(86vh, 92%);
+  width: min(74vh, 88%);
+  height: auto !important;
   max-width: 92%;
+}
+
+.ncpd-stage .map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ncpd-district-label {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(var(--inv-pin-scale, 1));
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(210, 232, 250, 0.72);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  z-index: 2;
 }
 
 .ncpd-legend {
@@ -3064,11 +3085,21 @@ textarea:focus-visible {
   color: #e8c766;
 }
 
+.ncpd-leg-org { color: #f3a67c; }
+.ncpd-leg-ica { color: #eb938c; }
+.ncpd-leg-rep { color: #7cc4ff; }
+.ncpd-leg-assault { color: #4fd1ff; }
+
 .ncpd-pin.ncpd-pin-assault,
 .ncpd-dot.ncpd-pin-assault {
-  background: #262112;
-  border-color: #d4a72c;
-  color: #f5df9c;
+  background: #102433;
+  border-color: #4fd1ff;
+  color: #4fd1ff;
+}
+
+.mini-tag.ncpd-pin-assault {
+  border-color: #4fd1ff;
+  color: #7ee0ff;
 }
 
 .ncpd-pin.selected {
