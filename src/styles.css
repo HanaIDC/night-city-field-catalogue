@@ -3701,9 +3701,22 @@ textarea:focus-visible {
   transform: translateX(3px);
 }
 
-/* Smooth zoom/pan stage easing when clicking District focus or +/- */
+/* GPU-composited 120fps map stage (rAF handles smooth zoom/pan easing) */
 .map-stage {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: none !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.map-img {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.map-pin,
+.ncpd-pin {
+  transform: translate(-50%, -50%) scale(var(--inv-pin-scale, 1));
+  will-change: transform;
 }
 
 /* Staggered pin drop-in rain wave across Map & NCPD */

@@ -3,6 +3,7 @@ import type { CatalogueItem, NcpdScanItem, NcpdScansData, NcpdScanType, UserEntr
 import { CheckIcon, CloseIcon } from './Icons';
 import { TriFilterButton, matchesTriFilter, type TriFilterState } from './TriFilterButton';
 import { usePersistedState } from '../utils/usePersistedState';
+import { useSmoothMapViewport } from '../utils/useSmoothMapViewport';
 
 interface NcpdViewProps {
   ncpdData: NcpdScansData;
@@ -76,12 +77,24 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [moveMode, setMoveMode] = useState(false);
 
-  const [scale, setScale] = useState(1.1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [dragging, setDragging] = useState(false);
-  const dragStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const {
+    viewportRef,
+    stageRef,
+    dragging,
+    onMouseDown: handleMouseDown,
+    onMouseMove: handleMouseMove,
+    onMouseUp: handleMouseUp,
+    zoomBy,
+    resetView,
+    centerOnPct,
+    reapplyTransform
+  } = useSmoothMapViewport({ initialScale: 1.05, minScale: 0.85, maxScale: 5.5, disabled: moveMode });
+
+  useEffect(() => {
+    if (viewMode === 'map') {
+      window.requestAnimationFrame(() => reapplyTransform());
+    }
+  }, [viewMode, reapplyTransform]);
 
   const [noteDraft, setNoteDraft] = useState('');
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
@@ -157,8 +170,7 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
     setAssaultFilter('off');
     setIconicFilter('off');
     setPlFilter('off');
-    setScale(1.1);
-    setPan({ x: 0, y: 0 });
+    resetView();
   };
 
   const selectedScan = useMemo(
@@ -190,49 +202,18 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
   };
 
   const centerOnCoords = (xPct: number, yPct: number, targetScale = 2.4) => {
-    const vp = viewportRef.current;
-    const st = stageRef.current;
-    if (!vp || !st) return;
-    const baseW = st.offsetWidth;
-    const baseH = st.offsetHeight;
-    const dx = (0.5 - xPct / 100) * baseW * targetScale;
-    const dy = (0.5 - yPct / 100) * baseH * targetScale;
-    setScale(targetScale);
-    setPan({ x: dx, y: dy });
+    centerOnPct(xPct, yPct, targetScale);
   };
 
   const handleSelectDistrict = (d: string) => {
     setDistrictFilter(d);
     if (d === 'All') {
-      setScale(1.1);
-      setPan({ x: 0, y: 0 });
+      resetView();
     } else if (DISTRICT_FOCUS[d]) {
       const f = DISTRICT_FOCUS[d];
       centerOnCoords(f.x, f.y, f.zoom);
     }
   };
-
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-    setScale((s) => Math.max(0.85, Math.min(5, s * factor)));
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0 || moveMode) return;
-    setDragging(true);
-    dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!dragging) return;
-    setPan({
-      x: dragStartRef.current.panX + (e.clientX - dragStartRef.current.x),
-      y: dragStartRef.current.panY + (e.clientY - dragStartRef.current.y)
-    });
-  };
-
-  const handleMouseUp = () => setDragging(false);
 
   const groupedByDistrict = useMemo(() => {
     const map = new Map<string, NcpdScanItem[]>();
@@ -410,7 +391,6 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
           <div
             ref={viewportRef}
             className={`map-viewport ncpd-viewport${dragging ? ' dragging' : ''}`}
-            onWheel={handleWheel}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
@@ -436,7 +416,6 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
               className="map-stage ncpd-stage"
               style={{
                 aspectRatio: `${ncpdData.mapWidth} / ${ncpdData.mapHeight}`,
-                transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
                 cursor: moveMode ? 'crosshair' : undefined
               }}
               onClick={async (e) => {
@@ -466,8 +445,7 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                     className={`map-pin ncpd-pin ${getScanPinClass(scan.type)}${isSel ? ' selected' : ''}${done ? ' collected' : ''}`}
                     style={{
                       left: `${scan.x}%`,
-                      top: `${scan.y}%`,
-                      transform: `translate(-50%, -50%) scale(${1 / Math.sqrt(scale)})`
+                      top: `${scan.y}%`
                     }}
                     title={`${scan.type}: ${scan.name} (${scan.subDistrict}, ${scan.district})`}
                     onClick={(e) => {
@@ -482,28 +460,13 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
             </div>
 
             <div className="map-controls">
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={() => setScale((s) => Math.min(5, s * 1.25))}
-              >
+              <button type="button" className="tool-btn" onClick={() => zoomBy(1.3)}>
                 +
               </button>
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={() => setScale((s) => Math.max(0.85, s / 1.25))}
-              >
+              <button type="button" className="tool-btn" onClick={() => zoomBy(1 / 1.3)}>
                 −
               </button>
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={() => {
-                  setScale(1.1);
-                  setPan({ x: 0, y: 0 });
-                }}
-              >
+              <button type="button" className="tool-btn" onClick={resetView}>
                 Reset
               </button>
             </div>

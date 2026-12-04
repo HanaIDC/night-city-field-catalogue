@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { usePersistedState } from '../utils/usePersistedState';
+import { useSmoothMapViewport } from '../utils/useSmoothMapViewport';
 import type { MapData, MapPin, MapPinCategory, UserEntry } from '../types';
 import { renderWithMonoCodes } from '../utils/formatText';
 import { CheckIcon, CloseIcon } from './Icons';
@@ -45,7 +46,6 @@ export const MapView: React.FC<MapViewProps> = ({
   const [selectedPinId, setSelectedPinId] = useState<string | null>(
     focusedPinId || mapData.pins[0]?.id || null
   );
-  const stageRef = useRef<HTMLDivElement>(null);
 
   const activeLayer = useMemo(() => {
     const found = mapData.maps?.find((m) => m.id === mapMode);
@@ -66,25 +66,24 @@ export const MapView: React.FC<MapViewProps> = ({
     return { x: pin.x, y: pin.y };
   };
 
-  // Pan & Zoom state
-  const [scale, setScale] = useState(1.25);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [dragging, setDragging] = useState(false);
-  const dragStartRef = useRef({ mx: 0, my: 0, px: 0, py: 0 });
-  const viewportRef = useRef<HTMLDivElement>(null);
+  // Smooth 120fps GPU-composited cursor-anchored Pan & Zoom
+  const {
+    viewportRef,
+    stageRef,
+    dragging,
+    displayZoom,
+    getCurrentScale,
+    onMouseDown: handleMouseDown,
+    onMouseMove: handleMouseMove,
+    onMouseUp: handleMouseUp,
+    zoomBy,
+    resetView,
+    centerOnPct
+  } = useSmoothMapViewport({ initialScale: 1.25, minScale: 0.85, maxScale: 5.5, disabled: moveMode });
 
   const centerOnPin = (pin: MapPin, targetScale = 2.4) => {
-    const vp = viewportRef.current;
-    if (!vp) return;
-    const rect = vp.getBoundingClientRect();
-    const baseSize = Math.min(rect.width, rect.height) * 0.92;
-    const mapW = baseSize;
-    const mapH = baseSize * (activeLayer.height / activeLayer.width);
     const coords = getCoords(pin);
-    const pinOffsetX = ((coords.x - 50) / 100) * mapW * targetScale;
-    const pinOffsetY = ((coords.y - 50) / 100) * mapH * targetScale;
-    setScale(targetScale);
-    setPan({ x: -pinOffsetX, y: -pinOffsetY });
+    centerOnPct(coords.x, coords.y, targetScale);
   };
 
   useEffect(() => {
@@ -122,27 +121,6 @@ export const MapView: React.FC<MapViewProps> = ({
     () => (selectedPinId ? mapData.pins.find((p) => p.id === selectedPinId) || null : null),
     [mapData.pins, selectedPinId]
   );
-
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.18 : 0.85;
-    setScale((prev) => Math.max(0.85, Math.min(4.8, Number((prev * factor).toFixed(2)))));
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('.map-pin')) return;
-    setDragging(true);
-    dragStartRef.current = { mx: e.clientX, my: e.clientY, px: pan.x, py: pan.y };
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!dragging) return;
-    const dx = e.clientX - dragStartRef.current.mx;
-    const dy = e.clientY - dragStartRef.current.my;
-    setPan({ x: dragStartRef.current.px + dx, y: dragStartRef.current.py + dy });
-  };
-
-  const handleMouseUp = () => setDragging(false);
 
   const getPinBadge = (pin: MapPin) => {
     const balatroMatch = pin.id.match(/^pin-balatro-(\d+)$/);
@@ -208,7 +186,7 @@ export const MapView: React.FC<MapViewProps> = ({
                   className={`map-list-btn${isSel ? ' active' : ''}${done ? ' done' : ''}`}
                   onClick={() => {
                     setSelectedPinId(pin.id);
-                    centerOnPin(pin, Math.max(scale, 2.3));
+                    centerOnPin(pin, Math.max(getCurrentScale(), 2.3));
                   }}
                 >
                   <span className="map-list-badge">{getPinBadge(pin)}</span>
@@ -250,14 +228,13 @@ export const MapView: React.FC<MapViewProps> = ({
                 Satellite
               </button>
             </div>
-            <div className="main-meta">{Math.round(scale * 100)}%</div>
+            <div className="main-meta">{displayZoom}%</div>
           </div>
         </div>
 
         <div
           ref={viewportRef}
           className={`map-viewport${dragging ? ' dragging' : ''}`}
-          onWheel={handleWheel}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -268,7 +245,6 @@ export const MapView: React.FC<MapViewProps> = ({
             className="map-stage"
             style={{
               aspectRatio: `${activeLayer.width} / ${activeLayer.height}`,
-              transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
               cursor: moveMode ? 'crosshair' : undefined
             }}
             onClick={async (e) => {
@@ -301,8 +277,7 @@ export const MapView: React.FC<MapViewProps> = ({
                   className={`map-pin${isSel ? ' selected' : ''}${done ? ' collected' : ''}`}
                   style={{
                     left: `${coords.x}%`,
-                    top: `${coords.y}%`,
-                    transform: `translate(-50%, -50%) scale(${1 / Math.sqrt(scale)})`
+                    top: `${coords.y}%`
                   }}
                   title={`${pin.label} — ${pin.district}`}
                   onClick={(e) => {
@@ -317,28 +292,13 @@ export const MapView: React.FC<MapViewProps> = ({
           </div>
 
           <div className="map-controls">
-            <button
-              type="button"
-              className="tool-btn"
-              onClick={() => setScale((s) => Math.min(4.8, Number((s * 1.25).toFixed(2))))}
-            >
+            <button type="button" className="tool-btn" onClick={() => zoomBy(1.3)}>
               +
             </button>
-            <button
-              type="button"
-              className="tool-btn"
-              onClick={() => setScale((s) => Math.max(0.85, Number((s * 0.8).toFixed(2))))}
-            >
+            <button type="button" className="tool-btn" onClick={() => zoomBy(1 / 1.3)}>
               −
             </button>
-            <button
-              type="button"
-              className="tool-btn"
-              onClick={() => {
-                setScale(1.1);
-                setPan({ x: 0, y: 0 });
-              }}
-            >
+            <button type="button" className="tool-btn" onClick={resetView}>
               Reset
             </button>
           </div>

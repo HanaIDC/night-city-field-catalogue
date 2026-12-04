@@ -209,7 +209,6 @@
     "porsche-911-cabriolet": "porsche-911-cabriolet.webp",
     "maxtac-armor-set": "maxtac-armor-set.webp",
     "yorinobus-outfit": "yorinobus-outfit.webp",
-    "wolf-school-jacket": "wolf-school-jacket.webp",
     "legendary-role-sets-fixer-netrunner": "legendary-role-sets-fixer-netrunner.webp"
   },
   "profiles": {
@@ -707,6 +706,21 @@
           "collected": false,
           "note": "",
           "updatedAt": "2026-12-04T02:09:25.315Z"
+        },
+        "ncpd-100885": {
+          "collected": false,
+          "note": "",
+          "updatedAt": "2026-12-04T10:06:51.053Z"
+        },
+        "joker-of-night-city-shirt": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T10:07:48.179Z"
+        },
+        "wolf-school-jacket": {
+          "collected": false,
+          "note": "",
+          "updatedAt": "2026-12-04T10:09:15.276Z"
         }
       },
       "perkAmbidextrous": false,
