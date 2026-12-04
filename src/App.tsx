@@ -26,6 +26,7 @@ import { NcpdView } from './components/NcpdView';
 import { Inspector } from './components/Inspector';
 import { buildMissionLinkIndex } from './utils/missionLinks';
 import { computeBlockedState } from './utils/branchRules';
+import { usePersistedState } from './utils/usePersistedState';
 import { matchesTriFilter } from './components/TriFilterButton';
 import {
   ArchiveIcon,
@@ -115,8 +116,8 @@ export const App: React.FC = () => {
     'catalogue' | 'missable' | 'missions' | 'easter-eggs' | 'chrome' | 'map' | 'ncpd'
   >('catalogue');
   const [searchQuery, setSearchQuery] = useState('');
-  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
-  const [catalogueSort, setCatalogueSort] = useState<SortMode>('order');
+  const [filters, setFilters] = usePersistedState<FilterState>('catalogue_filters', DEFAULT_FILTERS);
+  const [catalogueSort, setCatalogueSort] = usePersistedState<SortMode>('catalogue_sort', 'order');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [picVersions, setPicVersions] = useState<Record<string, number>>({});
   const [backupOpen, setBackupOpen] = useState(false);

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { usePersistedState } from '../utils/usePersistedState';
 import type { CatalogueItem, EasterEggItem, MapData, SortMode, UserEntry } from '../types';
 import { renderWithMonoCodes } from '../utils/formatText';
 import { CheckIcon, CloseIcon, EyeIcon, ImageIcon, NoteIcon, TrashIcon } from './Icons';
@@ -41,11 +42,11 @@ export const EasterEggsView: React.FC<EasterEggsViewProps> = ({
   onDropPicture,
   onRemovePicture
 }) => {
-  const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
-  const [sortMode, setSortMode] = useState<SortMode>('order');
-  const [missableOnly, setMissableOnly] = useState(false);
-  const [plOnly, setPlOnly] = useState(false);
-  const [hasNoteOnly, setHasNoteOnly] = useState(false);
+  const [statusFilter, setStatusFilter] = usePersistedState<'all' | 'left' | 'done'>('eggs_status', 'all');
+  const [sortMode, setSortMode] = usePersistedState<SortMode>('eggs_sort', 'order');
+  const [missableOnly, setMissableOnly] = usePersistedState('eggs_missable', false);
+  const [plOnly, setPlOnly] = usePersistedState('eggs_pl', false);
+  const [hasNoteOnly, setHasNoteOnly] = usePersistedState('eggs_note', false);
   const [selectedId, setSelectedId] = useState<string | null>(
     initialSelectedId || items[0]?.id || null
   );

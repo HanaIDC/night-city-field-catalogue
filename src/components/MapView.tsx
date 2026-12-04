@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { usePersistedState } from '../utils/usePersistedState';
 import type { MapData, MapPin, MapPinCategory, UserEntry } from '../types';
 import { renderWithMonoCodes } from '../utils/formatText';
 import { CheckIcon, CloseIcon } from './Icons';
@@ -37,10 +38,10 @@ export const MapView: React.FC<MapViewProps> = ({
   onUpdatePin,
   onOpenTarget
 }) => {
-  const [mapMode, setMapMode] = useState<'ingame' | 'satellite'>('ingame');
+  const [mapMode, setMapMode] = usePersistedState<'ingame' | 'satellite'>('map_mode', 'ingame');
   const [moveMode, setMoveMode] = useState(false);
-  const [catFilter, setCatFilter] = useState<MapPinCategory | 'All'>('All');
-  const [hideCollected, setHideCollected] = useState(false);
+  const [catFilter, setCatFilter] = usePersistedState<MapPinCategory | 'All'>('map_cat', 'All');
+  const [hideCollected, setHideCollected] = usePersistedState('map_hide_collected', false);
   const [selectedPinId, setSelectedPinId] = useState<string | null>(
     focusedPinId || mapData.pins[0]?.id || null
   );

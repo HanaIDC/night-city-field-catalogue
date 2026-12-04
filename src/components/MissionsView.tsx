@@ -3,6 +3,7 @@ import type { CatalogueItem, MissionItem, MissionType, SortMode, UserEntry } fro
 import { renderWithMonoCodes } from '../utils/formatText';
 import { MISSION_DECISIONS } from '../utils/branchRules';
 import { normalizeQuestTitle } from '../utils/missionLinks';
+import { usePersistedState } from '../utils/usePersistedState';
 import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
 import { TriFilterButton, matchesTriFilter, type TriFilterState } from './TriFilterButton';
 
@@ -43,15 +44,15 @@ export const MissionsView: React.FC<MissionsViewProps> = ({
   onOpenCatalogueItem,
   onSaveNote
 }) => {
-  const [typeFilter, setTypeFilter] = useState<MissionType | 'All'>('All');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
-  const [sortMode, setSortMode] = useState<SortMode>('order');
-  const [plFilter, setPlFilter] = useState<TriFilterState>('off');
-  const [hasLootFilter, setHasLootFilter] = useState<TriFilterState>('off');
-  const [hasChoiceFilter, setHasChoiceFilter] = useState<TriFilterState>('off');
-  const [choiceLockedFilter, setChoiceLockedFilter] = useState<TriFilterState>('off');
-  const [blockedFilter, setBlockedFilter] = useState<TriFilterState>('off');
-  const [hasNoteFilter, setHasNoteFilter] = useState<TriFilterState>('off');
+  const [typeFilter, setTypeFilter] = usePersistedState<MissionType | 'All'>('missions_type', 'All');
+  const [statusFilter, setStatusFilter] = usePersistedState<'all' | 'left' | 'done'>('missions_status', 'all');
+  const [sortMode, setSortMode] = usePersistedState<SortMode>('missions_sort', 'order');
+  const [plFilter, setPlFilter] = usePersistedState<TriFilterState>('missions_pl', 'off');
+  const [hasLootFilter, setHasLootFilter] = usePersistedState<TriFilterState>('missions_loot', 'off');
+  const [hasChoiceFilter, setHasChoiceFilter] = usePersistedState<TriFilterState>('missions_choice', 'off');
+  const [choiceLockedFilter, setChoiceLockedFilter] = usePersistedState<TriFilterState>('missions_gated', 'off');
+  const [blockedFilter, setBlockedFilter] = usePersistedState<TriFilterState>('missions_blocked', 'off');
+  const [hasNoteFilter, setHasNoteFilter] = usePersistedState<TriFilterState>('missions_note', 'off');
   const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId || null);
 
   const resetAllMissionFilters = () => {

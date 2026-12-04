@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { usePersistedState } from '../utils/usePersistedState';
 import type { CyberwareItem, CyberwareSlot, CyberwareTier, Rarity, SortMode, UserEntry } from '../types';
 import { CheckIcon, CloseIcon, NoteIcon } from './Icons';
 
@@ -124,11 +125,11 @@ export const CyberwareView: React.FC<CyberwareViewProps> = ({
   onChangeTier,
   onSaveNote
 }) => {
-  const [slotFilter, setSlotFilter] = useState<CyberwareSlot | 'All'>('All');
-  const [sortMode, setSortMode] = useState<SortMode>('order');
-  const [equipStatus, setEquipStatus] = useState<'all' | 'equipped' | 'unequipped'>('all');
-  const [iconicOnly, setIconicOnly] = useState(false);
-  const [plOnly, setPlOnly] = useState(false);
+  const [slotFilter, setSlotFilter] = usePersistedState<CyberwareSlot | 'All'>('chrome_slot', 'All');
+  const [sortMode, setSortMode] = usePersistedState<SortMode>('chrome_sort', 'order');
+  const [equipStatus, setEquipStatus] = usePersistedState<'all' | 'equipped' | 'unequipped'>('chrome_equip', 'all');
+  const [iconicOnly, setIconicOnly] = usePersistedState('chrome_iconic', false);
+  const [plOnly, setPlOnly] = usePersistedState('chrome_pl', false);
   const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id || null);
 
   const equippedItems = useMemo(

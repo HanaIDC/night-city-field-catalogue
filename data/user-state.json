@@ -702,6 +702,11 @@
           "collected": true,
           "note": "",
           "updatedAt": "2026-12-04T01:26:10.796Z"
+        },
+        "side-job-pisces": {
+          "collected": false,
+          "note": "",
+          "updatedAt": "2026-12-04T02:09:25.315Z"
         }
       },
       "perkAmbidextrous": false,

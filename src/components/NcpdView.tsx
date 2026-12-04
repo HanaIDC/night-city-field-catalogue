@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { CatalogueItem, NcpdScanItem, NcpdScansData, NcpdScanType, UserEntry } from '../types';
 import { CheckIcon, CloseIcon } from './Icons';
 import { TriFilterButton, matchesTriFilter, type TriFilterState } from './TriFilterButton';
+import { usePersistedState } from '../utils/usePersistedState';
 
 interface NcpdViewProps {
   ncpdData: NcpdScansData;
@@ -62,15 +63,15 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
   onUpdateScan,
   onOpenCatalogueItem
 }) => {
-  const [districtFilter, setDistrictFilter] = useState<string>('All');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'left' | 'done'>('all');
-  const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
-  const [orgFilter, setOrgFilter] = useState<TriFilterState>('off');
-  const [icaFilter, setIcaFilter] = useState<TriFilterState>('off');
-  const [repFilter, setRepFilter] = useState<TriFilterState>('off');
-  const [assaultFilter, setAssaultFilter] = useState<TriFilterState>('off');
-  const [iconicFilter, setIconicFilter] = useState<TriFilterState>('off');
-  const [plFilter, setPlFilter] = useState<TriFilterState>('off');
+  const [districtFilter, setDistrictFilter] = usePersistedState<string>('ncpd_district', 'All');
+  const [statusFilter, setStatusFilter] = usePersistedState<'all' | 'left' | 'done'>('ncpd_status', 'all');
+  const [viewMode, setViewMode] = usePersistedState<'map' | 'list'>('ncpd_view', 'map');
+  const [orgFilter, setOrgFilter] = usePersistedState<TriFilterState>('ncpd_org', 'off');
+  const [icaFilter, setIcaFilter] = usePersistedState<TriFilterState>('ncpd_ica', 'off');
+  const [repFilter, setRepFilter] = usePersistedState<TriFilterState>('ncpd_rep', 'off');
+  const [assaultFilter, setAssaultFilter] = usePersistedState<TriFilterState>('ncpd_assault', 'off');
+  const [iconicFilter, setIconicFilter] = usePersistedState<TriFilterState>('ncpd_iconic', 'off');
+  const [plFilter, setPlFilter] = usePersistedState<TriFilterState>('ncpd_pl', 'off');
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [moveMode, setMoveMode] = useState(false);
