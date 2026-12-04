@@ -5,13 +5,15 @@ interface SmoothMapOptions {
   minScale?: number;
   maxScale?: number;
   disabled?: boolean;
+  attachKey?: string;
 }
 
 export function useSmoothMapViewport({
   initialScale = 1.05,
   minScale = 0.85,
   maxScale = 5.5,
-  disabled = false
+  disabled = false,
+  attachKey = 'map'
 }: SmoothMapOptions = {}) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -29,7 +31,7 @@ export function useSmoothMapViewport({
     const st = stageRef.current;
     if (!st) return;
     const { x, y, scale } = cur.current;
-    st.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    st.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale.toFixed(4)})`;
     st.style.setProperty('--inv-pin-scale', (1 / Math.sqrt(scale)).toFixed(4));
   }, []);
 
@@ -101,7 +103,7 @@ export function useSmoothMapViewport({
 
     vp.addEventListener('wheel', onWheel, { passive: false });
     return () => vp.removeEventListener('wheel', onWheel);
-  }, [maxScale, minScale, startAnim]);
+  }, [attachKey, maxScale, minScale, startAnim]);
 
   const onMouseDown = useCallback(
     (e: React.MouseEvent) => {

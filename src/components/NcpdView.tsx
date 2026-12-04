@@ -88,7 +88,13 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
     resetView,
     centerOnPct,
     reapplyTransform
-  } = useSmoothMapViewport({ initialScale: 1.05, minScale: 0.85, maxScale: 5.5, disabled: moveMode });
+  } = useSmoothMapViewport({
+    initialScale: 1.05,
+    minScale: 0.85,
+    maxScale: 5.5,
+    disabled: moveMode,
+    attachKey: viewMode
+  });
 
   useEffect(() => {
     if (viewMode === 'map') {
@@ -435,10 +441,12 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                 draggable={false}
               />
 
-              {filteredScans.map((scan) => {
-                const done = Boolean(entries[scan.id]?.collected);
-                const isSel = selectedId === scan.id;
-                return (
+              {filteredScans
+                .filter((scan) => statusFilter === 'done' || !entries[scan.id]?.collected)
+                .map((scan) => {
+                  const done = Boolean(entries[scan.id]?.collected);
+                  const isSel = selectedId === scan.id;
+                  return (
                   <button
                     key={scan.id}
                     type="button"

@@ -3701,22 +3701,18 @@ textarea:focus-visible {
   transform: translateX(3px);
 }
 
-/* GPU-composited 120fps map stage (rAF handles smooth zoom/pan easing) */
+/* Crisp native-resolution map stage (rAF handles smooth zoom/pan easing without blurry 1x texture lock) */
 .map-stage {
   transition: none !important;
-  will-change: transform;
-  backface-visibility: hidden;
 }
 
 .map-img {
-  backface-visibility: hidden;
-  transform: translateZ(0);
+  image-rendering: auto;
 }
 
 .map-pin,
 .ncpd-pin {
   transform: translate(-50%, -50%) scale(var(--inv-pin-scale, 1));
-  will-change: transform;
 }
 
 /* Staggered pin drop-in rain wave across Map & NCPD */

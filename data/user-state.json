@@ -209,7 +209,8 @@
     "porsche-911-cabriolet": "porsche-911-cabriolet.webp",
     "maxtac-armor-set": "maxtac-armor-set.webp",
     "yorinobus-outfit": "yorinobus-outfit.webp",
-    "legendary-role-sets-fixer-netrunner": "legendary-role-sets-fixer-netrunner.webp"
+    "legendary-role-sets-fixer-netrunner": "legendary-role-sets-fixer-netrunner.webp",
+    "wolf-school-jacket": "wolf-school-jacket.webp"
   },
   "profiles": {
     "playthrough-1": {
@@ -721,6 +722,56 @@
           "collected": false,
           "note": "",
           "updatedAt": "2026-12-04T10:09:15.276Z"
+        },
+        "gig-serious-side-effects": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T10:58:19.421Z"
+        },
+        "side-job-sinnerman": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T10:39:16.214Z"
+        },
+        "ncpd-100993": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T10:39:46.057Z"
+        },
+        "ncpd-101003": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T10:39:55.093Z"
+        },
+        "gig-a-lack-of-empathy": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T11:17:21.264Z"
+        },
+        "gig-an-inconvenient-killer": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T11:26:50.109Z"
+        },
+        "minor-job-welcome-to-paradise": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T11:51:38.045Z"
+        },
+        "ncpd-100961": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T11:55:34.819Z"
+        },
+        "ncpd-100966": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T11:56:49.073Z"
+        },
+        "ncpd-100983": {
+          "collected": true,
+          "note": "",
+          "updatedAt": "2026-12-04T11:59:27.022Z"
         }
       },
       "perkAmbidextrous": false,
