@@ -24,7 +24,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 98,
-      "y": 67.75
+      "y": 67.75,
+      "xSat": 98.5,
+      "ySat": 68.78
     },
     {
       "id": "ncpd-100870",
@@ -45,7 +47,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 65.88,
-      "y": 98
+      "y": 98,
+      "xSat": 66.69,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100846",
@@ -66,7 +70,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 98,
-      "y": 65.78
+      "y": 65.78,
+      "xSat": 98.5,
+      "ySat": 64.95
     },
     {
       "id": "ncpd-100845",
@@ -87,7 +93,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 94.05,
-      "y": 58.64
+      "y": 58.64,
+      "xSat": 86.19,
+      "ySat": 57.97
     },
     {
       "id": "ncpd-101169",
@@ -108,7 +116,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 49.45,
-      "y": 98
+      "y": 98,
+      "xSat": 53.62,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100849",
@@ -129,7 +139,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 89.13,
-      "y": 73.23
+      "y": 73.23,
+      "xSat": 83.79,
+      "ySat": 75.68
     },
     {
       "id": "ncpd-100859",
@@ -150,7 +162,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 98,
-      "y": 81.57
+      "y": 81.57,
+      "xSat": 98.5,
+      "ySat": 82.44
     },
     {
       "id": "ncpd-100875",
@@ -171,7 +185,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 56.98,
-      "y": 98
+      "y": 98,
+      "xSat": 59.27,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100879",
@@ -192,7 +208,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 62.98,
-      "y": 98
+      "y": 98,
+      "xSat": 63.77,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100861",
@@ -213,7 +231,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 70.62
+      "y": 70.62,
+      "xSat": 98.5,
+      "ySat": 72.31
     },
     {
       "id": "ncpd-100877",
@@ -234,7 +254,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 48.14,
-      "y": 98
+      "y": 98,
+      "xSat": 52.7,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100853",
@@ -255,7 +277,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 55.04
+      "y": 55.04,
+      "xSat": 98.5,
+      "ySat": 53.13
     },
     {
       "id": "ncpd-100863",
@@ -276,7 +300,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 65.12
+      "y": 65.12,
+      "xSat": 98.5,
+      "ySat": 63.98
     },
     {
       "id": "ncpd-100868",
@@ -297,7 +323,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 50.44,
-      "y": 94.72
+      "y": 94.72,
+      "xSat": 54.54,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100848",
@@ -318,7 +346,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 47.03
+      "y": 47.03,
+      "xSat": 98.5,
+      "ySat": 46.25
     },
     {
       "id": "ncpd-100855",
@@ -339,7 +369,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 78.47
+      "y": 78.47,
+      "xSat": 98.5,
+      "ySat": 81.85
     },
     {
       "id": "ncpd-100860",
@@ -360,7 +392,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 60.32
+      "y": 60.32,
+      "xSat": 98.5,
+      "ySat": 58.79
     },
     {
       "id": "ncpd-100869",
@@ -381,7 +415,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 52.56,
-      "y": 96.27
+      "y": 96.27,
+      "xSat": 56.17,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100862",
@@ -402,7 +438,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 55.18
+      "y": 55.18,
+      "xSat": 98.5,
+      "ySat": 54.47
     },
     {
       "id": "ncpd-100866",
@@ -423,7 +461,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 57.34,
-      "y": 98
+      "y": 98,
+      "xSat": 59.9,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100847",
@@ -444,7 +484,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 72.36
+      "y": 72.36,
+      "xSat": 98.5,
+      "ySat": 72.35
     },
     {
       "id": "ncpd-100874",
@@ -465,7 +507,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 83.13,
-      "y": 98
+      "y": 98,
+      "xSat": 79.76,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100854",
@@ -486,7 +530,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 96.74,
-      "y": 72.03
+      "y": 72.03,
+      "xSat": 89.51,
+      "ySat": 74.26
     },
     {
       "id": "ncpd-100865",
@@ -507,7 +553,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 74.48,
-      "y": 87.38
+      "y": 87.38,
+      "xSat": 73.21,
+      "ySat": 93.84
     },
     {
       "id": "ncpd-100856",
@@ -528,7 +576,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 84.25,
-      "y": 79.49
+      "y": 79.49,
+      "xSat": 80.52,
+      "ySat": 84.78
     },
     {
       "id": "ncpd-100857",
@@ -549,7 +599,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 84.18,
-      "y": 79.54
+      "y": 79.54,
+      "xSat": 80.47,
+      "ySat": 84.84
     },
     {
       "id": "ncpd-100876",
@@ -570,7 +622,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 41.23,
-      "y": 98
+      "y": 98,
+      "xSat": 47.37,
+      "ySat": 98.5
     },
     {
       "id": "ncpd-100878",
@@ -591,7 +645,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 63.97,
-      "y": 85.43
+      "y": 85.43,
+      "xSat": 65.02,
+      "ySat": 90.4
     },
     {
       "id": "ncpd-100850",
@@ -612,7 +668,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 98,
-      "y": 80.92
+      "y": 80.92,
+      "xSat": 98.5,
+      "ySat": 85.01
     },
     {
       "id": "ncpd-100891",
@@ -633,7 +691,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 44.98,
-      "y": 46.33
+      "y": 46.33,
+      "xSat": 50.63,
+      "ySat": 45.34
     },
     {
       "id": "ncpd-100882",
@@ -654,7 +714,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 45.09,
-      "y": 54.77
+      "y": 54.77,
+      "xSat": 52.28,
+      "ySat": 55.67
     },
     {
       "id": "ncpd-100885",
@@ -675,7 +737,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 50.7,
-      "y": 48.96
+      "y": 48.96,
+      "xSat": 54.73,
+      "ySat": 47.39
     },
     {
       "id": "ncpd-100892",
@@ -696,7 +760,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 38.66,
-      "y": 45.59
+      "y": 45.59,
+      "xSat": 45.96,
+      "ySat": 44.78
     },
     {
       "id": "ncpd-100889",
@@ -717,7 +783,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 31,
-      "y": 54.7
+      "y": 54.7,
+      "xSat": 39.83,
+      "ySat": 55.13
     },
     {
       "id": "ncpd-100893",
@@ -738,7 +806,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 31.82,
-      "y": 47.54
+      "y": 47.54,
+      "xSat": 40.86,
+      "ySat": 46.95
     },
     {
       "id": "ncpd-100890",
@@ -759,7 +829,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 38.52,
-      "y": 53.68
+      "y": 53.68,
+      "xSat": 45.83,
+      "ySat": 54.07
     },
     {
       "id": "ncpd-100888",
@@ -780,7 +852,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 39.51,
-      "y": 48.44
+      "y": 48.44,
+      "xSat": 46.72,
+      "ySat": 47.97
     },
     {
       "id": "ncpd-100886",
@@ -801,7 +875,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 45.8,
-      "y": 47.49
+      "y": 47.49,
+      "xSat": 51.3,
+      "ySat": 46.51
     },
     {
       "id": "ncpd-100880",
@@ -822,7 +898,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 40.1,
-      "y": 54.16
+      "y": 54.16,
+      "xSat": 47.37,
+      "ySat": 54.72
     },
     {
       "id": "ncpd-100883",
@@ -843,7 +921,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 46.68,
-      "y": 50.4
+      "y": 50.4,
+      "xSat": 52.56,
+      "ySat": 50.12
     },
     {
       "id": "ncpd-100884",
@@ -864,7 +944,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 50.58,
-      "y": 53.76
+      "y": 53.76,
+      "xSat": 55.7,
+      "ySat": 53.99
     },
     {
       "id": "ncpd-ica-golden-pacific",
@@ -886,7 +968,9 @@
       "reward": "Sparky (Iconic Power Sniper Rifle — Barghest Heavy boss)",
       "linkedItemId": "sparky",
       "x": 41.2,
-      "y": 83.2
+      "y": 83.2,
+      "xSat": 48.2,
+      "ySat": 84.8
     },
     {
       "id": "ncpd-ica-luxor-spa",
@@ -908,7 +992,9 @@
       "reward": "Agaou (Iconic Throwable Axe — Voodoo Boys boss)",
       "linkedItemId": "agaou",
       "x": 29.8,
-      "y": 88.6
+      "y": 88.6,
+      "xSat": 39.8,
+      "ySat": 90.8
     },
     {
       "id": "ncpd-ica-terra-cognita",
@@ -930,7 +1016,9 @@
       "reward": "Raiju (Iconic Tech SMG — Ross Ulmer)",
       "linkedItemId": "raiju",
       "x": 34.4,
-      "y": 86.8
+      "y": 86.8,
+      "xSat": 44.2,
+      "ySat": 88.2
     },
     {
       "id": "ncpd-100895",
@@ -951,7 +1039,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 42.17,
-      "y": 70.45
+      "y": 70.45,
+      "xSat": 47.85,
+      "ySat": 72.19
     },
     {
       "id": "ncpd-100914",
@@ -973,7 +1063,9 @@
       "reward": "Yinglong (Iconic Smart SMG crafting spec — Denzel Cryer)",
       "linkedItemId": "yinglong",
       "x": 35.13,
-      "y": 70.72
+      "y": 70.72,
+      "xSat": 42.62,
+      "ySat": 73.55
     },
     {
       "id": "ncpd-100909",
@@ -994,7 +1086,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 57.01,
-      "y": 59.96
+      "y": 59.96,
+      "xSat": 58.78,
+      "ySat": 60.45
     },
     {
       "id": "ncpd-100898",
@@ -1015,7 +1109,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 45.33,
-      "y": 62.94
+      "y": 62.94,
+      "xSat": 49.23,
+      "ySat": 63.9
     },
     {
       "id": "ncpd-100907",
@@ -1036,7 +1132,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 65.15,
-      "y": 58.31
+      "y": 58.31,
+      "xSat": 63.12,
+      "ySat": 56.71
     },
     {
       "id": "ncpd-100906",
@@ -1057,7 +1155,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 54.51,
-      "y": 61.18
+      "y": 61.18,
+      "xSat": 56.96,
+      "ySat": 62.08
     },
     {
       "id": "ncpd-100901",
@@ -1078,7 +1178,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 44.01,
-      "y": 68.08
+      "y": 68.08,
+      "xSat": 48.87,
+      "ySat": 69.65
     },
     {
       "id": "ncpd-100902",
@@ -1099,7 +1201,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 43.18,
-      "y": 68.85
+      "y": 68.85,
+      "xSat": 48.36,
+      "ySat": 70.49
     },
     {
       "id": "ncpd-100896",
@@ -1120,7 +1224,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 36.57,
-      "y": 67.08
+      "y": 67.08,
+      "xSat": 43.36,
+      "ySat": 69.44
     },
     {
       "id": "ncpd-100904",
@@ -1141,7 +1247,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 56.12,
-      "y": 52.92
+      "y": 52.92,
+      "xSat": 58.44,
+      "ySat": 51.78
     },
     {
       "id": "ncpd-100908",
@@ -1162,7 +1270,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 55.61,
-      "y": 64.45
+      "y": 64.45,
+      "xSat": 57.08,
+      "ySat": 65.91
     },
     {
       "id": "ncpd-100915",
@@ -1183,7 +1293,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 32.42,
-      "y": 65.95
+      "y": 65.95,
+      "xSat": 40.51,
+      "ySat": 68.84
     },
     {
       "id": "ncpd-100905",
@@ -1204,7 +1316,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 49.58,
-      "y": 57.03
+      "y": 57.03,
+      "xSat": 54.95,
+      "ySat": 57.82
     },
     {
       "id": "ncpd-100912",
@@ -1225,7 +1339,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 31.67,
-      "y": 61.89
+      "y": 61.89,
+      "xSat": 39.64,
+      "ySat": 63.93
     },
     {
       "id": "ncpd-100897",
@@ -1246,7 +1362,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 41.09,
-      "y": 57.44
+      "y": 57.44,
+      "xSat": 46.73,
+      "ySat": 58.03
     },
     {
       "id": "ncpd-100913",
@@ -1267,7 +1385,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 34.64,
-      "y": 63.67
+      "y": 63.67,
+      "xSat": 41.71,
+      "ySat": 65.69
     },
     {
       "id": "ncpd-100900",
@@ -1288,7 +1408,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 49.9,
-      "y": 66.75
+      "y": 66.75,
+      "xSat": 53.15,
+      "ySat": 68.22
     },
     {
       "id": "ncpd-100903",
@@ -1309,7 +1431,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 46.27,
-      "y": 70.53
+      "y": 70.53,
+      "xSat": 50.94,
+      "ySat": 71.99
     },
     {
       "id": "ncpd-100911",
@@ -1330,7 +1454,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 27.78,
-      "y": 63.82
+      "y": 63.82,
+      "xSat": 37.11,
+      "ySat": 66.73
     },
     {
       "id": "ncpd-100927",
@@ -1352,7 +1478,9 @@
       "reward": "Moron Labe (Iconic Power Assault Rifle crafting spec — Anton Kolev)",
       "linkedItemId": "moron-labe",
       "x": 21.8,
-      "y": 86.36
+      "y": 86.36,
+      "xSat": 32.6,
+      "ySat": 93.03
     },
     {
       "id": "ncpd-100923",
@@ -1373,7 +1501,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 27.24,
-      "y": 79.44
+      "y": 79.44,
+      "xSat": 36.86,
+      "ySat": 85.49
     },
     {
       "id": "ncpd-100924",
@@ -1394,7 +1524,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 39.09,
-      "y": 77.48
+      "y": 77.48,
+      "xSat": 46.03,
+      "ySat": 79.82
     },
     {
       "id": "ncpd-100921",
@@ -1415,7 +1547,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 34.98,
-      "y": 80.2
+      "y": 80.2,
+      "xSat": 42.79,
+      "ySat": 86.22
     },
     {
       "id": "ncpd-100920",
@@ -1436,7 +1570,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 35.86,
-      "y": 79.84
+      "y": 79.84,
+      "xSat": 43.46,
+      "ySat": 85.4
     },
     {
       "id": "ncpd-100919",
@@ -1457,7 +1593,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 43.42,
-      "y": 79.1
+      "y": 79.1,
+      "xSat": 49.38,
+      "ySat": 80.82
     },
     {
       "id": "ncpd-100926",
@@ -1478,7 +1616,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 21.96,
-      "y": 82.06
+      "y": 82.06,
+      "xSat": 32.7,
+      "ySat": 88.23
     },
     {
       "id": "ncpd-100929",
@@ -1499,7 +1639,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 20.18,
-      "y": 79.16
+      "y": 79.16,
+      "xSat": 31.43,
+      "ySat": 85.08
     },
     {
       "id": "ncpd-100931",
@@ -1520,7 +1662,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 27.66,
-      "y": 88.52
+      "y": 88.52,
+      "xSat": 37.06,
+      "ySat": 95.3
     },
     {
       "id": "ncpd-100918",
@@ -1541,7 +1685,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 46.72,
-      "y": 77.14
+      "y": 77.14,
+      "xSat": 51.75,
+      "ySat": 78.71
     },
     {
       "id": "ncpd-100922",
@@ -1562,7 +1708,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 51.18,
-      "y": 78.37
+      "y": 78.37,
+      "xSat": 55.06,
+      "ySat": 80.05
     },
     {
       "id": "ncpd-101355",
@@ -1583,7 +1731,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 43.89,
-      "y": 76.88
+      "y": 76.88,
+      "xSat": 49.64,
+      "ySat": 78.54
     },
     {
       "id": "ncpd-100960",
@@ -1604,7 +1754,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 85.04,
-      "y": 73.89
+      "y": 73.89,
+      "xSat": 80.7,
+      "ySat": 76.33
     },
     {
       "id": "ncpd-100934",
@@ -1626,7 +1778,9 @@
       "reward": "Comrade's Hammer (Iconic Tech Revolver crafting spec — Darius Miles)",
       "linkedItemId": "comrades-hammer",
       "x": 62.16,
-      "y": 67.6
+      "y": 67.6,
+      "xSat": 61.78,
+      "ySat": 69.39
     },
     {
       "id": "ncpd-100952",
@@ -1647,7 +1801,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 67.41,
-      "y": 80.57
+      "y": 80.57,
+      "xSat": 67.66,
+      "ySat": 85.43
     },
     {
       "id": "ncpd-100955",
@@ -1668,7 +1824,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 71.1,
-      "y": 76.8
+      "y": 76.8,
+      "xSat": 70.31,
+      "ySat": 80.51
     },
     {
       "id": "ncpd-100937",
@@ -1689,7 +1847,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 54.45,
-      "y": 74.38
+      "y": 74.38,
+      "xSat": 57.14,
+      "ySat": 75.98
     },
     {
       "id": "ncpd-100956",
@@ -1710,7 +1870,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 71.49,
-      "y": 76.59
+      "y": 76.59,
+      "xSat": 70.58,
+      "ySat": 80.12
     },
     {
       "id": "ncpd-100944",
@@ -1731,7 +1893,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 73.27,
-      "y": 62.05
+      "y": 62.05,
+      "xSat": 69.14,
+      "ySat": 60.91
     },
     {
       "id": "ncpd-100954",
@@ -1752,7 +1916,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 81.37,
-      "y": 79.38
+      "y": 79.38,
+      "xSat": 78.4,
+      "ySat": 84.95
     },
     {
       "id": "ncpd-100938",
@@ -1773,7 +1939,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 61.98,
-      "y": 77.71
+      "y": 77.71,
+      "xSat": 62.92,
+      "ySat": 80.25
     },
     {
       "id": "ncpd-100946",
@@ -1794,7 +1962,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 78.95,
-      "y": 73.35
+      "y": 73.35,
+      "xSat": 75.98,
+      "ySat": 74.92
     },
     {
       "id": "ncpd-100940",
@@ -1815,7 +1985,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 58.05,
-      "y": 77.81
+      "y": 77.81,
+      "xSat": 59.97,
+      "ySat": 79.84
     },
     {
       "id": "ncpd-100950",
@@ -1836,7 +2008,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 70.06,
-      "y": 72.75
+      "y": 72.75,
+      "xSat": 69.15,
+      "ySat": 74.67
     },
     {
       "id": "ncpd-100949",
@@ -1857,7 +2031,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 76.26,
-      "y": 67.68
+      "y": 67.68,
+      "xSat": 73.69,
+      "ySat": 68.63
     },
     {
       "id": "ncpd-100953",
@@ -1878,7 +2054,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 88.48,
-      "y": 66.05
+      "y": 66.05,
+      "xSat": 82.8,
+      "ySat": 66.66
     },
     {
       "id": "ncpd-100942",
@@ -1899,7 +2077,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 71.06,
-      "y": 67.74
+      "y": 67.74,
+      "xSat": 69.38,
+      "ySat": 68.88
     },
     {
       "id": "ncpd-100932",
@@ -1920,7 +2100,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 61.24,
-      "y": 63.37
+      "y": 63.37,
+      "xSat": 61.18,
+      "ySat": 64.51
     },
     {
       "id": "ncpd-100948",
@@ -1941,7 +2123,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 82.42,
-      "y": 67.05
+      "y": 67.05,
+      "xSat": 78.32,
+      "ySat": 67.83
     },
     {
       "id": "ncpd-100933",
@@ -1962,7 +2146,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 57.99,
-      "y": 66
+      "y": 66,
+      "xSat": 58.64,
+      "ySat": 67.72
     },
     {
       "id": "ncpd-100958",
@@ -1983,7 +2169,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 68.89,
-      "y": 80.8
+      "y": 80.8,
+      "xSat": 68.87,
+      "ySat": 86.06
     },
     {
       "id": "ncpd-100947",
@@ -2004,7 +2192,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 83.94,
-      "y": 69.67
+      "y": 69.67,
+      "xSat": 79.67,
+      "ySat": 70.92
     },
     {
       "id": "ncpd-100941",
@@ -2025,7 +2215,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 63.71,
-      "y": 79.35
+      "y": 79.35,
+      "xSat": 64.49,
+      "ySat": 82.7
     },
     {
       "id": "ncpd-100936",
@@ -2046,7 +2238,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 56.66,
-      "y": 72
+      "y": 72,
+      "xSat": 58.26,
+      "ySat": 73.85
     },
     {
       "id": "ncpd-100957",
@@ -2067,7 +2261,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 74.09,
-      "y": 74.12
+      "y": 74.12,
+      "xSat": 72.33,
+      "ySat": 75.91
     },
     {
       "id": "ncpd-100844",
@@ -2088,7 +2284,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 90.02,
-      "y": 64.5
+      "y": 64.5,
+      "xSat": 83.74,
+      "ySat": 64.75
     },
     {
       "id": "ncpd-100951",
@@ -2109,7 +2307,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 69.19,
-      "y": 77.45
+      "y": 77.45,
+      "xSat": 68.86,
+      "ySat": 81.34
     },
     {
       "id": "ncpd-100945",
@@ -2130,7 +2330,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 74.88,
-      "y": 73.31
+      "y": 73.31,
+      "xSat": 72.91,
+      "ySat": 74.89
     },
     {
       "id": "ncpd-100939",
@@ -2151,7 +2353,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 57.24,
-      "y": 67.17
+      "y": 67.17,
+      "xSat": 58.11,
+      "ySat": 69.02
     },
     {
       "id": "ncpd-100987",
@@ -2173,7 +2377,9 @@
       "reward": "Buzzsaw (Iconic Power SMG crafting spec — Yelena Sidorova)",
       "linkedItemId": "buzzsaw",
       "x": 39.55,
-      "y": 21.66
+      "y": 21.66,
+      "xSat": 45.57,
+      "ySat": 20.06
     },
     {
       "id": "ncpd-100989",
@@ -2194,7 +2400,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 49.41,
-      "y": 24.86
+      "y": 24.86,
+      "xSat": 53.8,
+      "ySat": 21.2
     },
     {
       "id": "ncpd-100971",
@@ -2215,7 +2423,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 40.74,
-      "y": 35.22
+      "y": 35.22,
+      "xSat": 48.96,
+      "ySat": 29.73
     },
     {
       "id": "ncpd-100977",
@@ -2236,7 +2446,9 @@
       "phantomLiberty": false,
       "reward": "Organized Crime boss loot, high-tier stash & eddies",
       "x": 40.97,
-      "y": 37.34
+      "y": 37.34,
+      "xSat": 48.23,
+      "ySat": 33.64
     },
     {
       "id": "ncpd-100986",
@@ -2258,7 +2470,9 @@
       "reward": "Buzzsaw (Iconic Power SMG crafting spec — Yelena Sidorova)",
       "linkedItemId": "buzzsaw",
       "x": 40.17,
-      "y": 23.47
+      "y": 23.47,
+      "xSat": 46.48,
+      "ySat": 20.93
     },
     {
       "id": "ncpd-100984",
@@ -2279,7 +2493,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 42.56,
-      "y": 34.85
+      "y": 34.85,
+      "xSat": 50.67,
+      "ySat": 28.91
     },
     {
       "id": "ncpd-101004",
@@ -2300,7 +2516,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 53.7,
-      "y": 7.75
+      "y": 7.75,
+      "xSat": 54.61,
+      "ySat": 8.56
     },
     {
       "id": "ncpd-100993",
@@ -2321,7 +2539,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 59.48,
-      "y": 20.2
+      "y": 20.2,
+      "xSat": 62.45,
+      "ySat": 20.83
     },
     {
       "id": "ncpd-100995",
@@ -2342,7 +2562,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 45.14,
-      "y": 20
+      "y": 20,
+      "xSat": 49.31,
+      "ySat": 19.17
     },
     {
       "id": "ncpd-101003",
@@ -2363,7 +2585,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 53.34,
-      "y": 22.25
+      "y": 22.25,
+      "xSat": 57.42,
+      "ySat": 21.31
     },
     {
       "id": "ncpd-100975",
@@ -2384,7 +2608,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 48.26,
-      "y": 39.54
+      "y": 39.54,
+      "xSat": 53.07,
+      "ySat": 37.04
     },
     {
       "id": "ncpd-100963",
@@ -2405,7 +2631,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 52.22,
-      "y": 36.13
+      "y": 36.13,
+      "xSat": 56.1,
+      "ySat": 31.82
     },
     {
       "id": "ncpd-100973",
@@ -2426,7 +2654,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 35.52,
-      "y": 42.42
+      "y": 42.42,
+      "xSat": 43.62,
+      "ySat": 41.18
     },
     {
       "id": "ncpd-100966",
@@ -2447,7 +2677,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 49.32,
-      "y": 38.03
+      "y": 38.03,
+      "xSat": 54.06,
+      "ySat": 34.14
     },
     {
       "id": "ncpd-100991",
@@ -2468,7 +2700,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 51.81,
-      "y": 13.09
+      "y": 13.09,
+      "xSat": 53.13,
+      "ySat": 14.52
     },
     {
       "id": "ncpd-100976",
@@ -2489,7 +2723,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 36.13,
-      "y": 36.45
+      "y": 36.45,
+      "xSat": 44.66,
+      "ySat": 32.74
     },
     {
       "id": "ncpd-100978",
@@ -2510,7 +2746,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 38.4,
-      "y": 39.43
+      "y": 39.43,
+      "xSat": 45.83,
+      "ySat": 37.6
     },
     {
       "id": "ncpd-100964",
@@ -2531,7 +2769,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 53.01,
-      "y": 32.08
+      "y": 32.08,
+      "xSat": 56,
+      "ySat": 26.67
     },
     {
       "id": "ncpd-100962",
@@ -2552,7 +2792,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 54.78,
-      "y": 30.03
+      "y": 30.03,
+      "xSat": 58.31,
+      "ySat": 28.08
     },
     {
       "id": "ncpd-100843",
@@ -2573,7 +2815,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 58.87,
-      "y": 26.96
+      "y": 26.96,
+      "xSat": 61.96,
+      "ySat": 27.66
     },
     {
       "id": "ncpd-100988",
@@ -2594,7 +2838,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 42.88,
-      "y": 33.12
+      "y": 33.12,
+      "xSat": 51.03,
+      "ySat": 26.88
     },
     {
       "id": "ncpd-100982",
@@ -2615,7 +2861,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 43.55,
-      "y": 38.62
+      "y": 38.62,
+      "xSat": 49.67,
+      "ySat": 36.5
     },
     {
       "id": "ncpd-101002",
@@ -2636,7 +2884,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 47.2,
-      "y": 25.25
+      "y": 25.25,
+      "xSat": 52.13,
+      "ySat": 21.3
     },
     {
       "id": "ncpd-100990",
@@ -2657,7 +2907,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 42.66,
-      "y": 22.29
+      "y": 22.29,
+      "xSat": 48.05,
+      "ySat": 20.25
     },
     {
       "id": "ncpd-100961",
@@ -2678,7 +2930,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 50.86,
-      "y": 41.1
+      "y": 41.1,
+      "xSat": 54.76,
+      "ySat": 38.33
     },
     {
       "id": "ncpd-100974",
@@ -2699,7 +2953,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 46.74,
-      "y": 38.32
+      "y": 38.32,
+      "xSat": 52.17,
+      "ySat": 35.04
     },
     {
       "id": "ncpd-100980",
@@ -2720,7 +2976,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 42.25,
-      "y": 37.67
+      "y": 37.67,
+      "xSat": 49.05,
+      "ySat": 34.27
     },
     {
       "id": "ncpd-100968",
@@ -2741,7 +2999,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 50.17,
-      "y": 34.35
+      "y": 34.35,
+      "xSat": 53.8,
+      "ySat": 27.86
     },
     {
       "id": "ncpd-100997",
@@ -2762,7 +3022,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 50.43,
-      "y": 17.76
+      "y": 17.76,
+      "xSat": 53.06,
+      "ySat": 17.57
     },
     {
       "id": "ncpd-100972",
@@ -2783,7 +3045,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 35.08,
-      "y": 36.56
+      "y": 36.56,
+      "xSat": 43.8,
+      "ySat": 33.07
     },
     {
       "id": "ncpd-101000",
@@ -2804,7 +3068,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 62.31,
-      "y": 22.08
+      "y": 22.08,
+      "xSat": 64.61,
+      "ySat": 22.77
     },
     {
       "id": "ncpd-100996",
@@ -2825,7 +3091,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 45.21,
-      "y": 30.9
+      "y": 30.9,
+      "xSat": 51.57,
+      "ySat": 24.83
     },
     {
       "id": "ncpd-100965",
@@ -2846,7 +3114,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 53.07,
-      "y": 34.7
+      "y": 34.7,
+      "xSat": 56.63,
+      "ySat": 30.34
     },
     {
       "id": "ncpd-101357",
@@ -2867,7 +3137,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 53.81,
-      "y": 34.99
+      "y": 34.99,
+      "xSat": 57.29,
+      "ySat": 31.15
     },
     {
       "id": "ncpd-100981",
@@ -2888,7 +3160,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 46.7,
-      "y": 35.97
+      "y": 35.97,
+      "xSat": 52.63,
+      "ySat": 30.41
     },
     {
       "id": "ncpd-100992",
@@ -2909,7 +3183,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 56.15,
-      "y": 19.83
+      "y": 19.83,
+      "xSat": 59.66,
+      "ySat": 19.73
     },
     {
       "id": "ncpd-100983",
@@ -2930,7 +3206,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 46.78,
-      "y": 37.34
+      "y": 37.34,
+      "xSat": 52.48,
+      "ySat": 32.82
     },
     {
       "id": "ncpd-101024",
@@ -2952,7 +3230,9 @@
       "reward": "Sovereign (Iconic Power Double-Barrel Shotgun crafting spec — Shinobu Imai)",
       "linkedItemId": "sovereign",
       "x": 62.59,
-      "y": 50.52
+      "y": 50.52,
+      "xSat": 62.25,
+      "ySat": 47.62
     },
     {
       "id": "ncpd-101029",
@@ -2974,7 +3254,9 @@
       "reward": "The Headsman (Iconic Power Shotgun crafting spec — Denki Hachi)",
       "linkedItemId": "the-headsman",
       "x": 75.43,
-      "y": 35.55
+      "y": 35.55,
+      "xSat": 73.6,
+      "ySat": 34.2
     },
     {
       "id": "ncpd-101017",
@@ -2995,7 +3277,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 64.73,
-      "y": 55.02
+      "y": 55.02,
+      "xSat": 62.72,
+      "ySat": 52.77
     },
     {
       "id": "ncpd-101025",
@@ -3016,7 +3300,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 77.66,
-      "y": 52.13
+      "y": 52.13,
+      "xSat": 73.11,
+      "ySat": 50.55
     },
     {
       "id": "ncpd-101015",
@@ -3037,7 +3323,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 58.47,
-      "y": 45.86
+      "y": 45.86,
+      "xSat": 59.52,
+      "ySat": 41.42
     },
     {
       "id": "ncpd-101027",
@@ -3058,7 +3346,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 70.97,
-      "y": 40.09
+      "y": 40.09,
+      "xSat": 70.1,
+      "ySat": 39.01
     },
     {
       "id": "ncpd-101010",
@@ -3079,7 +3369,9 @@
       "phantomLiberty": false,
       "reward": "Hidden NCPD stash, archived shard & eddies",
       "x": 80.71,
-      "y": 60.2
+      "y": 60.2,
+      "xSat": 74.74,
+      "ySat": 58.63
     },
     {
       "id": "ncpd-101021",
@@ -3100,7 +3392,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 61.54,
-      "y": 45.64
+      "y": 45.64,
+      "xSat": 61.84,
+      "ySat": 41.19
     },
     {
       "id": "ncpd-101007",
@@ -3121,7 +3415,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 78.84,
-      "y": 56.49
+      "y": 56.49,
+      "xSat": 72.86,
+      "ySat": 54.14
     },
     {
       "id": "ncpd-101018",
@@ -3142,7 +3438,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 60.4,
-      "y": 48.12
+      "y": 48.12,
+      "xSat": 60.99,
+      "ySat": 44.14
     },
     {
       "id": "ncpd-101012",
@@ -3163,7 +3461,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 66.33,
-      "y": 50.2
+      "y": 50.2,
+      "xSat": 64.63,
+      "ySat": 47.45
     },
     {
       "id": "ncpd-101006",
@@ -3184,7 +3484,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 79.31,
-      "y": 62.59
+      "y": 62.59,
+      "xSat": 74.31,
+      "ySat": 61.81
     },
     {
       "id": "ncpd-101009",
@@ -3205,7 +3507,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 68.8,
-      "y": 57.47
+      "y": 57.47,
+      "xSat": 64.96,
+      "ySat": 55
     },
     {
       "id": "ncpd-101016",
@@ -3226,7 +3530,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 61.09,
-      "y": 53.08
+      "y": 53.08,
+      "xSat": 60.98,
+      "ySat": 51.01
     },
     {
       "id": "ncpd-101011",
@@ -3247,7 +3553,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 82.91,
-      "y": 61.95
+      "y": 61.95,
+      "xSat": 77.21,
+      "ySat": 61.16
     },
     {
       "id": "ncpd-101020",
@@ -3268,7 +3576,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 58.97,
-      "y": 47
+      "y": 47,
+      "xSat": 59.9,
+      "ySat": 42.7
     },
     {
       "id": "ncpd-101028",
@@ -3289,7 +3599,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 80.06,
-      "y": 39.07
+      "y": 39.07,
+      "xSat": 77.23,
+      "ySat": 38.48
     },
     {
       "id": "ncpd-101014",
@@ -3310,7 +3622,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 67.53,
-      "y": 43.49
+      "y": 43.49,
+      "xSat": 66.85,
+      "ySat": 41.03
     },
     {
       "id": "ncpd-101023",
@@ -3331,7 +3645,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 60.34,
-      "y": 36.85
+      "y": 36.85,
+      "xSat": 61.94,
+      "ySat": 33.86
     },
     {
       "id": "ncpd-101019",
@@ -3352,7 +3668,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 67.59,
-      "y": 54.13
+      "y": 54.13,
+      "xSat": 64.36,
+      "ySat": 51.41
     },
     {
       "id": "ncpd-101008",
@@ -3373,7 +3691,9 @@
       "phantomLiberty": false,
       "reward": "NCPD bounty, eddies, street cred & container loot",
       "x": 72.17,
-      "y": 56.02
+      "y": 56.02,
+      "xSat": 67.03,
+      "ySat": 52.97
     }
   ]
 }

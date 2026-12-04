@@ -245,6 +245,8 @@ export interface NcpdScanItem {
   linkedItemId?: string;
   x: number;
   y: number;
+  xSat?: number;
+  ySat?: number;
 }
 
 export interface NcpdScansData {
@@ -317,7 +319,10 @@ export interface TrackerAPI {
     pinId: string,
     patch: Partial<Pick<MapPin, 'x' | 'y' | 'xInGame' | 'yInGame'>>
   ) => Promise<MapPin>;
-  updateNcpdScan: (scanId: string, patch: { x?: number; y?: number }) => Promise<NcpdScanItem>;
+  updateNcpdScan: (
+    scanId: string,
+    patch: { x?: number; y?: number; xSat?: number; ySat?: number }
+  ) => Promise<NcpdScanItem>;
   getPathForFile: (file: File) => string;
 }
 
