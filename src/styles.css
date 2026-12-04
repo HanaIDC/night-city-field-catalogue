@@ -3032,3 +3032,322 @@ textarea:focus-visible {
   border-color: #0c1520 !important;
   color: var(--accent-text) !important;
 }
+
+/* ==========================================================================
+   Motion-Graphics Choreography Engine (v1.6.0)
+   Crisp kinetic entrances, staggered cascades, accent sweeps & radar pings
+   ========================================================================== */
+
+@keyframes topbarDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sidebarSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardCascadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.968);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rowGlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes navSweep {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes progressSheen {
+  0% {
+    transform: translateX(-120%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes pinDropIn {
+  0% {
+    opacity: 0;
+    margin-top: -16px;
+  }
+  65% {
+    opacity: 1;
+    margin-top: 2px;
+  }
+  100% {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+
+@keyframes ncpdScanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.55;
+  }
+  92% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
+
+@keyframes checkRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 167, 44, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgba(212, 167, 44, 0);
+  }
+}
+
+@keyframes schematicNodePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 167, 44, 0.45);
+  }
+  55% {
+    box-shadow: 0 0 0 6px rgba(212, 167, 44, 0);
+  }
+}
+
+@keyframes inspectorBodyIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stage wrapper for keyed tab choreography */
+.view-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: stageReveal 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.topbar {
+  animation: topbarDrop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar {
+  animation: sidebarSlideIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.inspector-body {
+  animation: inspectorBodyIn 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Kinetic underline sweep on active topbar nav tab */
+.nav-tab {
+  position: relative;
+}
+
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: navSweep 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered motion-graphics card cascades */
+.item-card,
+.egg-visual-card,
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  animation: cardCascadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.item-card::before,
+.egg-visual-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.item-card:hover::before,
+.egg-visual-card:hover::before,
+.item-card.selected::before,
+.egg-visual-card.selected::before {
+  transform: scaleX(1);
+}
+
+.item-card:hover,
+.egg-visual-card:hover,
+.profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+}
+
+.item-card:hover .card-thumb img,
+.egg-visual-card:hover .egg-visual-thumb img {
+  transform: scale(1.055);
+}
+
+.item-card:nth-child(1), .egg-visual-card:nth-child(1), .profile-card:nth-child(1) { animation-delay: 15ms; }
+.item-card:nth-child(2), .egg-visual-card:nth-child(2), .profile-card:nth-child(2) { animation-delay: 35ms; }
+.item-card:nth-child(3), .egg-visual-card:nth-child(3), .profile-card:nth-child(3) { animation-delay: 55ms; }
+.item-card:nth-child(4), .egg-visual-card:nth-child(4), .profile-card:nth-child(4) { animation-delay: 75ms; }
+.item-card:nth-child(5), .egg-visual-card:nth-child(5) { animation-delay: 95ms; }
+.item-card:nth-child(6), .egg-visual-card:nth-child(6) { animation-delay: 115ms; }
+.item-card:nth-child(7), .egg-visual-card:nth-child(7) { animation-delay: 135ms; }
+.item-card:nth-child(8), .egg-visual-card:nth-child(8) { animation-delay: 155ms; }
+.item-card:nth-child(9), .egg-visual-card:nth-child(9) { animation-delay: 175ms; }
+.item-card:nth-child(10), .egg-visual-card:nth-child(10) { animation-delay: 195ms; }
+.item-card:nth-child(11), .egg-visual-card:nth-child(11) { animation-delay: 215ms; }
+.item-card:nth-child(12), .egg-visual-card:nth-child(12) { animation-delay: 235ms; }
+.item-card:nth-child(n + 13), .egg-visual-card:nth-child(n + 13) { animation-delay: 245ms; }
+
+/* Staggered list & mission group glides */
+.missable-group,
+.list-row {
+  animation: rowGlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.missable-group:nth-child(1), .list-row:nth-child(1) { animation-delay: 15ms; }
+.missable-group:nth-child(2), .list-row:nth-child(2) { animation-delay: 35ms; }
+.missable-group:nth-child(3), .list-row:nth-child(3) { animation-delay: 55ms; }
+.missable-group:nth-child(4), .list-row:nth-child(4) { animation-delay: 75ms; }
+.missable-group:nth-child(5), .list-row:nth-child(5) { animation-delay: 95ms; }
+.missable-group:nth-child(6), .list-row:nth-child(6) { animation-delay: 115ms; }
+.missable-group:nth-child(n + 7), .list-row:nth-child(n + 7) { animation-delay: 135ms; }
+
+/* Progress bar kinetic sheen sweep */
+.progress-fill,
+.chrome-meter-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+.progress-fill::after,
+.chrome-meter-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  animation: progressSheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Checkbox spring + kinetic confirmation ring */
+.check-btn.checked,
+.item-check.checked,
+.mission-check.checked {
+  animation:
+    checkPop 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    checkRing 460ms ease-out;
+}
+
+/* Map & NCPD pin drop-in cascade + tactical radar sweep */
+.map-pin,
+.ncpd-pin {
+  animation: pinDropIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.map-pin.selected,
+.ncpd-pin.selected {
+  animation: pinPulse 1.6s ease-out infinite;
+}
+
+.ncpd-viewport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(107, 178, 245, 0.45) 50%,
+    transparent 100%
+  );
+  animation: ncpdScanSweep 7.5s linear infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Cyberware schematic active slot pulse */
+.schematic-node.active {
+  animation: schematicNodePulse 2s ease-out infinite;
+}

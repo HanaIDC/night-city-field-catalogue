@@ -783,6 +783,7 @@ export const App: React.FC = () => {
         </div>
       </header>
 
+      <div key={activeTab} className="view-stage">
       {activeTab === 'ncpd' ? (
         <NcpdView
           ncpdData={ncpdData}
@@ -1046,6 +1047,7 @@ export const App: React.FC = () => {
           )}
         </div>
       )}
+      </div>
 
       {showProfilePicker && (
         <ProfilePicker
