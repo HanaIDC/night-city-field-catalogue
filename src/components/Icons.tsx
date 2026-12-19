@@ -132,6 +132,13 @@ export const FolderIcon: React.FC<IconProps> = ({ size = 14, className }) => (
   </svg>
 );
 
+export const MapIcon: React.FC<IconProps> = ({ size = 14, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M8 14s4.5-3.9 4.5-7.6A4.5 4.5 0 0 0 3.5 6.4C3.5 10.1 8 14 8 14z" />
+    <circle cx="8" cy="6.4" r="1.6" />
+  </svg>
+);
+
 export const CategoryIcon: React.FC<{ category: Category; size?: number; className?: string }> = ({
   category,
   size = 20,
@@ -151,20 +158,6 @@ export const CategoryIcon: React.FC<{ category: Category; size?: number; classNa
           <path d="M2.2 9.5l1.3-3.5h9l1.3 3.5v2.7h-1.6v-1H3.8v1H2.2V9.5z" />
           <circle cx="4.8" cy="9.5" r="0.9" />
           <circle cx="11.2" cy="9.5" r="0.9" />
-        </svg>
-      );
-    case 'Pets':
-      return (
-        <svg {...baseProps(size, className)}>
-          <path d="M3.5 7.5V4l2.4 1.8h4.2L12.5 4v3.5c0 2.7-2 4.8-4.5 4.8s-4.5-2.1-4.5-4.8z" />
-          <circle cx="6.3" cy="8.2" r="0.5" fill="currentColor" stroke="none" />
-          <circle cx="9.7" cy="8.2" r="0.5" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case 'Clothes':
-      return (
-        <svg {...baseProps(size, className)}>
-          <path d="M5.5 2.5L2 5l1.8 2 1.7-1.1v7.6h5V5.9L12.2 7 14 5l-3.5-2.5a2.5 2.5 0 0 1-5 0z" />
         </svg>
       );
     case 'Capacity Shards':

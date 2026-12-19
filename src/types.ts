@@ -1,4 +1,4 @@
-export type Category = 'Weapons' | 'Vehicles' | 'Pets' | 'Clothes' | 'Capacity Shards';
+export type Category = 'Weapons' | 'Vehicles' | 'Capacity Shards';
 export type Rarity = 'Common' | 'Uncommon' | 'Rare' | 'Epic' | 'Legendary';
 
 export interface CatalogueItem {
@@ -8,6 +8,7 @@ export interface CatalogueItem {
   subType: string;
   rarity?: Rarity;
   stashWall?: boolean;
+  autofixer?: boolean;
   acquisitionType?: 'missable' | 'choice' | 'unlock-after' | 'standard';
   choiceNote?: string;
   dogtownVendor?: string;
@@ -135,10 +136,7 @@ export interface CyberwareData {
 
 export type MapPinCategory =
   | 'Unmarked Weapon'
-  | 'Unmarked Vehicle'
-  | 'Pet / Clothes'
-  | 'Balatro Joker'
-  | 'Easter Egg';
+  | 'Unmarked Vehicle';
 
 export interface MapPin {
   id: string;

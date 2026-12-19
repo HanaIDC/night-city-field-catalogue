@@ -311,7 +311,6 @@ function extFromMime(mime) {
 
 function createWindow() {
   const state = loadUserState();
-  const isLight = state.preferences?.theme === 'light';
   const savedBounds = state.preferences?.windowBounds;
 
   const win = new BrowserWindow({
@@ -321,7 +320,8 @@ function createWindow() {
     y: typeof savedBounds?.y === 'number' ? savedBounds.y : undefined,
     minWidth: 960,
     minHeight: 620,
-    backgroundColor: isLight ? '#f4f3ef' : '#141413',
+    backgroundColor: '#0a0b0e',
+    icon: path.join(__dirname, 'icon.png'),
     title: 'Collectibles Catalogue — Cyberpunk 2077',
     autoHideMenuBar: true,
     show: false,

@@ -34,14 +34,29 @@ const DISTRICTS = [
 ];
 
 const DISTRICT_LABELS = [
-  { name: 'WATSON', x: 20, y: 17 },
-  { name: 'WESTBROOK', x: 34, y: 31 },
-  { name: 'CITY CENTER', x: 20, y: 38 },
-  { name: 'HEYWOOD', x: 21, y: 48 },
-  { name: 'SANTO DOMINGO', x: 38, y: 52 },
-  { name: 'PACIFICA', x: 11, y: 63 },
-  { name: 'DOGTOWN', x: 20, y: 61 },
-  { name: 'BADLANDS', x: 68, y: 47 }
+  { name: 'WATSON', sub: false, x: 20, y: 15 },
+  { name: 'Northside', sub: true, x: 22, y: 11 },
+  { name: 'Little China', sub: true, x: 18, y: 22 },
+  { name: 'Kabuki', sub: true, x: 25, y: 20 },
+  { name: 'WESTBROOK', sub: false, x: 35, y: 29 },
+  { name: 'Japantown', sub: true, x: 31, y: 31 },
+  { name: 'North Oak', sub: true, x: 40, y: 25 },
+  { name: 'Charter Hill', sub: true, x: 37, y: 37 },
+  { name: 'CITY CENTER', sub: false, x: 20, y: 38 },
+  { name: 'Downtown', sub: true, x: 16, y: 36 },
+  { name: 'Corpo Plaza', sub: true, x: 22, y: 40 },
+  { name: 'HEYWOOD', sub: false, x: 21, y: 48 },
+  { name: 'Wellsprings', sub: true, x: 13, y: 48 },
+  { name: 'The Glen', sub: true, x: 20, y: 50 },
+  { name: 'Vista del Rey', sub: true, x: 27, y: 44 },
+  { name: 'SANTO DOMINGO', sub: false, x: 38, y: 51 },
+  { name: 'Arroyo', sub: true, x: 33, y: 48 },
+  { name: 'Rancho Coronado', sub: true, x: 42, y: 55 },
+  { name: 'PACIFICA', sub: false, x: 10, y: 63 },
+  { name: 'DOGTOWN', sub: false, x: 20, y: 61 },
+  { name: 'BADLANDS', sub: false, x: 69, y: 46 },
+  { name: 'Rocky Ridge', sub: true, x: 69, y: 37 },
+  { name: 'Biotechnica Flats', sub: true, x: 14, y: 74 }
 ];
 
 const DISTRICT_FOCUS: Record<string, { x: number; y: number; zoom: number }> = {
@@ -97,12 +112,14 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
   const [iconicFilter, setIconicFilter] = usePersistedState<TriFilterState>('ncpd_iconic', 'off');
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [hoveredScan, setHoveredScan] = useState<NcpdScanItem | null>(null);
   const [moveMode, setMoveMode] = useState(false);
 
   const {
     viewportRef,
     stageRef,
     dragging,
+    displayZoom,
     onMouseDown: handleMouseDown,
     onMouseMove: handleMouseMove,
     onMouseUp: handleMouseUp,
@@ -256,6 +273,20 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
     }
     return Array.from(map.entries());
   }, [filteredScans]);
+
+  const visibleMapScans = useMemo(
+    () => filteredScans.filter((scan) => statusFilter === 'done' || !entries[scan.id]?.collected),
+    [entries, filteredScans, statusFilter]
+  );
+
+  const jumpToNextUncleared = () => {
+    const uncleared = filteredScans.filter((s) => !entries[s.id]?.collected);
+    if (uncleared.length === 0) return;
+    const curIdx = selectedId ? uncleared.findIndex((s) => s.id === selectedId) : -1;
+    const next = uncleared[(curIdx + 1) % uncleared.length];
+    setSelectedId(next.id);
+    centerOnCoords(next.x, next.y, 2.8);
+  };
 
   return (
     <div className="workspace" style={{ flex: 1 }}>
@@ -465,16 +496,14 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
               {DISTRICT_LABELS.map((dl) => (
                 <span
                   key={dl.name}
-                  className="ncpd-district-label"
+                  className={`ncpd-district-label${dl.sub ? ' sub' : ''}`}
                   style={{ left: `${dl.x}%`, top: `${dl.y}%` }}
                 >
                   {dl.name}
                 </span>
               ))}
 
-              {filteredScans
-                .filter((scan) => statusFilter === 'done' || !entries[scan.id]?.collected)
-                .map((scan) => {
+              {visibleMapScans.map((scan) => {
                   const done = Boolean(entries[scan.id]?.collected);
                   const isSel = selectedId === scan.id;
                   return (
@@ -486,10 +515,16 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                       left: `${scan.x}%`,
                       top: `${scan.y}%`
                     }}
-                    title={`${scan.name}\nTarget: ${scan.objective || scan.reward}\n${scan.fastTravel || scan.location}`}
+                    onMouseEnter={() => setHoveredScan(scan)}
+                    onMouseLeave={() => setHoveredScan((cur) => (cur?.id === scan.id ? null : cur))}
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedId(scan.id);
+                    }}
+                    onDoubleClick={(e) => {
+                      e.stopPropagation();
+                      onToggleDone(scan.id);
+                      setHoveredScan(null);
                     }}
                   >
                     {scan.linkedItemId && (
@@ -503,7 +538,42 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
               })}
             </div>
 
+            {hoveredScan && (
+              <div className="ncpd-hover-card" role="status">
+                <div className="ncpd-hover-head">
+                  <span className={`mini-tag ${getScanPinClass(hoveredScan.type)}`}>
+                    {hoveredScan.type}
+                  </span>
+                  {hoveredScan.linkedItemId && (
+                    <span className="mini-tag ncpd-hover-iconic">★ Iconic Drop</span>
+                  )}
+                  <span className="ncpd-hover-dist">
+                    {hoveredScan.subDistrict}, {hoveredScan.district}
+                  </span>
+                </div>
+                <div className="ncpd-hover-title">{hoveredScan.name}</div>
+                {hoveredScan.objective && (
+                  <div className="ncpd-hover-obj">{hoveredScan.objective}</div>
+                )}
+                <div className="ncpd-hover-foot">
+                  <span>{hoveredScan.fastTravel || hoveredScan.location}</span>
+                  <span className="ncpd-hover-tip">Double-click pin to clear</span>
+                </div>
+              </div>
+            )}
+
             <div className="map-controls">
+              <span className="ncpd-zoom-hud">
+                {displayZoom}% · {visibleMapScans.length} pins
+              </span>
+              <button
+                type="button"
+                className="tool-btn"
+                onClick={jumpToNextUncleared}
+                title="Fly to the next uncleared NCPD scan in this filter"
+              >
+                Next →
+              </button>
               <button type="button" className="tool-btn" onClick={() => zoomBy(1.3)}>
                 +
               </button>
@@ -627,17 +697,12 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                 <tr>
                   <th>Type</th>
                   <td>
-                    <span className={`mini-tag ${getScanPinClass(selectedScan.type)}`}>
-                      {selectedScan.type}
+                    <span className={`mini-tag ${getScanPinClass(selectedScan.type)}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <NcpdBadgeIcon width={14} height={9} />
+                      <span>{selectedScan.type}</span>
                     </span>
                   </td>
                 </tr>
-                {selectedScan.inGameIcon && (
-                  <tr>
-                    <th>In-Game Icon</th>
-                    <td>{selectedScan.inGameIcon}</td>
-                  </tr>
-                )}
                 <tr>
                   <th>District</th>
                   <td>
@@ -688,10 +753,10 @@ export const NcpdView: React.FC<NcpdViewProps> = ({
                 <div className="section-heading">
                   <span>Clearing Target (Confirm Exact Hustle)</span>
                 </div>
-                <div className="directions-box" style={{ borderLeft: '3px solid var(--accent)' }}>
-                  <strong>{selectedScan.objective}</strong>
-                  <div style={{ marginTop: 6, fontSize: 11.5, color: 'var(--text-muted)' }}>
-                    Tip: If the NCPD icon is missing in-game, skip time 12h — some hustles only spawn during Day or Night.
+                <div className="directions-box ncpd-target-box">
+                  <div className="ncpd-target-main">{selectedScan.objective}</div>
+                  <div className="ncpd-target-tip">
+                    Tip: If this encounter is not active in-game yet, skip time 12h — a few NCPD hustles only spawn during Day or Night.
                   </div>
                 </div>
               </div>

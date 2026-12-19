@@ -3,6 +3,7 @@ import type { CatalogueItem, MapData, MapPin, MissionItem, UserEntry } from '../
 import { renderWithMonoCodes } from '../utils/formatText';
 import { CategoryIcon, CheckIcon, CloseIcon, EyeIcon, ImageIcon, TrashIcon } from './Icons';
 import { MiniMapPreview } from './MiniMapPreview';
+import cardBackdropUrl from '../assets/card-backdrop.jpg';
 
 interface InspectorProps {
   item: CatalogueItem;
@@ -154,6 +155,13 @@ export const Inspector: React.FC<InspectorProps> = ({
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
           >
+            <img
+              className="card-backdrop-img"
+              src={cardBackdropUrl}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+            />
             {entry.picture ? (
               <img
                 className="inspector-pic-img"
@@ -206,89 +214,96 @@ export const Inspector: React.FC<InspectorProps> = ({
           </button>
         </div>
 
-        <table className="meta-table">
-          <tbody>
-            {item.rarity && (
-              <tr>
-                <th>Rarity</th>
-                <td>
-                  <span className={`rarity-pill rarity-${item.rarity.toLowerCase()}`}>
-                    {item.rarity}
-                  </span>
-                </td>
-              </tr>
-            )}
-            <tr>
-              <th>Quest</th>
-              <td>
-                {item.quest ? (
-                  hideSpoilers ? (
-                    <button
-                      type="button"
-                      className="spoiler-mask"
-                      onClick={() => setRevealedHere(true)}
-                    >
-                      <EyeIcon size={12} /> Hidden — click to reveal
-                    </button>
-                  ) : linkedMissions.length > 0 ? (
-                    <div className="linked-list">
-                      {linkedMissions.map((m) => {
-                        const mDone = Boolean(entries[m.id]?.collected);
-                        return (
-                          <button
-                            key={m.id}
-                            type="button"
-                            className={`link-chip${mDone ? ' done' : ''}`}
-                            onClick={() => onOpenMission(m.id)}
-                            title="Open in Missions tab"
-                          >
-                            <span>{m.name}</span>
-                            <span className="link-chip-meta">
-                              {mDone ? 'Done' : 'Mission →'}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    item.quest
-                  )
+        <div className="dossier-meta-grid">
+          {item.rarity && (
+            <div className="dossier-meta-cell">
+              <span className="dossier-meta-label">Rarity</span>
+              <span className={`rarity-pill rarity-${item.rarity.toLowerCase()}`}>
+                {item.rarity}
+              </span>
+            </div>
+          )}
+          <div className="dossier-meta-cell">
+            <span className="dossier-meta-label">Missable</span>
+            <span className={`dossier-meta-val${item.missable ? ' is-warn' : ''}`}>
+              {item.missable ? 'Yes' : 'No'}
+            </span>
+          </div>
+          <div className="dossier-meta-cell">
+            <span className="dossier-meta-label">Expansion</span>
+            <span className="dossier-meta-val">
+              {item.phantomLiberty ? 'Phantom Liberty' : 'Base Game'}
+            </span>
+          </div>
+          {item.stashWall && (
+            <div className="dossier-meta-cell">
+              <span className="dossier-meta-label">Apartment Wall</span>
+              <span className="dossier-meta-val is-accent">V&apos;s Stash Wall</span>
+            </div>
+          )}
+          {item.autofixer && (
+            <div className="dossier-meta-cell">
+              <span className="dossier-meta-label">Source</span>
+              <span className="dossier-meta-val is-accent">Autofixer</span>
+            </div>
+          )}
+          {item.quest && (
+            <div className="dossier-meta-cell dossier-meta-wide">
+              <span className="dossier-meta-label">Quest</span>
+              <div className="dossier-meta-val">
+                {hideSpoilers ? (
+                  <button
+                    type="button"
+                    className="spoiler-mask"
+                    onClick={() => setRevealedHere(true)}
+                  >
+                    <EyeIcon size={12} /> Hidden — click to reveal
+                  </button>
+                ) : linkedMissions.length > 0 ? (
+                  <div className="linked-list">
+                    {linkedMissions.map((m) => {
+                      const mDone = Boolean(entries[m.id]?.collected);
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          className={`link-chip${mDone ? ' done' : ''}`}
+                          onClick={() => onOpenMission(m.id)}
+                          title="Open in Missions tab"
+                        >
+                          <span>{m.name}</span>
+                          <span className="link-chip-meta">
+                            {mDone ? 'Done' : 'Mission →'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 ) : (
-                  <span style={{ color: 'var(--text-muted)' }}>—</span>
+                  item.quest
                 )}
-              </td>
-            </tr>
-            <tr>
-              <th>Requirement</th>
-              <td className={item.requirement ? 'mono' : undefined}>
-                {item.requirement || <span style={{ color: 'var(--text-muted)' }}>—</span>}
-              </td>
-            </tr>
-            <tr>
-              <th>Missable</th>
-              <td>
-                {item.missable ? 'Yes' : 'No'}
-                {item.missableNote && !hideSpoilers ? ` — ${item.missableNote}` : ''}
-              </td>
-            </tr>
-            <tr>
-              <th>Phantom Liberty</th>
-              <td>{item.phantomLiberty ? 'Yes' : 'No'}</td>
-            </tr>
-            {item.stashWall && (
-              <tr>
-                <th>Apartment Wall</th>
-                <td>Mounts on V&apos;s Stash Wall</td>
-              </tr>
-            )}
-            {item.dogtownVendor && !hideSpoilers && (
-              <tr>
-                <th>Dogtown Vendor</th>
-                <td>{item.dogtownVendor}</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+              </div>
+            </div>
+          )}
+          {item.requirement && (
+            <div className="dossier-meta-cell dossier-meta-wide">
+              <span className="dossier-meta-label">Requirement</span>
+              <span className="dossier-meta-val mono">{item.requirement}</span>
+            </div>
+          )}
+          {item.missable && item.missableNote && !hideSpoilers && (
+            <div className="dossier-meta-cell dossier-meta-wide">
+              <span className="dossier-meta-label">Missable Note</span>
+              <span className="dossier-meta-val">{item.missableNote}</span>
+            </div>
+          )}
+          {item.dogtownVendor && !hideSpoilers && (
+            <div className="dossier-meta-cell dossier-meta-wide">
+              <span className="dossier-meta-label">Dogtown Vendor</span>
+              <span className="dossier-meta-val">{item.dogtownVendor}</span>
+            </div>
+          )}
+        </div>
 
         {blockReason && (
           <div className="blocked-callout">

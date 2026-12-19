@@ -1,6 +1,7 @@
 import React from 'react';
 import type { CatalogueItem, UserEntry } from '../types';
 import { CategoryIcon, CheckIcon, NoteIcon } from './Icons';
+import cardBackdropUrl from '../assets/card-backdrop.jpg';
 
 interface ItemGridProps {
   items: CatalogueItem[];
@@ -51,6 +52,13 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
             aria-selected={isSelected}
           >
             <div className="card-pic-wrap">
+              <img
+                className="card-backdrop-img"
+                src={cardBackdropUrl}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+              />
               {picture ? (
                 <img
                   className="card-pic-img"
@@ -102,7 +110,16 @@ export const ItemGrid: React.FC<ItemGridProps> = ({
 
             <div className="card-body">
               <div className="card-title-wrap">
-                <div className="card-title">{item.name}</div>
+                <div className="card-title-line">
+                  {item.rarity && (
+                    <span
+                      className={`card-rarity-dot rarity-dot-${item.rarity.toLowerCase()}`}
+                      title={item.rarity}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="card-title">{item.name}</div>
+                </div>
                 <div className="card-sub">{item.subType || item.category}</div>
               </div>
               {hasNote && (

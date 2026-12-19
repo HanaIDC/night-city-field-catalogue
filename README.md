@@ -1,8 +1,8 @@
 # Night City Field Catalogue
 
-An offline Windows desktop companion & 100% completion hub for **Cyberpunk 2077** and **Phantom Liberty**, designed like a calm archival field catalogue.
+An offline Windows desktop companion & 100% completion hub for **Cyberpunk 2077** and **Phantom Liberty**, built in a dark Cyberpunk 2077 palette (`#0A0B0E` void obsidian, `#FCEE0A` yellow, `#00E5F2` netrunner cyan, `#FF3B5C` HUD crimson).
 
-No cloud accounts, no telemetry, no neon clutter — all data lives in plain editable JSON files alongside your own local screenshots.
+No cloud accounts, no telemetry — all data lives in plain editable JSON files alongside your own local screenshots.
 
 ---
 
@@ -11,36 +11,39 @@ No cloud accounts, no telemetry, no neon clutter — all data lives in plain edi
 Grab the latest standalone Windows build from the [**Releases**](../../releases/latest) page:
 
 - **`Night-City-Field-Catalogue-Portable.exe`** — 1-click portable app (no install required; creates its editable `data/` folder right beside the `.exe`)
-- **`Night-City-Field-Catalogue-Setup-1.8.4.exe`** — Standard Windows installer
+- **`Night-City-Field-Catalogue-Setup-2.0.0.exe`** — Standard Windows installer
 
 ---
 
 ## Preview
 
-> **Motion Graphics Demo (1.8 MB, 1280×720):** [Watch `docs/preview.webm`](docs/preview.webm)
+> **v2.0.0 Showcase Video (1280×720):** [Watch `docs/preview.webm`](docs/preview.webm)
 
-| Catalogue (Dark) | Cyberware Schematic (T1–T5++) |
+| Collectibles & Cutout Showcase | 100% Multi-Segment Stats |
 | :---: | :---: |
-| ![Catalogue Dark](docs/screen-catalogue-dark.png) | ![Cyberware Schematic](docs/screen-cyberware.png) |
+| ![Catalogue](docs/screen-catalogue-dark.png) | ![100% Stats](docs/screen-stats.png) |
 
-| Offline Night City Map | Catalogue (Light Theme) |
+| Missions Journal (Lifepath Filtered) | Missable Quest Timeline |
 | :---: | :---: |
-| ![Night City Map](docs/screen-map.png) | ![Catalogue Light](docs/screen-catalogue-light.png) |
+| ![Missions Journal](docs/screen-missions.png) | ![Missable Timeline](docs/screen-missable.png) |
+
+| NCPD Scanner Hustles (161) | Cyberware Ripperdoc Schematic |
+| :---: | :---: |
+| ![NCPD Scanner Hustles](docs/screen-ncpd.png) | ![Cyberware Schematic](docs/screen-cyberware.png) |
 
 ---
 
-## Features
+## What's New in v2.0.0
 
-- **Collectibles Catalogue (176 items):** All 116 Iconic Weapons (10 sub-types), 28 Free/Quest Vehicles (incl. *Porsche 911 Turbo Cabriolet*), 2 Pets, 19 Iconic & Special Outfits (incl. *David's Jacket*, *MaxTac Set*, *Aldecaldos Bolero*, *Yorinobu's Outfit*, *Balatro T-Shirt*, *8 Hidden Role Sets*), and 11 **Cyberware Capacity Shards**.
-  - Rarity-coded flat borders (`Common` → `Legendary`), **V's Apartment Stash Wall (30)**, **Dogtown Black Market (Herold Lowe)**, and **Choice-locked** filters, `In Order` / `A–Z` / `Z–A` sorting, Grid & Compact List views, and click-to-copy door codes (`2906`, `941229`, `0214`, `1975`, `605185`).
-  - Drag-and-drop, file picker, or `Ctrl+V` screenshot paste into `data/pictures/`.
-- **Missable Tracker:** Dedicated quest-ordered checklist (`The Heist` through `Concrete Cage Trap`) with manual-save reminders and Herold Lowe black market fallback notes.
-- **100% Missions Hub (336 entries):** Main Jobs (72 incl. secret ending *(Don't Fear) The Reaper*), Side Jobs (51), **Minor & Hidden Jobs (91 — *Imagine*, *I Can See Clearly Now*, *Beat on the Brat*, *The Highwayman*, *Love Rollercoaster*, *Over the Edge*, etc.)**, Fixer Gigs (81), **Tarot Cards (24)**, and **Cyberpsycho Sightings (17)** — with **46 Choice-Gated / 2nd Mission** unlock rules, **Choice-Locked Loot Warnings**, `In Order` / `A–Z` / `Z–A` sorting, and two-way links with the Catalogue.
-- **Easter Eggs & Secrets (20 walkthroughs):** Step-by-step offline guides including the **Update 2.2 Balatro 10-Joker Hunt** (in sequential order), **FF:06:B5**, **CDPR Dev Room (`605185`)**, **Edgerunners**, **Blade Runner**, **Death Stranding**, and more.
-- **Cyberware Ripperdoc Schematic (122 implants):** Interactive 10-slot body diagram with exact per-slot limits (`Arms 1`, `Frontal Cortex 3`, `Hands 1→2` via **Ambidextrous**, `Skeleton 2→3` via **License to Chrome**), live Capacity & Net RAM meters, and per-tier effect scaling across all 11 in-game tiers (`T1`–`T5++`).
-- **Offline Interactive Map:** Switchable **4K Road & Districts** and **Satellite** maps with 44 unmarked free-roam & Balatro Joker pins, zoom/pan, Inspector mini-map previews, and a persistent **Move pin** editor.
-- **Multi-Playthrough Profiles:** Steam-style startup playthrough switcher (`Streetkid` / `Corpo` / `Nomad`) with separate progress, notes, and cyberware builds while sharing pictures.
-- **Dark & Light Themes + Spoiler Toggle + `.zip` Backups:** Full backup export/import of your progress, notes, pictures, and data files.
+- **100% Completion Stats Dashboard:** Multi-segmented stacked pie charts built in Cyberpunk 2077's 3 signature colors (**Yellow** = Collectibles, **Cyan** = Missions, **Red** = NCPD Hustles), with each pillar broken into tonal shades and interactive slice hover.
+- **True Single-Playthrough 100% Math:**
+  - **Guns 100% Goal = 30** (V's Stash Wall); off-stash legendary weapons are tracked in their own **Legendary** sub-tab and marked as bonus (`⊘`) so they never block 100%.
+  - **Lifepath Filtering:** Automatically cuts out the other two lifepaths' exclusive missions and vehicles (e.g. Nomad's *Galena "Rattler"* on Corpo/Streetkid runs) based on your startup playthrough.
+  - **Mutually Exclusive Mission Branches:** Phantom Liberty's permanently exclusive splits (*Firestarter: Reed vs. Songbird* and *From Her to Eternity vs. The Tower*) only count 1 playable route toward 100% and auto-lock the opposite branch once chosen.
+- **Weapons & Vehicles Sub-Nav Bars:** Dedicated sub-tabs inside **Weapons** (`All Weapons` / `V's Stash Wall` / `Legendary`) and **Vehicles** (`All Vehicles` / `Quest & Free` / `Autofixer`, with all 48 Autofixer purchasable vehicles and official images).
+- **Transparent Cutouts & Night City Backdrop:** Background-removed transparent cutouts for all active weapons, vehicles, and shards over a Night City rain-slicked rooftop showcase backdrop with layered foreground hover zoom.
+- **Redesigned Missions Journal & Missable Timeline:** Collapsible Act/District mission groups, `+` questline arc parent checkboxes (ticking `+ Evelyn Parker`, `+ Alt Cunningham`, etc. completes all missions in that arc), plain-English labels (`Choice Warning`, `Follow-up`, `Locked Out`), and missable item thumbnails with `Dogtown Vendor` vs `Permanent Miss` badges.
+- **Custom Flat Geometric Relic Icon** (`build/icon.ico` & `electron/icon.png`), dark-only Cyberpunk 2077 UI, and GPU-composited transitions.
 
 ---
 
@@ -63,7 +66,7 @@ Or double-click `Start Cyberpunk Tracker.vbs` / `launch.bat` after installing de
 | `/` | Focus search |
 | `Arrow Keys` | Navigate grid, list, or missable rows |
 | `Space` | Toggle collected on selected item |
-| `Ctrl+1` – `Ctrl+6` | Switch between Catalogue, Missable, Missions, Easter Eggs, Cyberware, and Map |
+| `Ctrl+1` – `Ctrl+6` | Switch between Catalogue, Missable, Missions, Cyberware, NCPD, and Stats |
 | `Ctrl+V` | Paste a screenshot into the selected item |
 | `Esc` | Close inspector panel or clear focus |
 
@@ -75,12 +78,12 @@ All tracker data is stored separately from code under `data/`:
 
 ```text
 data/
-├── items.json          # Collectibles & Capacity Shards catalogue
-├── missions.json       # Main Jobs, Side Jobs, Gigs, Tarot & Cyberpsychos
-├── easter-eggs.json    # Easter Eggs & secret walkthroughs
+├── items.json          # Weapons, Vehicles (Quest/Free & Autofixer) & Capacity Shards
+├── missions.json       # Main Jobs, Side Jobs, Minor Jobs, Gigs, Tarot & Cyberpsychos
+├── ncpd-scans.json     # 161 NCPD Scanner Hustles & Dogtown ICA coordinates
 ├── cyberware.json      # 122 implants with exact baseid tiers & per-tier stats
-├── map-pins.json       # Unmarked & Easter Egg map coordinates
-├── user-state.json     # Playthrough profiles, progress, notes & preferences
-├── pictures/           # Offline item & Easter Egg images
-└── maps/               # Offline 4K Night City maps
+├── map-pins.json       # Unmarked weapon & vehicle map coordinates
+├── user-state.json     # Playthrough profiles, progress & notes
+├── pictures/           # Offline transparent cutout item images
+└── maps/               # Offline 4K Night City & NCPD maps
 ```

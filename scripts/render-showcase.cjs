@@ -38,34 +38,61 @@ app.whenReady().then(async () => {
     return fs.existsSync(full) ? net.fetch(pathToFileURL(full).toString()) : new Response('404', { status: 404 });
   });
 
-  // Minimal read-only IPC so the real UI renders cleanly with askProfileOnStartup=false for capture
+  // Read-only mock IPC with realistic sample progress (never touches data/user-state.json)
   ipcMain.handle('tracker:load', () => {
-    const state = readJson(path.join(DATA_DIR, 'user-state.json'), {});
     const entries = {};
-    for (const [id, pic] of Object.entries(state.sharedPictures || {})) {
-      entries[id] = { collected: false, note: '', picture: pic };
+    for (const f of fs.readdirSync(PICTURES_DIR)) {
+      const ext = path.extname(f).toLowerCase();
+      if (['.webp', '.png', '.jpg', '.jpeg'].includes(ext)) {
+        const id = path.basename(f, ext);
+        entries[id] = { collected: false, note: '', picture: f };
+      }
     }
-    // Pre-mark a few realistic sample items for the showcase screenshot only (not written to disk!)
-    for (const id of ['kongou', 'satori', 'nehan', 'guts', 'cw-militech-apogee', 'cw-axolotl', 'cw-reinforced-tendons', 'cw-biomonitor']) {
+
+    const sampleCollected = [
+      'kongou', 'satori', 'nehan', 'guts', 'bloody-maria', 'overwatch', 'malorian-arms-3516',
+      'plan-b', 'skippy', 'archangel', 'crash', 'mox', 'la-chingona-dorada',
+      'archer-hella-vs-car', 'caliburn-murkmobile', 'porsche-911', 'type-66-hoon', 'jackies-arch',
+      'autofixer-rayfield-caliburn', 'autofixer-kusanagi-ct-3x', 'autofixer-type-66-javelina',
+      'shard-dog-eat-dog-garage', 'shard-psycho-killer-cache',
+      'main-job-the-corpo-rat', 'main-job-the-rescue', 'main-job-the-ripperdoc', 'main-job-the-ride',
+      'main-job-the-information', 'main-job-the-pickup', 'main-job-the-heist', 'main-job-love-like-fire',
+      'main-job-playing-for-time', 'main-job-automatic-love', 'main-job-the-space-in-between',
+      'main-job-disasterpiece', 'main-job-double-life', 'main-job-ghost-town',
+      'cw-militech-apogee', 'cw-axolotl', 'cw-reinforced-tendons', 'cw-biomonitor'
+    ];
+    for (const id of sampleCollected) {
       entries[id] = { ...(entries[id] || { note: '', picture: '' }), collected: true };
     }
-    entries['kongou'].note = 'Grab from Yorinobu nightstand before lockdown.';
+    const ncpd = readJson(path.join(DATA_DIR, 'ncpd-scans.json'), { scans: [] });
+    for (const s of (ncpd.scans || []).slice(0, 52)) {
+      entries[s.id] = { ...(entries[s.id] || { note: '', picture: '' }), collected: true };
+    }
+    entries['nehan'].note = 'Looted from Saburo Arasaka during The Heist — pairs with Satori.';
     entries['cw-axolotl'].tier = 'T5++';
 
     return {
       catalogue: readJson(path.join(DATA_DIR, 'items.json'), { items: [], missableQuestOrder: [], missableNotes: [] }),
       missions: readJson(path.join(DATA_DIR, 'missions.json'), { missions: [] }),
-      easterEggs: readJson(path.join(DATA_DIR, 'easter-eggs.json'), { items: [] }),
+      easterEggs: { schemaVersion: 1, title: 'Easter Eggs', items: [] },
       mapData: readJson(path.join(DATA_DIR, 'map-pins.json'), { pins: [] }),
+      ncpdScans: ncpd,
       cyberware: readJson(path.join(DATA_DIR, 'cyberware.json'), { items: [] }),
       userState: {
         schemaVersion: 2,
         preferences: { theme: 'dark', spoilersHidden: false, viewMode: 'grid' },
         askProfileOnStartup: false,
         activeProfileId: 'showcase',
-        sharedPictures: state.sharedPictures || {},
+        sharedPictures: {},
         profiles: {
-          showcase: { id: 'showcase', name: 'Streetkid V', lifepath: 'Streetkid', cyberwareCapacityMax: 280, perkAmbidextrous: true, entries: {} }
+          showcase: {
+            id: 'showcase',
+            name: 'Corpo V',
+            lifepath: 'Corpo',
+            cyberwareCapacityMax: 280,
+            perkAmbidextrous: true,
+            entries: {}
+          }
         },
         entries
       },
@@ -80,7 +107,7 @@ app.whenReady().then(async () => {
     width: 1280,
     height: 720,
     show: false,
-    backgroundColor: '#141413',
+    backgroundColor: '#0a0b0e',
     webPreferences: {
       preload: path.join(APP_ROOT, 'electron', 'preload.cjs'),
       contextIsolation: true,
@@ -101,12 +128,52 @@ app.whenReady().then(async () => {
     return img.toDataURL();
   };
 
-  // 1. Dark Catalogue + Kongou Inspector
-  await win.webContents.executeJavaScript(`document.querySelector('[data-item-id="kongou"]')?.click();`);
+  // 1. Weapons Catalogue + Stash/Legendary sub-nav + Dossier Inspector
+  await win.webContents.executeJavaScript(`(() => {
+    const btn = Array.from(document.querySelectorAll('.cat-btn')).find(b => b.textContent.includes('Weapons'));
+    btn?.click();
+  })()`);
+  await sleep(350);
+  await win.webContents.executeJavaScript(`document.querySelector('[data-item-id="nehan"]')?.click();`);
   await sleep(450);
   const s1 = await shot('screen-catalogue-dark.png');
 
-  // 2. Cyberware Ripperdoc Schematic + Axolotl per-tier table
+  // 2. Stats Dashboard (Multi-Segment Cyberpunk 2077 Pie Charts)
+  await win.webContents.executeJavaScript(`(() => {
+    Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'Stats')?.click();
+  })()`);
+  await sleep(500);
+  const s2 = await shot('screen-stats.png');
+
+  // 3. Missions Journal (Collapsible Acts + Arc Toggles + Dossier)
+  await win.webContents.executeJavaScript(`(() => {
+    Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'Missions')?.click();
+  })()`);
+  await sleep(450);
+  await win.webContents.executeJavaScript(`(() => {
+    const row = Array.from(document.querySelectorAll('.mj-row')).find(r => r.textContent.includes('The Heist'));
+    row?.click();
+  })()`);
+  await sleep(350);
+  const s3 = await shot('screen-missions.png');
+
+  // 4. Missable Timeline (Thumbnails + Dogtown Vendor / Permanent Miss badges)
+  await win.webContents.executeJavaScript(`(() => {
+    Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'Missable')?.click();
+  })()`);
+  await sleep(450);
+  await win.webContents.executeJavaScript(`document.querySelector('[data-item-id="nehan"]')?.click();`);
+  await sleep(350);
+  const s4 = await shot('screen-missable.png');
+
+  // 5. NCPD Scanner Hustles (161 Hustles + 4K In-Game Map)
+  await win.webContents.executeJavaScript(`(() => {
+    Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'NCPD')?.click();
+  })()`);
+  await sleep(650);
+  const s5 = await shot('screen-ncpd.png');
+
+  // 6. Cyberware Ripperdoc Schematic
   await win.webContents.executeJavaScript(`(() => {
     Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'Cyberware')?.click();
   })()`);
@@ -115,37 +182,10 @@ app.whenReady().then(async () => {
     const row = Array.from(document.querySelectorAll('.list-row')).find(r => r.textContent.includes('Axolotl'));
     row?.click();
   })()`);
-  await sleep(400);
-  const s2 = await shot('screen-cyberware.png');
-
-  // 3. Night City 4K Map
-  await win.webContents.executeJavaScript(`(() => {
-    Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'Map')?.click();
-  })()`);
-  await sleep(600);
-  const s3 = await shot('screen-map.png');
-
-  // 4. Missions 100% + Linked Loot
-  await win.webContents.executeJavaScript(`(() => {
-    Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'Missions')?.click();
-  })()`);
-  await sleep(450);
-  await win.webContents.executeJavaScript(`(() => {
-    const row = Array.from(document.querySelectorAll('.missable-item-row')).find(r => r.textContent.includes('The Heist'));
-    row?.click();
-  })()`);
   await sleep(350);
-  const s4 = await shot('screen-missions.png');
+  const s6 = await shot('screen-cyberware.png');
 
-  // 5. Light Theme Catalogue
-  await win.webContents.executeJavaScript(`(() => {
-    Array.from(document.querySelectorAll('.nav-tab')).find(b => b.textContent.trim() === 'Catalogue')?.click();
-    document.documentElement.setAttribute('data-theme', 'light');
-  })()`);
-  await sleep(400);
-  const s5 = await shot('screen-catalogue-light.png');
-
-  // Render a crisp, lightweight 12-second Motion Graphics showcase video (docs/preview.webm)
+  // Render crisp 1280x720 showcase video (docs/preview.webm) in Cyberpunk 2077 palette
   const recorderWin = new BrowserWindow({
     width: 1280,
     height: 720,
@@ -153,7 +193,7 @@ app.whenReady().then(async () => {
     webPreferences: { nodeIntegration: false, contextIsolation: false }
   });
 
-  const html = `<!doctype html><html><body style="margin:0;background:#141413;">
+  const html = `<!doctype html><html><body style="margin:0;background:#0a0b0e;">
     <canvas id="c" width="1280" height="720"></canvas>
     <script>
       window.renderMotionVideo = async (slides) => {
@@ -169,7 +209,7 @@ app.whenReady().then(async () => {
         const stream = canvas.captureStream(30);
         const rec = new MediaRecorder(stream, {
           mimeType: 'video/webm;codecs=vp9',
-          videoBitsPerSecond: 1400000
+          videoBitsPerSecond: 1600000
         });
         const chunks = [];
         rec.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
@@ -178,50 +218,50 @@ app.whenReady().then(async () => {
 
         const FPS = 30;
         const INTRO_FRAMES = 42;
-        const SLIDE_FRAMES = 66;
+        const SLIDE_FRAMES = 64;
         const FADE_FRAMES = 14;
         const OUTRO_FRAMES = 36;
-
         const waitFrame = () => new Promise(r => setTimeout(r, 1000 / FPS));
 
-        // Clean editorial intro card
+        // Intro card
         for (let f = 0; f < INTRO_FRAMES; f++) {
           const t = f / INTRO_FRAMES;
           const ease = 1 - Math.pow(1 - Math.min(1, t * 1.8), 3);
-          ctx.fillStyle = '#141413';
+          ctx.fillStyle = '#0a0b0e';
           ctx.fillRect(0, 0, 1280, 720);
 
-          // Subtle ochre accent rule
-          ctx.fillStyle = '#D4A72C';
-          ctx.fillRect(100, 290, 64 * ease, 3);
+          ctx.fillStyle = '#FCEE0A';
+          ctx.fillRect(100, 286, 72 * ease, 3);
+          ctx.fillStyle = '#00E5F2';
+          ctx.fillRect(180, 286, 22 * ease, 3);
 
           ctx.globalAlpha = ease;
-          ctx.fillStyle = '#ECEBE6';
-          ctx.font = '600 44px "Segoe UI", system-ui, sans-serif';
-          ctx.fillText('Night City Field Catalogue', 100, 355 - (1 - ease) * 12);
+          ctx.fillStyle = '#ECEEF5';
+          ctx.font = '700 44px "Segoe UI", system-ui, sans-serif';
+          ctx.fillText('Night City Field Catalogue  v2.0', 100, 352 - (1 - ease) * 12);
 
-          ctx.fillStyle = '#9B9A93';
+          ctx.fillStyle = '#9CA2B3';
           ctx.font = '400 20px "Segoe UI", system-ui, sans-serif';
-          ctx.fillText('Offline Windows Desktop Tracker for Cyberpunk 2077', 100, 396 - (1 - ease) * 8);
+          ctx.fillText('Offline 100% Completion Hub for Cyberpunk 2077 + Phantom Liberty', 100, 394 - (1 - ease) * 8);
 
-          ctx.fillStyle = '#D4A72C';
-          ctx.font = '500 14px Consolas, monospace';
-          ctx.fillText('168 ITEMS  ·  240 MISSIONS  ·  122 CYBERWARE  ·  4K OFFLINE MAP', 100, 442);
+          ctx.fillStyle = '#00E5F2';
+          ctx.font = '600 13.5px Consolas, monospace';
+          ctx.fillText('30 STASH GUNS  ·  74 VEHICLES  ·  LIFEPATH MISSIONS  ·  161 NCPD  ·  STATS', 100, 440);
           ctx.globalAlpha = 1;
           await waitFrame();
         }
 
-        // Smooth Ken-Burns + crossfade across all 5 real app screens
+        // Smooth Ken-Burns + crossfade across all screens
         for (let idx = 0; idx < imgs.length; idx++) {
           const cur = imgs[idx];
           const prev = idx > 0 ? imgs[idx - 1] : null;
           for (let f = 0; f < SLIDE_FRAMES; f++) {
             const p = f / SLIDE_FRAMES;
-            const scale = 1.0 + p * 0.032;
+            const scale = 1.0 + p * 0.028;
             const dx = (1280 - 1280 * scale) / 2;
             const dy = (720 - 720 * scale) / 2;
 
-            ctx.fillStyle = '#141413';
+            ctx.fillStyle = '#0a0b0e';
             ctx.fillRect(0, 0, 1280, 720);
 
             if (prev && f < FADE_FRAMES) {
@@ -234,18 +274,17 @@ app.whenReady().then(async () => {
               ctx.drawImage(cur.im, dx, dy, 1280 * scale, 720 * scale);
             }
 
-            // Minimal lower-left caption pill
-            ctx.globalAlpha = 0.92;
-            ctx.fillStyle = '#141413';
+            ctx.globalAlpha = 0.94;
+            ctx.fillStyle = '#0a0b0e';
             ctx.fillRect(28, 650, cur.captionW, 42);
-            ctx.strokeStyle = '#D4A72C';
+            ctx.strokeStyle = '#222530';
             ctx.lineWidth = 1.5;
             ctx.strokeRect(28, 650, cur.captionW, 42);
-            ctx.fillStyle = '#D4A72C';
+            ctx.fillStyle = '#FCEE0A';
             ctx.fillRect(28, 650, 4, 42);
 
             ctx.globalAlpha = 1;
-            ctx.fillStyle = '#ECEBE6';
+            ctx.fillStyle = '#ECEEF5';
             ctx.font = '600 14px "Segoe UI", system-ui, sans-serif';
             ctx.fillText(cur.title, 44, 676);
             await waitFrame();
@@ -255,15 +294,15 @@ app.whenReady().then(async () => {
         // Outro card
         for (let f = 0; f < OUTRO_FRAMES; f++) {
           const a = Math.min(1, f / 12);
-          ctx.fillStyle = '#141413';
+          ctx.fillStyle = '#0a0b0e';
           ctx.globalAlpha = a;
           ctx.fillRect(0, 0, 1280, 720);
-          ctx.fillStyle = '#ECEBE6';
-          ctx.font = '600 30px "Segoe UI", system-ui, sans-serif';
-          ctx.fillText('100% Offline  ·  Editable JSON  ·  Dark & Light Themes', 100, 358);
-          ctx.fillStyle = '#D4A72C';
-          ctx.font = '500 15px Consolas, monospace';
-          ctx.fillText('Electron + React + TypeScript', 100, 396);
+          ctx.fillStyle = '#ECEEF5';
+          ctx.font = '600 28px "Segoe UI", system-ui, sans-serif';
+          ctx.fillText('100% Offline  ·  Single-Playthrough Math  ·  Editable JSON', 100, 356);
+          ctx.fillStyle = '#FCEE0A';
+          ctx.font = '600 15px Consolas, monospace';
+          ctx.fillText('Night City Field Catalogue v2.0.0  ·  Electron + React + TypeScript', 100, 394);
           ctx.globalAlpha = 1;
           await waitFrame();
         }
@@ -282,11 +321,12 @@ app.whenReady().then(async () => {
   await recorderWin.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
   const b64 = await recorderWin.webContents.executeJavaScript(
     `window.renderMotionVideo(${JSON.stringify([
-      { src: s1, title: 'Catalogue  ·  168 Collectibles, Rarity Borders & Guides', captionW: 410 },
-      { src: s2, title: 'Cyberware  ·  Ripperdoc Schematic, Slot Limits & T1–T5++ Tiers', captionW: 465 },
-      { src: s3, title: 'Offline Map  ·  4K Night City Districts & 44 Unmarked Pins', captionW: 430 },
-      { src: s4, title: 'Missions  ·  240 Quests, Gigs, Tarot & Linked Loot', captionW: 385 },
-      { src: s5, title: 'Archival Light & Dark Themes  ·  Multi-Playthrough Profiles', captionW: 435 }
+      { src: s1, title: 'Catalogue  ·  Transparent Cutouts, Night City Backdrop & Sub-Navs', captionW: 485 },
+      { src: s2, title: '100% Stats  ·  Multi-Segment Cyberpunk 2077 Pie Charts', captionW: 425 },
+      { src: s3, title: 'Missions Journal  ·  Lifepath Filtered, Collapsible Acts & Arc Toggles', captionW: 500 },
+      { src: s4, title: 'Missable Timeline  ·  Thumbnails & Dogtown Vendor Recovery Tags', captionW: 475 },
+      { src: s5, title: 'NCPD Hustles  ·  161 Locations on 4K In-Game Map', captionW: 390 },
+      { src: s6, title: 'Cyberware  ·  Ripperdoc Schematic & Per-Tier Scaling (T1–T5++)', captionW: 465 }
     ])})`
   );
 

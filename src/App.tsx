@@ -3,7 +3,6 @@ import type {
   Catalogue,
   CatalogueItem,
   CyberwareData,
-  EasterEggsData,
   Lifepath,
   MapData,
   MissionsData,
@@ -13,19 +12,24 @@ import type {
   UserEntry,
   UserPreferences
 } from './types';
-import { Sidebar, type FilterState } from './components/Sidebar';
+import { Sidebar, type FilterState, type VehicleSubView, type WeaponSubView } from './components/Sidebar';
 import { ItemGrid } from './components/ItemGrid';
 import { ItemList } from './components/ItemList';
 import { MissableView } from './components/MissableView';
 import { MissionsView } from './components/MissionsView';
-import { EasterEggsView } from './components/EasterEggsView';
 import { CyberwareView } from './components/CyberwareView';
 import { ProfilePicker } from './components/ProfilePicker';
 import { MapView } from './components/MapView';
 import { NcpdView } from './components/NcpdView';
+import { StatsView } from './components/StatsView';
 import { Inspector } from './components/Inspector';
-import { buildMissionLinkIndex } from './utils/missionLinks';
-import { computeBlockedState } from './utils/branchRules';
+import { buildMissionLinkIndex, normalizeQuestTitle } from './utils/missionLinks';
+import {
+  computeBlockedState,
+  computeExclusiveBranchAdjustment,
+  getExcludedLifepathItems,
+  getExcludedLifepathMissions
+} from './utils/branchRules';
 import { usePersistedState } from './utils/usePersistedState';
 import { matchesTriFilter } from './components/TriFilterButton';
 import {
@@ -36,14 +40,15 @@ import {
   FolderIcon,
   GridIcon,
   ListIcon,
-  MoonIcon,
-  SearchIcon,
-  SunIcon
+  MapIcon,
+  SearchIcon
 } from './components/Icons';
 
 const DEFAULT_FILTERS: FilterState = {
   category: 'All',
   subType: '',
+  weaponView: 'all',
+  vehicleView: 'all',
   collectedStatus: 'all',
   missableOnly: 'off',
   choiceLockedOnly: 'off',
@@ -71,11 +76,6 @@ export const App: React.FC = () => {
     title: 'Missions',
     missions: []
   });
-  const [easterEggsData, setEasterEggsData] = useState<EasterEggsData>({
-    schemaVersion: 1,
-    title: 'Easter Eggs',
-    items: []
-  });
   const [cyberwareData, setCyberwareData] = useState<CyberwareData>({
     schemaVersion: 1,
     title: 'Chrome',
@@ -102,7 +102,6 @@ export const App: React.FC = () => {
     scans: []
   });
   const [focusedPinId, setFocusedPinId] = useState<string | null>(null);
-  const [focusedEggId, setFocusedEggId] = useState<string | null>(null);
   const [focusedMissionId, setFocusedMissionId] = useState<string | null>(null);
   const [scrollToItemId, setScrollToItemId] = useState<string | null>(null);
   const [entries, setEntries] = useState<Record<string, UserEntry>>({});
@@ -113,7 +112,7 @@ export const App: React.FC = () => {
   });
 
   const [activeTab, setActiveTab] = useState<
-    'catalogue' | 'missable' | 'missions' | 'easter-eggs' | 'chrome' | 'map' | 'ncpd'
+    'catalogue' | 'missable' | 'missions' | 'chrome' | 'map' | 'ncpd' | 'stats'
   >('catalogue');
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = usePersistedState<FilterState>('catalogue_filters', DEFAULT_FILTERS);
@@ -138,7 +137,10 @@ export const App: React.FC = () => {
       const nav = navRef.current;
       if (!nav) return;
       const activeBtn = nav.querySelector('.nav-tab.active') as HTMLElement | null;
-      if (!activeBtn) return;
+      if (!activeBtn) {
+        setNavIndicator((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+        return;
+      }
       setNavIndicator({
         left: activeBtn.offsetLeft,
         width: activeBtn.offsetWidth,
@@ -165,7 +167,6 @@ export const App: React.FC = () => {
     const data = await window.trackerAPI.load();
     setCatalogue(data.catalogue);
     if (data.missions) setMissionsData(data.missions);
-    if (data.easterEggs) setEasterEggsData(data.easterEggs);
     if (data.cyberware) setCyberwareData(data.cyberware);
     if (data.mapData) setMapData(data.mapData);
     if (data.ncpdScans) setNcpdData(data.ncpdScans);
@@ -183,8 +184,8 @@ export const App: React.FC = () => {
       spoilersHidden: false,
       viewMode: 'grid'
     };
-    setPrefs(loadedPrefs);
-    document.documentElement.setAttribute('data-theme', loadedPrefs.theme);
+    setPrefs({ ...loadedPrefs, theme: 'dark' });
+    document.documentElement.setAttribute('data-theme', 'dark');
   }, []);
 
   useEffect(() => {
@@ -192,8 +193,8 @@ export const App: React.FC = () => {
   }, [loadAll]);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', prefs.theme);
-  }, [prefs.theme]);
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }, []);
 
   // Close backup dropdown on outside click
   useEffect(() => {
@@ -212,27 +213,78 @@ export const App: React.FC = () => {
     await window.trackerAPI.savePreferences(patch);
   }, []);
 
-  const itemsById = useMemo(() => {
-    const map: Record<string, CatalogueItem> = {};
-    if (catalogue) {
-      for (const it of catalogue.items) map[it.id] = it;
+  // Sanitize persisted filters if an older saved state referenced removed categories (Clothes/Pets) or lacked weaponView/vehicleView
+  useEffect(() => {
+    const cat = filters.category as string;
+    if (cat === 'Clothes' || cat === 'Pets' || !filters.weaponView || !filters.vehicleView) {
+      setFilters((prev) => ({
+        ...DEFAULT_FILTERS,
+        ...prev,
+        category:
+          (prev.category as string) === 'Clothes' || (prev.category as string) === 'Pets'
+            ? 'All'
+            : prev.category,
+        weaponView: prev.weaponView || 'all',
+        vehicleView: prev.vehicleView || 'all'
+      }));
     }
-    return map;
-  }, [catalogue]);
-
-  const missionLinks = useMemo(
-    () => buildMissionLinkIndex(catalogue?.items || [], missionsData.missions),
-    [catalogue, missionsData]
-  );
+  }, [filters.category, filters.vehicleView, filters.weaponView, setFilters]);
 
   const activeProfile = profiles[activeProfileId];
+  const activeLifepath: Lifepath = activeProfile?.lifepath || 'Streetkid';
+
+  const visibleItems = useMemo(() => {
+    if (!catalogue) return [];
+    const excludedLpItems = getExcludedLifepathItems(activeLifepath);
+    return catalogue.items.filter(
+      (it) =>
+        (it.category as string) !== 'Clothes' &&
+        (it.category as string) !== 'Pets' &&
+        !excludedLpItems.has(it.id)
+    );
+  }, [activeLifepath, catalogue]);
+
+  const itemsById = useMemo(() => {
+    const map: Record<string, CatalogueItem> = {};
+    for (const it of visibleItems) map[it.id] = it;
+    return map;
+  }, [visibleItems]);
+
+  // Cut out other playthroughs' lifepath-exclusive missions based on startup lifepath
+  const activeMissions = useMemo(() => {
+    const excluded = getExcludedLifepathMissions(activeLifepath);
+    return missionsData.missions.filter((m) => !excluded.has(normalizeQuestTitle(m.name)));
+  }, [activeLifepath, missionsData.missions]);
+
+  const missionLinks = useMemo(
+    () => buildMissionLinkIndex(visibleItems, activeMissions),
+    [visibleItems, activeMissions]
+  );
+
   const blockedState = useMemo(
-    () =>
-      computeBlockedState(
-        activeProfile?.lifepath || 'Streetkid',
-        activeProfile?.decisions || {}
-      ),
-    [activeProfile?.decisions, activeProfile?.lifepath]
+    () => computeBlockedState(activeLifepath, activeProfile?.decisions || {}),
+    [activeLifepath, activeProfile?.decisions]
+  );
+
+  const missionBranchAdjustment = useMemo(() => {
+    const completedIds = new Set<string>();
+    for (const [id, entry] of Object.entries(entries)) {
+      if (entry?.collected) completedIds.add(id);
+    }
+    return computeExclusiveBranchAdjustment(
+      activeMissions,
+      normalizeQuestTitle,
+      blockedState.blockedMissionsByNorm,
+      completedIds
+    );
+  }, [activeMissions, blockedState.blockedMissionsByNorm, entries]);
+
+  const effectiveBlockedMissionsByNorm = useMemo(
+    () => ({
+      ...blockedState.blockedMissionsByNorm,
+      ...missionBranchAdjustment.autoBlockedByNorm
+    }),
+    [blockedState.blockedMissionsByNorm, missionBranchAdjustment.autoBlockedByNorm]
   );
 
   const jumpToCatalogueItem = useCallback((itemId: string) => {
@@ -261,13 +313,70 @@ export const App: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [activeTab, scrollToItemId, prefs.viewMode]);
 
-  const filteredItems = useMemo(() => {
-    if (!catalogue) return [];
-    const q = searchQuery.trim().toLowerCase();
+  const weaponSubnavStats = useMemo(() => {
+    const allWeapons = visibleItems.filter(
+      (it) => it.category === 'Weapons' && !blockedState.blockedItemsById[it.id]
+    );
+    const stash = allWeapons.filter((it) => Boolean(it.stashWall));
+    const nonStashLegendary = allWeapons.filter(
+      (it) => it.rarity === 'Legendary' && !it.stashWall
+    );
+    return {
+      all: {
+        done: allWeapons.filter((it) => entries[it.id]?.collected).length,
+        total: allWeapons.length
+      },
+      stash: {
+        done: stash.filter((it) => entries[it.id]?.collected).length,
+        total: stash.length
+      },
+      nonStashLegendary: {
+        done: nonStashLegendary.filter((it) => entries[it.id]?.collected).length,
+        total: nonStashLegendary.length
+      }
+    };
+  }, [blockedState.blockedItemsById, entries, visibleItems]);
 
-    return catalogue.items.filter((item) => {
+  const vehicleSubnavStats = useMemo(() => {
+    const allVehicles = visibleItems.filter(
+      (it) => it.category === 'Vehicles' && !blockedState.blockedItemsById[it.id]
+    );
+    const questFree = allVehicles.filter((it) => !it.autofixer);
+    const autofixer = allVehicles.filter((it) => Boolean(it.autofixer));
+    return {
+      all: {
+        done: allVehicles.filter((it) => entries[it.id]?.collected).length,
+        total: allVehicles.length
+      },
+      questFree: {
+        done: questFree.filter((it) => entries[it.id]?.collected).length,
+        total: questFree.length
+      },
+      autofixer: {
+        done: autofixer.filter((it) => entries[it.id]?.collected).length,
+        total: autofixer.length
+      }
+    };
+  }, [blockedState.blockedItemsById, entries, visibleItems]);
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const weaponView: WeaponSubView = filters.weaponView || 'all';
+    const vehicleView: VehicleSubView = filters.vehicleView || 'all';
+
+    return visibleItems.filter((item) => {
       if (filters.category !== 'All' && item.category !== filters.category) return false;
       if (filters.subType && item.subType !== filters.subType) return false;
+      if (filters.category === 'Weapons') {
+        if (weaponView === 'stash' && !item.stashWall) return false;
+        if (weaponView === 'non-stash-legendary' && (item.rarity !== 'Legendary' || item.stashWall)) {
+          return false;
+        }
+      }
+      if (filters.category === 'Vehicles') {
+        if (vehicleView === 'quest-free' && item.autofixer) return false;
+        if (vehicleView === 'autofixer' && !item.autofixer) return false;
+      }
 
       const entry = entries[item.id];
       const collected = Boolean(entry?.collected);
@@ -292,7 +401,7 @@ export const App: React.FC = () => {
 
       return true;
     });
-  }, [blockedState.blockedItemsById, catalogue, entries, filters, searchQuery]);
+  }, [blockedState.blockedItemsById, entries, filters, searchQuery, visibleItems]);
 
   const sortedFilteredItems = useMemo(() => {
     const arr = [...filteredItems];
@@ -345,6 +454,24 @@ export const App: React.FC = () => {
       await window.trackerAPI.saveEntry(id, { collected: nextCollected });
     },
     [entries]
+  );
+
+  const handleSetManyCollected = useCallback(
+    async (ids: string[], collected: boolean) => {
+      if (ids.length === 0) return;
+      setEntries((map) => {
+        const nextMap = { ...map };
+        for (const id of ids) {
+          const prev = nextMap[id] || EMPTY_ENTRY;
+          nextMap[id] = { ...prev, collected };
+        }
+        return nextMap;
+      });
+      for (const id of ids) {
+        await window.trackerAPI.saveEntry(id, { collected });
+      }
+    },
+    []
   );
 
   const handleSaveNote = useCallback(async (id: string, note: string) => {
@@ -471,10 +598,9 @@ export const App: React.FC = () => {
           '1': 'catalogue',
           '2': 'missable',
           '3': 'missions',
-          '4': 'easter-eggs',
-          '5': 'chrome',
-          '6': 'map',
-          '7': 'ncpd'
+          '4': 'chrome',
+          '5': 'ncpd',
+          '6': 'stats'
         };
         if (tabByKey[e.key]) {
           e.preventDefault();
@@ -562,7 +688,6 @@ export const App: React.FC = () => {
       if (!res.canceled && res.catalogue && res.userState) {
         setCatalogue(res.catalogue);
         if (res.missions) setMissionsData(res.missions);
-        if (res.easterEggs) setEasterEggsData(res.easterEggs);
         if (res.cyberware) setCyberwareData(res.cyberware);
         if (res.mapData) setMapData(res.mapData);
         setProfiles(res.userState.profiles || {});
@@ -597,23 +722,10 @@ export const App: React.FC = () => {
   };
 
   const missableStats = useMemo(() => {
-    if (!catalogue) return { done: 0, total: 0 };
-    const missableItems = catalogue.items.filter((i) => i.missable);
+    const missableItems = visibleItems.filter((i) => i.missable);
     const done = missableItems.filter((i) => entries[i.id]?.collected).length;
     return { done, total: missableItems.length };
-  }, [catalogue, entries]);
-
-  const missionStats = useMemo(() => {
-    const total = missionsData.missions.length;
-    const done = missionsData.missions.filter((m) => entries[m.id]?.collected).length;
-    return { done, total };
-  }, [entries, missionsData]);
-
-  const eggStats = useMemo(() => {
-    const total = easterEggsData.items.length;
-    const done = easterEggsData.items.filter((e) => entries[e.id]?.collected).length;
-    return { done, total };
-  }, [easterEggsData, entries]);
+  }, [entries, visibleItems]);
 
   const selectedItem = selectedId ? itemsById[selectedId] || null : null;
 
@@ -624,6 +736,12 @@ export const App: React.FC = () => {
   return (
     <div className="app-shell">
       <header className="topbar">
+        <div className="brand-mark" aria-hidden="true">
+          <span className="brand-dot" />
+          <span className="brand-code">NC</span>
+          <span className="brand-year">2077</span>
+        </div>
+
         <nav ref={navRef} className="nav-tabs" aria-label="Primary views">
           {navIndicator.ready && (
             <span
@@ -658,13 +776,6 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
-            className={`nav-tab${activeTab === 'easter-eggs' ? ' active' : ''}`}
-            onClick={() => setActiveTab('easter-eggs')}
-          >
-            Easter Eggs
-          </button>
-          <button
-            type="button"
             className={`nav-tab${activeTab === 'chrome' ? ' active' : ''}`}
             onClick={() => setActiveTab('chrome')}
           >
@@ -672,17 +783,17 @@ export const App: React.FC = () => {
           </button>
           <button
             type="button"
-            className={`nav-tab${activeTab === 'map' ? ' active' : ''}`}
-            onClick={() => setActiveTab('map')}
-          >
-            Map
-          </button>
-          <button
-            type="button"
             className={`nav-tab${activeTab === 'ncpd' ? ' active' : ''}`}
             onClick={() => setActiveTab('ncpd')}
           >
             NCPD
+          </button>
+          <button
+            type="button"
+            className={`nav-tab${activeTab === 'stats' ? ' active' : ''}`}
+            onClick={() => setActiveTab('stats')}
+          >
+            Stats
           </button>
         </nav>
 
@@ -737,24 +848,22 @@ export const App: React.FC = () => {
 
           <button
             type="button"
+            className={`icon-btn${activeTab === 'map' ? ' active' : ''}`}
+            onClick={() => setActiveTab((t) => (t === 'map' ? 'catalogue' : 'map'))}
+            title="Unmarked Locations Map"
+            aria-label="Unmarked Locations Map"
+          >
+            <MapIcon size={14} />
+          </button>
+
+          <button
+            type="button"
             className={`icon-btn${prefs.spoilersHidden ? ' active' : ''}`}
             onClick={() => updatePrefs({ spoilersHidden: !prefs.spoilersHidden })}
             title={prefs.spoilersHidden ? 'Spoilers hidden (click to show)' : 'Hide spoilers'}
             aria-label="Toggle spoilers"
           >
             {prefs.spoilersHidden ? <EyeOffIcon size={14} /> : <EyeIcon size={14} />}
-          </button>
-
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={() =>
-              updatePrefs({ theme: prefs.theme === 'dark' ? 'light' : 'dark' })
-            }
-            title={`Switch to ${prefs.theme === 'dark' ? 'light' : 'dark'} theme`}
-            aria-label="Toggle theme"
-          >
-            {prefs.theme === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
           </button>
 
           <div className="backup-wrap" ref={backupRef}>
@@ -764,6 +873,7 @@ export const App: React.FC = () => {
               onClick={() => setBackupOpen((o) => !o)}
               title="Playthrough & Backup menu"
             >
+              <span className="profile-lifepath-pip">{activeLifepath}</span>
               <span className="profile-trigger-name">
                 {profiles[activeProfileId]?.name || 'Playthrough 1'}
               </span>
@@ -858,21 +968,18 @@ export const App: React.FC = () => {
             }));
             showToast('Pin position saved.');
           }}
-          onOpenTarget={(targetId, targetType) => {
-            if (targetType === 'easter-egg') {
-              setFocusedEggId(targetId);
-              setActiveTab('easter-eggs');
-            } else {
-              jumpToCatalogueItem(targetId);
-            }
+          onOpenTarget={(targetId) => {
+            jumpToCatalogueItem(targetId);
           }}
         />
       ) : activeTab === 'missions' ? (
         <MissionsView
-          missions={missionsData.missions}
+          missions={activeMissions}
           itemsById={itemsById}
           itemsByMissionId={missionLinks.itemsByMissionId}
-          blockedMissionsByNorm={blockedState.blockedMissionsByNorm}
+          blockedMissionsByNorm={effectiveBlockedMissionsByNorm}
+          undecidedOverflowTotal={missionBranchAdjustment.undecidedOverflowTotal}
+          undecidedOverflowByType={missionBranchAdjustment.undecidedOverflowByType}
           blockedItemsById={blockedState.blockedItemsById}
           decisions={activeProfile?.decisions || {}}
           onSetDecision={async (key, value) => {
@@ -891,6 +998,7 @@ export const App: React.FC = () => {
           initialSelectedId={focusedMissionId}
           onClearInitialSelected={() => setFocusedMissionId(null)}
           onToggleDone={handleToggleCollected}
+          onSetManyDone={handleSetManyCollected}
           onOpenCatalogueItem={jumpToCatalogueItem}
           onSaveNote={handleSaveNote}
         />
@@ -939,32 +1047,36 @@ export const App: React.FC = () => {
           }}
           onSaveNote={handleSaveNote}
         />
-      ) : activeTab === 'easter-eggs' ? (
-        <EasterEggsView
-          items={easterEggsData.items}
-          itemsById={itemsById}
+      ) : activeTab === 'stats' ? (
+        <StatsView
+          profileName={activeProfile?.name || 'Playthrough 1'}
+          lifepath={activeLifepath}
+          items={visibleItems}
+          missions={activeMissions}
+          ncpdScans={ncpdData.scans}
           entries={entries}
-          picVersions={picVersions}
-          mapData={mapData}
-          searchQuery={searchQuery}
-          spoilersHidden={prefs.spoilersHidden}
-          initialSelectedId={focusedEggId}
-          onOpenFullMap={(pinId) => {
-            setFocusedPinId(pinId);
-            setActiveTab('map');
+          blockedItemsById={blockedState.blockedItemsById}
+          blockedMissionsByNorm={effectiveBlockedMissionsByNorm}
+          undecidedOverflowTotal={missionBranchAdjustment.undecidedOverflowTotal}
+          undecidedOverflowByType={missionBranchAdjustment.undecidedOverflowByType}
+          onOpenCatalogue={({ category, weaponView, vehicleView }) => {
+            setFilters({
+              ...DEFAULT_FILTERS,
+              category: category || 'All',
+              weaponView: weaponView || 'all',
+              vehicleView: vehicleView || 'all'
+            });
+            setActiveTab('catalogue');
           }}
-          onOpenCatalogueItem={jumpToCatalogueItem}
-          onToggleFound={handleToggleCollected}
-          onSaveNote={handleSaveNote}
-          onPickPicture={handlePickPicture}
-          onDropPicture={handleDropPicture}
-          onRemovePicture={handleRemovePicture}
+          onOpenMissable={() => setActiveTab('missable')}
+          onOpenMissions={() => setActiveTab('missions')}
+          onOpenNcpd={() => setActiveTab('ncpd')}
         />
       ) : (
         <div className="workspace">
           {activeTab === 'catalogue' && (
             <Sidebar
-              items={catalogue.items}
+              items={visibleItems}
               entries={entries}
               blockedItemsById={blockedState.blockedItemsById}
               filters={filters}
@@ -1018,11 +1130,99 @@ export const App: React.FC = () => {
               </div>
             </div>
 
+            {activeTab === 'catalogue' && filters.category === 'Weapons' && (
+              <div className="weapons-subnav" role="tablist" aria-label="Weapon collection views">
+                {(
+                  [
+                    {
+                      id: 'all' as WeaponSubView,
+                      label: 'All Weapons',
+                      done: weaponSubnavStats.all.done,
+                      total: weaponSubnavStats.all.total
+                    },
+                    {
+                      id: 'stash' as WeaponSubView,
+                      label: "V's Stash Wall",
+                      done: weaponSubnavStats.stash.done,
+                      total: weaponSubnavStats.stash.total
+                    },
+                    {
+                      id: 'non-stash-legendary' as WeaponSubView,
+                      label: 'Legendary',
+                      done: weaponSubnavStats.nonStashLegendary.done,
+                      total: weaponSubnavStats.nonStashLegendary.total
+                    }
+                  ] as const
+                ).map((tab) => {
+                  const isActive = (filters.weaponView || 'all') === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`weapons-subnav-tab${isActive ? ' active' : ''}`}
+                      onClick={() => setFilters((prev) => ({ ...prev, weaponView: tab.id }))}
+                    >
+                      <span>{tab.label}</span>
+                      <span className="weapons-subnav-count mono">
+                        {tab.done}/{tab.total}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {activeTab === 'catalogue' && filters.category === 'Vehicles' && (
+              <div className="weapons-subnav" role="tablist" aria-label="Vehicle collection views">
+                {(
+                  [
+                    {
+                      id: 'all' as VehicleSubView,
+                      label: 'All Vehicles',
+                      done: vehicleSubnavStats.all.done,
+                      total: vehicleSubnavStats.all.total
+                    },
+                    {
+                      id: 'quest-free' as VehicleSubView,
+                      label: 'Quest & Free',
+                      done: vehicleSubnavStats.questFree.done,
+                      total: vehicleSubnavStats.questFree.total
+                    },
+                    {
+                      id: 'autofixer' as VehicleSubView,
+                      label: 'Autofixer',
+                      done: vehicleSubnavStats.autofixer.done,
+                      total: vehicleSubnavStats.autofixer.total
+                    }
+                  ] as const
+                ).map((tab) => {
+                  const isActive = (filters.vehicleView || 'all') === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`weapons-subnav-tab${isActive ? ' active' : ''}`}
+                      onClick={() => setFilters((prev) => ({ ...prev, vehicleView: tab.id }))}
+                    >
+                      <span>{tab.label}</span>
+                      <span className="weapons-subnav-count mono">
+                        {tab.done}/{tab.total}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="main-scroll">
               {activeTab === 'catalogue' ? (
                 prefs.viewMode === 'grid' ? (
                   <ItemGrid
-                    key={`grid-${filters.category}-${filters.subType}-${catalogueSort}`}
+                    key={`grid-${filters.category}-${filters.subType}-${filters.weaponView}-${filters.vehicleView}-${catalogueSort}`}
                     items={sortedFilteredItems}
                     entries={entries}
                     blockedItemsById={blockedState.blockedItemsById}
@@ -1033,7 +1233,7 @@ export const App: React.FC = () => {
                   />
                 ) : (
                   <ItemList
-                    key={`list-${filters.category}-${filters.subType}-${catalogueSort}`}
+                    key={`list-${filters.category}-${filters.subType}-${filters.weaponView}-${filters.vehicleView}-${catalogueSort}`}
                     items={sortedFilteredItems}
                     entries={entries}
                     blockedItemsById={blockedState.blockedItemsById}
@@ -1049,6 +1249,7 @@ export const App: React.FC = () => {
                   missableNotes={catalogue.missableNotes}
                   itemsById={itemsById}
                   entries={entries}
+                  picVersions={picVersions}
                   selectedId={selectedId}
                   spoilersHidden={prefs.spoilersHidden}
                   searchQuery={searchQuery}
@@ -1094,7 +1295,7 @@ export const App: React.FC = () => {
         <ProfilePicker
           profiles={Object.values(profiles)}
           activeProfileId={activeProfileId}
-          catalogueItems={catalogue.items}
+          catalogueItems={visibleItems}
           askOnStartup={askProfileOnStartup}
           canClose={pickerTriggeredManually}
           onCancel={() => setShowProfilePicker(false)}

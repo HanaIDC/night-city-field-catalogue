@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import type { CatalogueItem, Category, UserEntry } from '../types';
-import { ChevronIcon } from './Icons';
+import { CategoryIcon, ChevronIcon } from './Icons';
 import { TriFilterButton, type TriFilterState } from './TriFilterButton';
+
+export type WeaponSubView = 'all' | 'stash' | 'non-stash-legendary';
+export type VehicleSubView = 'all' | 'quest-free' | 'autofixer';
 
 export interface FilterState {
   category: Category | 'All';
   subType: string;
+  weaponView: WeaponSubView;
+  vehicleView: VehicleSubView;
   collectedStatus: 'all' | 'collected' | 'uncollected';
   missableOnly: TriFilterState;
   choiceLockedOnly: TriFilterState;
@@ -25,7 +30,7 @@ interface SidebarProps {
   onResetFilters: () => void;
 }
 
-const CATEGORIES: Category[] = ['Weapons', 'Vehicles', 'Pets', 'Clothes', 'Capacity Shards'];
+const CATEGORIES: Category[] = ['Weapons', 'Vehicles', 'Capacity Shards'];
 
 export const Sidebar: React.FC<SidebarProps> = ({
   items,
@@ -37,19 +42,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const [expandedCats, setExpandedCats] = useState<Record<string, boolean>>({
     Weapons: true,
-    Vehicles: false,
-    Clothes: false
+    Vehicles: false
   });
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const obtainableItems = items.filter((it) => !blockedItemsById?.[it.id]);
-  const totalCount = obtainableItems.length;
-  const totalCollected = obtainableItems.filter((it) => entries[it.id]?.collected).length;
-  const pct = totalCount > 0 ? Math.round((totalCollected / totalCount) * 100) : 0;
+  const activeAdvancedFilterCount = [
+    filters.missableOnly,
+    filters.choiceLockedOnly,
+    filters.phantomLibertyOnly,
+    filters.dogtownVendorOnly,
+    filters.blockedOnly,
+    filters.hasNoteOnly
+  ].filter((v) => v !== 'off').length;
+
+  // True 100% collectibles target: 30 V's Stash Wall weapons + obtainable Vehicles + Capacity Shards
+  const goalItems = items.filter(
+    (it) =>
+      !blockedItemsById?.[it.id] &&
+      (it.category !== 'Weapons' || Boolean(it.stashWall))
+  );
+  const totalCount = goalItems.length;
+  const totalCollected = goalItems.filter((it) => entries[it.id]?.collected).length;
 
   const getCategoryStats = (cat: Category) => {
     const list = items.filter((i) => i.category === cat);
     const availList = list.filter((i) => !blockedItemsById?.[i.id]);
-    const done = availList.filter((i) => entries[i.id]?.collected).length;
+    // For Weapons category progress, the 100% goal is V's Stash Wall (30 guns)
+    const goalList = cat === 'Weapons' ? availList.filter((i) => Boolean(i.stashWall)) : availList;
+    const done = goalList.filter((i) => entries[i.id]?.collected).length;
     const subTypeOrder: string[] = [];
     for (const it of list) {
       if (it.subType && !subTypeOrder.includes(it.subType)) {
@@ -61,43 +81,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
       const stDone = stAvail.filter((i) => entries[i.id]?.collected).length;
       return { name: st, done: stDone, total: stAvail.length };
     });
-    return { done, total: availList.length, subTypes };
+    return { done, total: goalList.length, subTypes };
   };
 
   const hasActiveFilters =
     filters.category !== 'All' ||
     filters.subType !== '' ||
+    filters.weaponView !== 'all' ||
+    filters.vehicleView !== 'all' ||
     filters.collectedStatus !== 'all' ||
     filters.missableOnly !== 'off' ||
     filters.choiceLockedOnly !== 'off' ||
     filters.phantomLibertyOnly !== 'off' ||
-    filters.stashWallOnly !== 'off' ||
     filters.dogtownVendorOnly !== 'off' ||
     filters.blockedOnly !== 'off' ||
     filters.hasNoteOnly !== 'off';
 
-  const wallTotal = items.filter((i) => i.stashWall).length;
-  const wallDone = items.filter((i) => i.stashWall && entries[i.id]?.collected).length;
-
   return (
     <aside className="sidebar" aria-label="Categories and filters">
-      <div>
-        <div className="sidebar-section-label">Progress</div>
-        <div className="progress-box">
-          <div className="progress-row">
-            <span key={totalCollected} className="progress-big ticker-flip">
-              {totalCollected} / {totalCount}
-            </span>
-            <span key={`p-${pct}`} className="progress-pct ticker-flip">
-              {pct}%
-            </span>
-          </div>
-          <div className="progress-track">
-            <div className="progress-fill" style={{ width: `${pct}%` }} />
-          </div>
-        </div>
-      </div>
-
       <div>
         <div className="sidebar-section-label">Categories</div>
         <div className="cat-list">
@@ -106,7 +107,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               type="button"
               className={`cat-btn${filters.category === 'All' ? ' active' : ''}`}
-              onClick={() => onChangeFilters({ category: 'All', subType: '' })}
+              onClick={() =>
+                onChangeFilters({ category: 'All', subType: '', weaponView: 'all', vehicleView: 'all' })
+              }
             >
               <span>All items</span>
               <span className="cat-count">
@@ -141,9 +144,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <button
                     type="button"
                     className={`cat-btn${isCatActive ? ' active' : ''}`}
-                    onClick={() => onChangeFilters({ category: cat, subType: '' })}
+                    onClick={() =>
+                      onChangeFilters({
+                        category: cat,
+                        subType: '',
+                        ...(cat !== 'Weapons' ? { weaponView: 'all' } : {}),
+                        ...(cat !== 'Vehicles' ? { vehicleView: 'all' } : {})
+                      })
+                    }
                   >
-                    <span>{cat}</span>
+                    <span className="cat-label-with-icon">
+                      <CategoryIcon category={cat} size={14} className="cat-row-icon" />
+                      <span>{cat}</span>
+                    </span>
                     <span className="cat-count">
                       {stats.done}/{stats.total}
                     </span>
@@ -182,8 +195,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <div>
         <div className="sidebar-section-label">
-          <span>Filters</span>
-          <span className="filter-hint">✓ on · ✕ cut</span>
+          <span>Status</span>
+          {hasActiveFilters && (
+            <button type="button" className="sidebar-reset-inline" onClick={onResetFilters}>
+              Reset
+            </button>
+          )}
         </div>
         <div className="filter-group">
           <div className="status-pills" role="group" aria-label="Collected filter">
@@ -205,58 +222,66 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ))}
           </div>
 
-          <TriFilterButton
-            label="Missable"
-            state={filters.missableOnly}
-            onToggle={(missableOnly) => onChangeFilters({ missableOnly })}
-            title="Items that can be permanently missed"
-          />
+          <button
+            type="button"
+            className={`filters-drawer-toggle${filtersOpen || activeAdvancedFilterCount > 0 ? ' active' : ''}`}
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+          >
+            <span className="cat-label-with-icon">
+              <ChevronIcon open={filtersOpen} size={11} />
+              <span>Filters</span>
+            </span>
+            {activeAdvancedFilterCount > 0 ? (
+              <span className="filter-active-badge mono">{activeAdvancedFilterCount}</span>
+            ) : (
+              <span className="filter-hint">✓ on · ✕ cut</span>
+            )}
+          </button>
 
-          <TriFilterButton
-            label="Choice-locked"
-            state={filters.choiceLockedOnly}
-            onToggle={(choiceLockedOnly) => onChangeFilters({ choiceLockedOnly })}
-            title="Items that depend on a specific quest choice or route"
-          />
+          {filtersOpen && (
+            <div className="filters-drawer-body">
+              <TriFilterButton
+                label="Missable"
+                state={filters.missableOnly}
+                onToggle={(missableOnly) => onChangeFilters({ missableOnly })}
+                title="Items that can be permanently missed"
+              />
 
-          <TriFilterButton
-            label="Phantom Liberty"
-            state={filters.phantomLibertyOnly}
-            onToggle={(phantomLibertyOnly) => onChangeFilters({ phantomLibertyOnly })}
-            title="Phantom Liberty / Dogtown items"
-          />
+              <TriFilterButton
+                label="Choice-locked"
+                state={filters.choiceLockedOnly}
+                onToggle={(choiceLockedOnly) => onChangeFilters({ choiceLockedOnly })}
+                title="Items that depend on a specific quest choice or route"
+              />
 
-          <TriFilterButton
-            label={`Stash Wall (${wallDone}/${wallTotal})`}
-            state={filters.stashWallOnly}
-            onToggle={(stashWallOnly) => onChangeFilters({ stashWallOnly })}
-            title="Weapons displayed on V's apartment Stash Wall"
-          />
+              <TriFilterButton
+                label="Phantom Liberty"
+                state={filters.phantomLibertyOnly}
+                onToggle={(phantomLibertyOnly) => onChangeFilters({ phantomLibertyOnly })}
+                title="Phantom Liberty / Dogtown items"
+              />
 
-          <TriFilterButton
-            label="Dogtown Vendor (Herold)"
-            state={filters.dogtownVendorOnly}
-            onToggle={(dogtownVendorOnly) => onChangeFilters({ dogtownVendorOnly })}
-            title="Sold by Herold Lowe at EBM Petrochem Stadium (PL)"
-          />
+              <TriFilterButton
+                label="Dogtown Vendor (Herold)"
+                state={filters.dogtownVendorOnly}
+                onToggle={(dogtownVendorOnly) => onChangeFilters({ dogtownVendorOnly })}
+                title="Sold by Herold Lowe at EBM Petrochem Stadium (PL)"
+              />
 
-          <TriFilterButton
-            label="Blocked on playthrough"
-            state={filters.blockedOnly}
-            onToggle={(blockedOnly) => onChangeFilters({ blockedOnly })}
-            title="Items locked out by your lifepath or recorded mission choices"
-          />
+              <TriFilterButton
+                label="Blocked on playthrough"
+                state={filters.blockedOnly}
+                onToggle={(blockedOnly) => onChangeFilters({ blockedOnly })}
+                title="Items locked out by your lifepath or recorded mission choices"
+              />
 
-          <TriFilterButton
-            label="Has a side note"
-            state={filters.hasNoteOnly}
-            onToggle={(hasNoteOnly) => onChangeFilters({ hasNoteOnly })}
-          />
-
-          {hasActiveFilters && (
-            <button type="button" className="clear-filters-btn" onClick={onResetFilters}>
-              Clear filters
-            </button>
+              <TriFilterButton
+                label="Has a side note"
+                state={filters.hasNoteOnly}
+                onToggle={(hasNoteOnly) => onChangeFilters({ hasNoteOnly })}
+              />
+            </div>
           )}
         </div>
       </div>

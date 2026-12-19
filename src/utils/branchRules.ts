@@ -237,6 +237,172 @@ export interface BlockedState {
   blockedItemsById: Record<string, string>;
 }
 
+/**
+ * Returns normalized mission titles belonging exclusively to the OTHER lifepaths
+ * (not the active playthrough's startup lifepath), so they can be cut out cleanly.
+ */
+export function getExcludedLifepathMissions(lifepath: Lifepath): Set<string> {
+  const excluded = new Set<string>();
+  const allPaths: Lifepath[] = ['Corpo', 'Nomad', 'Streetkid'];
+  for (const lp of allPaths) {
+    if (lp === lifepath) continue;
+    for (const mNorm of LIFEPATH_EXCLUSIVES[lp].missions) {
+      excluded.add(mNorm);
+    }
+  }
+  return excluded;
+}
+
+/**
+ * Returns item IDs belonging exclusively to the OTHER lifepaths
+ * (e.g. Nomad's Galena "Rattler" when playing Corpo or Streetkid).
+ */
+export function getExcludedLifepathItems(lifepath: Lifepath): Set<string> {
+  const excluded = new Set<string>();
+  const allPaths: Lifepath[] = ['Corpo', 'Nomad', 'Streetkid'];
+  for (const lp of allPaths) {
+    if (lp === lifepath) continue;
+    for (const itemId of LIFEPATH_EXCLUSIVES[lp].items) {
+      excluded.add(itemId);
+    }
+  }
+  return excluded;
+}
+
+export interface ExclusiveBranchGroup {
+  id: string;
+  label: string;
+  branches: Array<{
+    id: string;
+    label: string;
+    missions: string[]; // normalized mission names
+  }>;
+}
+
+/**
+ * Strictly mutually-exclusive mission routes (picking Route 1 opens X & permanently closes Y;
+ * picking Route 2 opens Y & permanently closes X — impossible to do both in one playthrough).
+ */
+export const EXCLUSIVE_MISSION_BRANCH_GROUPS: ExclusiveBranchGroup[] = [
+  {
+    id: 'pl_firestarter',
+    label: 'Phantom Liberty: Firestarter Route (Reed vs Songbird)',
+    branches: [
+      {
+        id: 'reed',
+        label: "Solomon Reed's Path",
+        missions: ['black steel in the hour of chaos', 'somewhat damaged', 'leave in silence']
+      },
+      {
+        id: 'songbird',
+        label: "Songbird's Path",
+        missions: ['the killing moon', 'from her to eternity']
+      }
+    ]
+  },
+  {
+    id: 'pl_epilogue',
+    label: 'Phantom Liberty: Epilogue (From Her to Eternity vs The Tower)',
+    branches: [
+      {
+        id: 'moon',
+        label: 'Sent Songbird to the Moon',
+        missions: ['from her to eternity']
+      },
+      {
+        id: 'tower',
+        label: 'The Tower Ending',
+        missions: ['who wants to live forever', 'things done changed']
+      }
+    ]
+  }
+];
+
+/**
+ * Given the active missions, blocked missions map, and completed mission norm names,
+ * returns:
+ * - autoBlockedByNorm: missions in the opposite branch of any mutually-exclusive group
+ *   where the player already completed a mission in the chosen branch.
+ * - undecidedOverflowByType: how many extra unplayable opposite-branch missions are still
+ *   sitting in undecided mutually-exclusive groups (so 100% totals never double-count X + Y).
+ */
+export function computeExclusiveBranchAdjustment(
+  missions: Array<{ id: string; name: string; type: string }>,
+  normalizeName: (name: string) => string,
+  blockedMissionsByNorm: Record<string, string>,
+  completedIds: Set<string>
+): {
+  autoBlockedByNorm: Record<string, string>;
+  undecidedOverflowTotal: number;
+  undecidedOverflowByType: Record<string, number>;
+} {
+  const autoBlockedByNorm: Record<string, string> = {};
+  const missionByNorm = new Map<string, { id: string; name: string; type: string }>();
+  for (const m of missions) {
+    missionByNorm.set(normalizeName(m.name), m);
+  }
+
+  // 1. If the player completed any mission in one branch of a mutually exclusive group,
+  // automatically block the opposite branch(es) for 100% tracking.
+  for (const group of EXCLUSIVE_MISSION_BRANCH_GROUPS) {
+    const completedBranch = group.branches.find((b) =>
+      b.missions.some((mNorm) => {
+        const m = missionByNorm.get(mNorm);
+        return m ? completedIds.has(m.id) : false;
+      })
+    );
+    if (!completedBranch) continue;
+    for (const other of group.branches) {
+      if (other.id === completedBranch.id) continue;
+      for (const mNorm of other.missions) {
+        if (!blockedMissionsByNorm[mNorm] && !autoBlockedByNorm[mNorm]) {
+          autoBlockedByNorm[mNorm] = `Locked out: You took ${completedBranch.label} (${group.label})`;
+        }
+      }
+    }
+  }
+
+  // 2. For any mutually exclusive group where NO branch is blocked/chosen yet,
+  // subtract the extra unplayable opposite-branch missions from the 100% denominator
+  // so you never have to complete both X and Y to reach 100%.
+  let undecidedOverflowTotal = 0;
+  const undecidedOverflowByType: Record<string, number> = {};
+  const alreadySubtractedNorms = new Set<string>();
+
+  for (const group of EXCLUSIVE_MISSION_BRANCH_GROUPS) {
+    const activeBranches = group.branches
+      .map((b) => {
+        const avail = b.missions.filter((mNorm) => {
+          const m = missionByNorm.get(mNorm);
+          if (!m) return false;
+          if (blockedMissionsByNorm[mNorm] || autoBlockedByNorm[mNorm]) return false;
+          if (alreadySubtractedNorms.has(mNorm)) return false;
+          return true;
+        });
+        return { ...b, avail };
+      })
+      .filter((b) => b.avail.length > 0);
+
+    // If more than 1 branch is still open in this exclusive group, only 1 branch can ever be played.
+    if (activeBranches.length > 1) {
+      // Keep the shortest open branch in the denominator (or first), subtract the rest as unplayable overflow
+      const sorted = [...activeBranches].sort((a, b) => a.avail.length - b.avail.length);
+      for (let i = 1; i < sorted.length; i++) {
+        for (const mNorm of sorted[i].avail) {
+          alreadySubtractedNorms.add(mNorm);
+          undecidedOverflowTotal += 1;
+          const m = missionByNorm.get(mNorm);
+          if (m) {
+            undecidedOverflowByType[m.type] = (undecidedOverflowByType[m.type] || 0) + 1;
+          }
+        }
+      }
+    }
+  }
+
+  return { autoBlockedByNorm, undecidedOverflowTotal, undecidedOverflowByType };
+}
+
 export function computeBlockedState(
   lifepath: Lifepath,
   decisions: Record<string, string> = {}

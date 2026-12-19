@@ -4,6 +4,7 @@ import { useSmoothMapViewport } from '../utils/useSmoothMapViewport';
 import type { MapData, MapPin, MapPinCategory, UserEntry } from '../types';
 import { renderWithMonoCodes } from '../utils/formatText';
 import { CheckIcon, CloseIcon } from './Icons';
+import cardBackdropUrl from '../assets/card-backdrop.jpg';
 
 interface MapViewProps {
   mapData: MapData;
@@ -22,10 +23,7 @@ interface MapViewProps {
 
 const PIN_CATEGORIES: MapPinCategory[] = [
   'Unmarked Weapon',
-  'Unmarked Vehicle',
-  'Pet / Clothes',
-  'Balatro Joker',
-  'Easter Egg'
+  'Unmarked Vehicle'
 ];
 
 export const MapView: React.FC<MapViewProps> = ({
@@ -43,8 +41,18 @@ export const MapView: React.FC<MapViewProps> = ({
   const [moveMode, setMoveMode] = useState(false);
   const [catFilter, setCatFilter] = usePersistedState<MapPinCategory | 'All'>('map_cat', 'All');
   const [hideCollected, setHideCollected] = usePersistedState('map_hide_collected', false);
+  const visiblePins = useMemo(
+    () =>
+      mapData.pins.filter(
+        (p) =>
+          p.targetType === 'item' &&
+          (p.category === 'Unmarked Weapon' || p.category === 'Unmarked Vehicle')
+      ),
+    [mapData.pins]
+  );
+
   const [selectedPinId, setSelectedPinId] = useState<string | null>(
-    focusedPinId || mapData.pins[0]?.id || null
+    focusedPinId || visiblePins[0]?.id || null
   );
 
   const activeLayer = useMemo(() => {
@@ -88,7 +96,7 @@ export const MapView: React.FC<MapViewProps> = ({
 
   useEffect(() => {
     if (!focusedPinId) return;
-    const found = mapData.pins.find((p) => p.id === focusedPinId);
+    const found = visiblePins.find((p) => p.id === focusedPinId);
     if (found) {
       setSelectedPinId(found.id);
       setCatFilter('All');
@@ -97,11 +105,11 @@ export const MapView: React.FC<MapViewProps> = ({
       window.setTimeout(() => centerOnPin(found, 2.5), 40);
       onClearFocusedPin();
     }
-  }, [focusedPinId, mapData.pins]);
+  }, [focusedPinId, visiblePins]);
 
   const filteredPins = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return mapData.pins.filter((p) => {
+    return visiblePins.filter((p) => {
       if (catFilter !== 'All' && p.category !== catFilter) return false;
       const done = Boolean(entries[p.targetId]?.collected);
       if (hideCollected && done) return false;
@@ -115,20 +123,16 @@ export const MapView: React.FC<MapViewProps> = ({
       }
       return true;
     });
-  }, [catFilter, entries, hideCollected, mapData.pins, searchQuery]);
+  }, [catFilter, entries, hideCollected, visiblePins, searchQuery]);
 
   const selectedPin = useMemo(
-    () => (selectedPinId ? mapData.pins.find((p) => p.id === selectedPinId) || null : null),
-    [mapData.pins, selectedPinId]
+    () => (selectedPinId ? visiblePins.find((p) => p.id === selectedPinId) || null : null),
+    [visiblePins, selectedPinId]
   );
 
   const getPinBadge = (pin: MapPin) => {
-    const balatroMatch = pin.id.match(/^pin-balatro-(\d+)$/);
-    if (balatroMatch) return balatroMatch[1];
     if (pin.category === 'Unmarked Weapon') return 'W';
-    if (pin.category === 'Unmarked Vehicle') return 'V';
-    if (pin.category === 'Pet / Clothes') return 'P';
-    return 'E';
+    return 'V';
   };
 
   return (
@@ -143,10 +147,10 @@ export const MapView: React.FC<MapViewProps> = ({
               onClick={() => setCatFilter('All')}
             >
               <span>All pins</span>
-              <span className="cat-count">{mapData.pins.length}</span>
+              <span className="cat-count">{visiblePins.length}</span>
             </button>
             {PIN_CATEGORIES.map((c) => {
-              const cnt = mapData.pins.filter((p) => p.category === c).length;
+              const cnt = visiblePins.filter((p) => p.category === c).length;
               return (
                 <button
                   key={c}
@@ -322,6 +326,13 @@ export const MapView: React.FC<MapViewProps> = ({
           <div className="inspector-scroll">
             {entries[selectedPin.targetId]?.picture && (
               <div className="inspector-pic-zone">
+                <img
+                  className="card-backdrop-img"
+                  src={cardBackdropUrl}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                />
                 <img
                   className="inspector-pic-img"
                   src={`cp-pic://${encodeURIComponent(
